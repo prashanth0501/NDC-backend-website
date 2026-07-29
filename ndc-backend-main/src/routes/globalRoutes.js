@@ -4,6 +4,7 @@ const router = express.Router();
 
 // Custom (non-generated) modules
 router.use("/auth", require("./auth/route"));
+router.use("/users", require("./user/route"));
 router.use("/blogs", require("./blog/route"));
 router.use("/activity-cells", require("./activityCell/route"));
 router.use("/apply-now-forms", require("./applyNowForm/route"));

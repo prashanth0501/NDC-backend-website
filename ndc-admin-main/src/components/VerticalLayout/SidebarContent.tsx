@@ -31,7 +31,9 @@ import {
 } from "react-icons/md";
 import { API_ROUTES } from "../../services/route";
 
-type NavItem = { label: string; to: string; icon: ComponentType<{ size?: number }> };
+import { useAuth } from "../../auth/AuthContext";
+
+type NavItem = { label: string; to: string; icon: ComponentType<{ size?: number }>; adminOnly?: boolean };
 
 // Same page list as before, restyled to match NCET's #sidebar-menu exactly
 // (icon + label rows, grouped by .menu-title sections, orange active/hover).
@@ -40,6 +42,7 @@ const NAV_GROUPS: { title?: string; items: NavItem[] }[] = [
     items: [
       { label: "Dashboard", to: "/", icon: DashboardIcon },
       { label: "Site Settings", to: "/site-settings", icon: SettingsIcon },
+      { label: "Users", to: "/users", icon: GroupIcon, adminOnly: true },
     ],
   },
   {
@@ -100,6 +103,8 @@ const NAV_GROUPS: { title?: string; items: NavItem[] }[] = [
 ];
 
 export function SidebarContent({ collapsed = false }: { collapsed?: boolean }) {
+  const { user } = useAuth();
+  
   return (
     <Box py="10px" pb="30px">
       {NAV_GROUPS.map((group, i) => (
@@ -119,7 +124,7 @@ export function SidebarContent({ collapsed = false }: { collapsed?: boolean }) {
               {group.title}
             </Text>
           )}
-          {group.items.map((item) => {
+          {group.items.filter(item => !(item.adminOnly && user?.role !== "admin")).map((item) => {
             const Icon = item.icon;
             return (
               <Box as="li" key={item.to} listStyleType="none">
