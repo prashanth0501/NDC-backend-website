@@ -1,0 +1,824 @@
+{
+  "question-banks": {
+    "data": {
+      "B.Com (Hons)": {
+        "2022": {
+          "semester1": [
+            {
+              "subjectName": "MATHEMATICAL APPLICATIONS IN BUSINESS (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COMHONS_MATHEMATICAL_APPLICATIONS_IN_BUSINESS_CBCS_R_APRIL_2022_cb8acfdccc.pdf"
+            },
+            {
+              "subjectName": "ORGANISATION CULTURE AND MANAGEMENT PRACTICE (CBCS-F)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COMHON_ORGANISATION_CULTURE_AND_MANAGEMENT_PRACTICE_CBCS_F_APRIL_2022_65e802f3a9.pdf"
+            },
+            {
+              "subjectName": "MACRO ENVIRONMENT FOR BUSINESS DECISIONS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_FINANCIAL_ACCOUNTING_AND_MANAGEMENT_CBCS_APRIL_2022_0bbdd6a488.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "MARKETING ENVIRONMENT (CBCS-F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COMHONS_MARKETING_ENVIRONMENT_CBCS_F_APRIL_2022_8fd11e43ed.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL mANAGEMENT(CBCS-F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COMHONS_FINANCIAL_m_ANAGEMENTCBCS_FAPRIL_2022_a5ab1e54d1.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL MANAGEMNT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COM_HONSFINANCIAL_MANAGEMNT_CBCS_75086aa68d.pdf"
+            },
+            {
+              "subjectName": "COSTING-1",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COM_HON_COSTING_1_APRIL_2022_9b90bc8545.pdf"
+            },
+            {
+              "subjectName": "PRACTICAL FOR SKILL DEVELOPMENT (CBCS-F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COMHONS_PRACTICAL_FOR_SKILL_DEVELOPMENT_CBCS_F_APRIL_2022_53df887840.pdf"
+            },
+            {
+              "subjectName": "STATISTICAL APPLICATIONS IN BUSINESS DECISSIONS-II (CBCS-F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COMHONS_STATISTICAL_APPLICATIONS_IN_BUSINESS_DECISSIONS_II_CBCS_F_MARCH_APRIL_2022_1a9eb51eaa.pdf"
+            },
+            {
+              "subjectName": "CORPORATE ACCOUNTING-II (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COMHONS_CORPORATE_ACCOUNTING_II_CBCSAPRIL_2022_74a666c01f.pdf"
+            }
+          ],
+          "semester3": [
+            {
+              "subjectName": "CONTEMPORARY BANKING PRACTICES (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_HONS_CONTEMPORARY_BANKING_PRACTICES_CBCS_SEP_OCT_2022_79894acf25.pdf"
+            },
+            {
+              "subjectName": "FUDAMENTALS OF DATA ANALYSIS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_HONOURS_CBCS_FUDAMENTALS_OF_DATA_ANALYSIS_SEPOCT_2022_b78293fc6d.pdf"
+            }
+          ],
+          "semester4": [
+            {
+              "subjectName": "INTERNATIONAL FINANCE (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_INTERNATIONAL_FINANCE_SEPOCT_2022_c803309291.pdf"
+            },
+            {
+              "subjectName": "COSTING METHODS (CBCS-R-RE)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_COSTING_METHODS_CBCS_R_RE_MARCH_APRIL_2022_925857a70e.pdf"
+            },
+            {
+              "subjectName": "ADVANCED FINANCIAL MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_FINANCIAL_MANAGEMENT_CBCS_APRIL_2022_2124e51184.pdf"
+            },
+            {
+              "subjectName": "ADVANCED ACCOUNTING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_ACCOUNTING_CBCS_MARCH_APRIL_2022_6214c215b6.pdf"
+            },
+            {
+              "subjectName": "INCOME TAX-I (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BOM_INCOME_TAX_I_CBCS_MARCHAPRIL_2022_bf5c233e6b.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_PRACTICALS_ON_SKILL_DEVELOPMENT_CBCS_APRIL_2022_5ff0356702.pdf"
+            },
+            {
+              "subjectName": "METHODS AND TECHNIQUES OF COST ACCOUNTING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_METHODS_AND_TECHNIQUES_OF_COST_ACCOUNTING_CBCS_MARCHAPRIL_2022_8fdb26f420.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL REPORTING STANDARDS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_REPORTING_STANDARDS_CBCS_MARCHAPRIL_2022_d2ce45405d.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_MANAGEMENT_CBCS_APRIL_2022_047c1ba18f.pdf"
+            },
+            {
+              "subjectName": "GOODS AND SERVICES TAX (CBCS -R)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_GOODS_AND_SERVICES_TAX_CBCS_R_APRIL_2022_05a2661756.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL SERVICES (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_FINANCIAL_SERVICES_CBCS_APRIL_2022_90e10bbac7.pdf"
+            }
+          ]
+        },
+        "2023": {
+          "semester1": [
+            {
+              "subjectName": "ADVANCED ACCOUNTING",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_ACCOUNTING_CBCS_SCHEME_MARCH_APRIL_2023_731a7bfeec.pdf"
+            },
+            {
+              "subjectName": "AUDITING AND CORPORATE GOVERNANCE",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_AUDITING_AND_CORPORATE_GOVERNANCE_CBCS_SCHEME_REGULAR_AND_REPEATERS_MARCH_APRIL_2023_fe7c283b27.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL SERVICES",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_FINANCIAL_SERVICES_CBCS_SCHEME_REGULAR_MARCH_APRIL_2023_2e88afa8d7.pdf"
+            },
+            {
+              "subjectName": "INCOME TAX-I",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INCOME_TAX_I_CBCS_SCHEME_MARCH_APRIL_2023_ae01709eae.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL REPORTING STANDARDS",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_REPORTING_STANDARDS_CBCS_SCHEME_REPEATERS_2016_17_AND_ONWARDS_MARCH_APRIL_2023_6e9a4d901c.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_PRACTICALS_ON_SKILL_DEVELOPMENT_CBCS_SCHEME_REGULAR_MARCH_APRIL_2023_38832d6030.pdf"
+            }
+          ]
+        }
+      },
+      "BCA": {
+        "2022": {
+          "semester1": [
+            {
+              "subjectName": "KANNADA BASHA PATYA -3 (CBCS -F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_KANNADA_BASHA_PATYA_3_CBCS_F_MARCH_APRIL_2022_abd7d4133c.pdf"
+            },
+            {
+              "subjectName": "HINDI (CBCS F & R)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_HINDI_CBCS_F_R_MARCHAPRIL_2022_6e27c0831d.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL ACCOUNTING AND MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_FINANCIAL_ACCOUNTING_AND_MANAGEMENT_CBCS_APRIL_2022_ccdfc3aebc.pdf"
+            },
+            {
+              "subjectName": "SANSKRIT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_SANSKRIT_CBCS_MARCH_APRIL_2022_d4027c6f33.pdf"
+            },
+            {
+              "subjectName": "OPERATING SYSTEM (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OPERATING_SYSTEM_CBCS_APRIL_2022_f3f875a7e0.pdf"
+            },
+            {
+              "subjectName": "OBJECT ORIENTED PROGRAMMING USING C++ (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OBJECT_ORIENTED_PROGRAMMING_USING_C_CBCS_MARCH_APRIL_2022_53997262dd.pdf"
+            },
+            {
+              "subjectName": "Computer Organization",
+              "subjectPdf": "/pdfs/question-bank/1_SEM_BCA_COMPUTER_ORGANIZATION_CBCS_SCHEME_MARCH_APRIL_2023_5145796585.pdf"
+            },
+            {
+              "subjectName": "Discrete Mathematics",
+              "subjectPdf": "/pdfs/question-bank/1_SEM_BCA_DISCRETE_MATHEMATICS_CBCS_SCHEME_MARCH_APRIL_2023_01ab446e5c.pdf"
+            },
+            {
+              "subjectName": "KANNADA BHASHA PATYA-I",
+              "subjectPdf": "/pdfs/question-bank/1_SEM_BCA_KANNADA_BHASHA_PATYA_I_CBCS_SCHEME_REPEATERS_MARCH_APRIL_2023_0353f26083.pdf"
+            },
+            {
+              "subjectName": "Nibandh Alekhan, Tippan ar Prativedan",
+              "subjectPdf": "/pdfs/question-bank/1_SEM_BCA_NIBANDH_ALEKHANTIPPANAUR_PRATIVEDAN_HINDI_NEP_SEMESTER_SCHEME_FRESHERS_AND_REPEATERS_2021_2023_ONWARDS_MARCH_APRIL_2023_e63650ba15.pdf"
+            },
+            {
+              "subjectName": "PROBLEM SOLVING TECHNIQUES USING 'C'",
+              "subjectPdf": "/pdfs/question-bank/1_SEM_BCA_PROBLEM_SOLVING_TECHNIQUES_USING_C_CBCS_SCHEME_MARCH_APRIL_2023_9870b30152.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "English",
+              "subjectPdf": "/pdfs/question-bank/English_3_e48863f265.pdf"
+            },
+            {
+              "subjectName": "Computer Architecture",
+              "subjectPdf": "/pdfs/question-bank/Computer_Architecture_9d5ccae3c1.pdf"
+            },
+            {
+              "subjectName": "Object Oriented Programming Using Java",
+              "subjectPdf": "/pdfs/question-bank/Object_Oriented_Programming_Using_Java_e99dddd182.pdf"
+            },
+            {
+              "subjectName": "Hindi",
+              "subjectPdf": "/pdfs/question-bank/Hindi_3_218621efff.pdf"
+            },
+            {
+              "subjectName": "Database Management System",
+              "subjectPdf": "/pdfs/question-bank/Database_Management_System_a141c1f91f.pdf"
+            },
+            {
+              "subjectName": "Sanskrit",
+              "subjectPdf": "/pdfs/question-bank/Sanskrit_2_df47536e3f.pdf"
+            },
+            {
+              "subjectName": "Kannada",
+              "subjectPdf": "/pdfs/question-bank/Kannada_2_67dd30d020.pdf"
+            }
+          ],
+          "semester3": [
+            {
+              "subjectName": "KANNADA BASHA PATYA -3 (CBCS -F)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_KANNADA_BASHA_PATYA_3_CBCS_F_MARCH_APRIL_2022_84722b6aa0.pdf"
+            },
+            {
+              "subjectName": "HINDI (CBCS F & R)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_HINDI_CBCS_F_R_MARCHAPRIL_2022_f097bca042.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL ACCOUNTING AND MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_FINANCIAL_ACCOUNTING_AND_MANAGEMENT_CBCS_APRIL_2022_f6aae59a0a.pdf"
+            },
+            {
+              "subjectName": "SANSKRIT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_SANSKRIT_CBCS_MARCH_APRIL_2022_f35a5bfaa1.pdf"
+            },
+            {
+              "subjectName": "OPERATING SYSTEM (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OPERATING_SYSTEM_CBCS_APRIL_2022_6aaa554e0e.pdf"
+            },
+            {
+              "subjectName": "OBJECT ORIENTED PROGRAMMING USING C++ (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OBJECT_ORIENTED_PROGRAMMING_USING_C_CBCS_MARCH_APRIL_2022_86de116437.pdf"
+            }
+          ],
+          "semester4": [
+            {
+              "subjectName": "KANNADA BHASHA PATYA (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_CBCS_KANNADA_BHASHA_PATYA_SEPOCT_2022_7dc4e4f5bd.pdf"
+            },
+            {
+              "subjectName": "HINDI (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_CBCS_HINDI_SEPOCT_2022_ec384e062a.pdf"
+            },
+            {
+              "subjectName": "TAMIL LANGUAGE(CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BAB_Sc_BCABCOMBBABHM_CBCS_TAMIL_LANGUAGE_SEPOCT_2022_faa79274e0.pdf"
+            },
+            {
+              "subjectName": "SANSKRIT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCABHM_CBCS_SANSKRIT_42a5d08442.pdf"
+            },
+            {
+              "subjectName": "SOFTWARE ENGINEERING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_SOFTWARE_ENGINEERING_CBCS_SEP_OCT_2022_7b91dfc913.pdf"
+            },
+            {
+              "subjectName": "ENGLISH LANGUAGE(CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_ENGLISH_LANGUAGECBCSSEP_OCT_2022_e0c76ebb5e.pdf"
+            },
+            {
+              "subjectName": ".NET PROGRAMMING",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_CBCS_VB_NET_PROGRAMMING_SEPOCT_2022_24f8feeb9e.pdf"
+            },
+            {
+              "subjectName": "UNIX AND SHELL PROGRAMMING",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_BCA_CBCS_UNIX_AND_SHELL_PROGRAMMING_SEPOCT_2022_5cd97fcf9b.pdf"
+            }
+          ],
+          "semester5": [
+            {
+              "subjectName": "THEORY OF COMPUTATION (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_THEORY_OF_COMPUTATION_CBCS_APRIL_2022_97788bb21a.pdf"
+            },
+            {
+              "subjectName": "JAVA PROGRAMMING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_JAVA_PROGRAMMING_CBCS_MARCH_APRIL_2022_2c795b2ce5.pdf"
+            },
+            {
+              "subjectName": "DATA COMMUNICATION AND NETWORKS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_DATA_COMMUNICATION_AND_NETWORKS_CBCS_MARCHAPRIL_2022_397eae78bf.pdf"
+            },
+            {
+              "subjectName": "COMPUTER ARCHITECTURE",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_COMPUTER_ARCHITECTURE_MARCH_APRIL_2022_0c75338f5d.pdf"
+            },
+            {
+              "subjectName": "ARTIFICIAL INTELLIGENCE (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_ARTIFICIAL_INTELLIGENCE_CBCS_MARCH_APRIL_2022_62aaf68792.pdf"
+            },
+            {
+              "subjectName": "ANALYSIS AND DESIGN OF ALGORITHM (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_ANALYSIS_AND_DESIGN_OF_ALGORITHM_CBCS_MARCH_APRIL_2022_e0b33091c6.pdf"
+            }
+          ],
+          "semester6": [
+            {
+              "subjectName": "SOFTWARE TESTING",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_HINDI_NEP_MAYJUNE_2022_12ed9a021a.pdf"
+            },
+            {
+              "subjectName": "PROFESSIONAL AND BUSINESS COMMUNICATION",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_BCA_CBCS_PROFESSIONAL_AND_BUSINESS_COMMUNICATION_SEP_OCT_2022_83f54ed00b.pdf"
+            },
+            {
+              "subjectName": "WEB PROGRAMMING",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_BCA_CBCS_WEB_PROGRAMMING_SEPOCT_2022_3c8e415507.pdf"
+            },
+            {
+              "subjectName": "THEORY OF COMPUTATION",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_BCA_CBCS_THEORY_OF_COMPUTATION_SEPOCT_2022_02a641a0f8.pdf"
+            }
+          ]
+        },
+        "2023": {
+          "semester1": [
+            {
+              "subjectName": "FINANCIAL ACCOUNTING AND MANAGEMENT",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_FINANCIAL_ACCOUNTING_AND_MANAGEMENT_CBCS_SCHEME_MARCH_APRIL_2023_e2e5015c6b.pdf"
+            },
+            {
+              "subjectName": "GENERAL ENGLISH - III",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_GENERAL_ENGLISH_III_CBCS_SCHEME_REPEATERS_2019_20_MARCH_APRIL_2023_929674f21f.pdf"
+            },
+            {
+              "subjectName": "KANNADA BHASHA PATYA",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_KANNADA_BHASHA_PATYA_REPEATERS_MARCH_APRIL_2023_e315e1cb69.pdf"
+            },
+            {
+              "subjectName": "KAVYA SAMRUDDHE -III HINDI",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_KAVYA_SAMRUDDHE_III_HINDI_CBCS_SEMESTER_SCHEME_bfba00a56e.pdf"
+            },
+            {
+              "subjectName": "OBJECT ORIENTED PROGRAMMING USING C++",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OBJECT_ORIENTED_PROGRAMMING_USING_C_CBCS_SCHEME_MARCH_APRIL_2023_77462c28d3.pdf"
+            },
+            {
+              "subjectName": "OPERATING SYSTEM",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_BCA_OPERATING_SYSTEM_CBCS_SCHEME_MARCH_APRIL_2023_05ccb5d7c9.pdf"
+            },
+            {
+              "subjectName": "GANAKA SOURABHA - 3 KANNADA (NEP SCHEME FRESHER)",
+              "subjectPdf": "/pdfs/question-bank/3_SEM_BCA_GANAKA_SOURABHA_3_KANNADA_NEP_SCHEME_FRESHER_MARCH_APRIL_2023_65324ec07e.pdf"
+            },
+            {
+              "subjectName": "NEELAKANTHA VIJAYA CHAMPU - IV ASHWARA AND SAMSKRITA VIJNANAM - III SANSKRIT (NEP FRESHERS SCHEME 2022-23)",
+              "subjectPdf": "/pdfs/question-bank/3_SEM_BCA_NEELAKANTHA_VIJAYA_CHAMPU_IV_ASHWARA_AND_SAMSKRITA_VIJNANAM_III_SANSKRIT_NEP_FRESHERS_SCHEME_2022_23_MARCH_APRIL_2023_c30e86ca9b.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "Analysis and Design of Algorithm",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_ANALYSIS_AND_DESIGN_OF_ALGORITHM_CBCS_SCHEME_MARCH_APRIL_2023_25d017384e.pdf"
+            },
+            {
+              "subjectName": "ARTIFICIAL INTELLIGENCE (CBCS SCHEME)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_ARTIFICIAL_INTELLIGENCE_CBCS_SCHEME_MARCH_APRIL_2023_991bf8e73d.pdf"
+            },
+            {
+              "subjectName": "DATA COMMUNICATION AND NETWORKS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_DATA_COMMUNICATION_AND_NETWORKS_CBCS_SCHEME_MARCH_APRIL_2023_108f6de980.pdf"
+            },
+            {
+              "subjectName": "Data Mining (CBCS Scheme)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_DATA_MINING_CBCS_SCHEME_MARCH_APRIL_2023_c371a35a33.pdf"
+            },
+            {
+              "subjectName": "Java Programming (CBCS Scheme)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_JAVA_PROGRAMMING_CBCS_SCHEME_MARCH_APRIL_2023_4bb2879388.pdf"
+            },
+            {
+              "subjectName": "Theory of Computation (CBCS Scheme 2019-20) SECTION -A",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BCA_THEORY_OF_COMPUTATION_CBCS_SCHEME_2019_20_MARCH_APRIL_2023_6becbc1d01.pdf"
+            }
+          ]
+        }
+      },
+      "BBA": {},
+      "MBA": {
+        "2022": {
+          "semester1": [
+            {
+              "subjectName": "Employability Skill Development-1(cbcs)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_EMPLOYABILITY_SKILL_DEVELOPMENT_ICBCS_JULY_2022_6459784b62.pdf"
+            },
+            {
+              "subjectName": "Economics For Business Decisions",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_ECONOMICS_FOR_BUSINESS_DECISIONS_CBCSJULY_2022_9b45ff382d.pdf"
+            },
+            {
+              "subjectName": "Business Statistics(CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_BUSINESS_STATISTICS_CBCS_JULY_2022_ffff689def.pdf"
+            },
+            {
+              "subjectName": "Business Planning and Regulations (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_BUSINESS_PLANNING_AND_REGULATIONS_CBCS_JULY_2022_d8119c0241.pdf"
+            },
+            {
+              "subjectName": "Management and Organisational Behaviour (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_MANAGEMENT_AND_ORGANISATIONAL_BEHAVIOURCBCS_JULY_2022_c85594d0dd.pdf"
+            },
+            {
+              "subjectName": "Managerial Accounting",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_MANAGERIAL_ACCOUNTING_JULY_2022_804e8f697a.pdf"
+            },
+            {
+              "subjectName": "Martketing Management (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_MBA_MARKETING_MANAGEMENT_CBCS_JULY_2022_f3d384bd08.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "Business Research Methods (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_ND_SEM_MBA_BUSINESS_RESEARCH_METHODS_CBCS_DECEMBER_2022_dd700d818f.pdf"
+            },
+            {
+              "subjectName": "Business Analytics(CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_ND_SEM_MBA_BUSINESS_ANALYTICSCBCSDECEMBER_2022_42c2e245c0.pdf"
+            },
+            {
+              "subjectName": "Production and Opertions Research (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_ND_SEM_MBA_PRODUCTION_AND_OPERATIONS_RESEARCH_CBCSDECEMBER_2022_de9e785c5b.pdf"
+            },
+            {
+              "subjectName": "Managing Human Resources (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_ND_SEM_MBA_MANAGING_HUMAN_RESOURCES_CBCS_DECEMBER_2022_c093db9f06.pdf"
+            },
+            {
+              "subjectName": "Employability Skill Development-||",
+              "subjectPdf": "/pdfs/question-bank/3_db9e5c161c.pdf"
+            },
+            {
+              "subjectName": "Entrepreneurship and Start-Ups Management (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_ND_SEM_MBA_ENTREPRENEURSHIP_AND_START_UPS_MANAGEMENTCBCS_DECEMBER_2022_b4da17341b.pdf"
+            },
+            {
+              "subjectName": "Financial Management (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_07fba8b090.pdf"
+            }
+          ]
+        }
+      },
+      "B.Com": {
+        "2022": {
+          "semester1": [
+            {
+              "subjectName": "HINDI (NEP)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_HINDI_NEP_MAYJUNE_2022_394b1ff130.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL ACCOUNTING-I (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_FINANCIAL_ACCOUNTING_I_CBCS_MARCH_APRIL_2022_00986f59a2.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL ACCOUNTING-I (CBCS) MARCH-APRIL",
+              "subjectPdf": "/pdfs/question-bank/3_a98654866a.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL ACCOUNTING (NEP CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_92daa7f046.pdf"
+            },
+            {
+              "subjectName": "ENGLISH LANGUAGE (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/5_81b8c6c91a.pdf"
+            },
+            {
+              "subjectName": "ENGLISH LANGUAGE (CBCS NEP-F)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_ENGLISH_LANGUAGE_CBCS_NEP_F_MAY_JUNE_2022_16041f34cf.pdf"
+            },
+            {
+              "subjectName": "CORPORATE STRUCTURE AND ADMINISTRATION (CBCS -R)",
+              "subjectPdf": "/pdfs/question-bank/7_3bbbcd10f9.pdf"
+            },
+            {
+              "subjectName": "BUSINESS DYNAMICS AND ENTREPRENEURSHIP (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/8_5d4aad6c8c.pdf"
+            },
+            {
+              "subjectName": "VANIJYYA SOURABHA - 1 (NEP)",
+              "subjectPdf": "/pdfs/question-bank/9_6d8bb83f1a.pdf"
+            },
+            {
+              "subjectName": "INDIAN CONSTITUTION AND HUMAN RIGHTS (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_INDIAN_CONSTITUTION_AND_HUMAN_RIGHTS_CBCS_R_APRILMAY_2022_e2b8fdcd7c.pdf"
+            },
+            {
+              "subjectName": "INDIAN FINANCIAL INSTITUTIONS AND MARKETS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_260624bcbb.pdf"
+            },
+            {
+              "subjectName": "KANNADA BASHA PATYA (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/3_5e504d23f5.pdf"
+            },
+            {
+              "subjectName": "KANNADA BASHA PATYA -1 (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/4_b23b1ccb29.pdf"
+            },
+            {
+              "subjectName": "PERSONAL FINANCE AND PLANNING (NEP-CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_0d22af5341.pdf"
+            },
+            {
+              "subjectName": "PRACTICAL ON SKILL DEVELOPMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_2de88414ef.pdf"
+            },
+            {
+              "subjectName": "PRINCIPLES OF MARKETING (NEP)&CBCS)",
+              "subjectPdf": "/pdfs/question-bank/7_ba69117cad.pdf"
+            },
+            {
+              "subjectName": "SANSKRIT (CBCS NEP)",
+              "subjectPdf": "/pdfs/question-bank/8_c9c8fb291b.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "HINDI",
+              "subjectPdf": "/pdfs/question-bank/Hindi_2_aa963f386e.pdf"
+            },
+            {
+              "subjectName": " English",
+              "subjectPdf": "/pdfs/question-bank/English_2_443f1a1026.pdf"
+            },
+            {
+              "subjectName": "Advance Financial Accounting",
+              "subjectPdf": "/pdfs/question-bank/Advance_Financial_Accounting_503ebe0298.pdf"
+            },
+            {
+              "subjectName": "Sanskrit",
+              "subjectPdf": "/pdfs/question-bank/Sanskrit_1_f59909d5f1.pdf"
+            },
+            {
+              "subjectName": "Kannada",
+              "subjectPdf": "/pdfs/question-bank/Kannada_1_8c7b48962e.pdf"
+            },
+            {
+              "subjectName": "Environmental Studies",
+              "subjectPdf": "/pdfs/question-bank/Environmental_Studies_1142a35ef5.pdf"
+            },
+            {
+              "subjectName": "Business Mathematics",
+              "subjectPdf": "/pdfs/question-bank/Business_Mathematics_72206e1bc6.pdf"
+            },
+            {
+              "subjectName": "Spoken English for Corporate Jobs",
+              "subjectPdf": "/pdfs/question-bank/Spoken_English_for_Corporate_Jobs_9ca46ad8e1.pdf"
+            },
+            {
+              "subjectName": "Law and Practice of Banking",
+              "subjectPdf": "/pdfs/question-bank/Law_and_Practice_of_Banking_246c0bbd94.pdf"
+            },
+            {
+              "subjectName": "Corporate Administration(Core- Elective)",
+              "subjectPdf": "/pdfs/question-bank/Corporate_Administration_Core_Elective_81bf0915a4.pdf"
+            }
+          ],
+          "semester3": [
+            {
+              "subjectName": "BUSINESS ETHICS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/1_53759777e9.pdf"
+            },
+            {
+              "subjectName": "BUSINESS ETHICS (CBCS) BUSINESS DATA ANALYSIS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/2_6b413db911.pdf"
+            },
+            {
+              "subjectName": "HINDI (CBCS F&R)",
+              "subjectPdf": "/pdfs/question-bank/3_1050f72ca3.pdf"
+            },
+            {
+              "subjectName": "SUVARNA SAMPADA-III(CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/4_aed903e404.pdf"
+            },
+            {
+              "subjectName": "SANSKRIT(CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_ee3647470e.pdf"
+            },
+            {
+              "subjectName": "QUANTITATIVE ANALYSIS FOR BUSINESS DECISIONS-II (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/6_52ca9b6518.pdf"
+            },
+            {
+              "subjectName": "PUBLIC RELATIONS AND CORPORATE COMMUNICATION (CBCS F+R)",
+              "subjectPdf": "/pdfs/question-bank/7_282892d4ba.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT",
+              "subjectPdf": "/pdfs/question-bank/8_66ce1659fc.pdf"
+            },
+            {
+              "subjectName": "HINDI (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/9_f279612b45.pdf"
+            },
+            {
+              "subjectName": "BUSINESS ETHICS (CBCS-RE)",
+              "subjectPdf": "/pdfs/question-bank/10_445cf44a3a.pdf"
+            },
+            {
+              "subjectName": "CORPORATE ACCOUNTING (CBCS )",
+              "subjectPdf": "/pdfs/question-bank/11_1ce4a3a625.pdf"
+            },
+            {
+              "subjectName": "CORPORATE ACCOUNTING -1",
+              "subjectPdf": "/pdfs/question-bank/12_a52d64952e.pdf"
+            },
+            {
+              "subjectName": "CULTURE,DIVERSITY AND SOCIETY (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/13_f61667616d.pdf"
+            },
+            {
+              "subjectName": "ENGLISH LANGUAGE (CBCS F&R)",
+              "subjectPdf": "/pdfs/question-bank/14_490e6c3d3c.pdf"
+            },
+            {
+              "subjectName": "ENGLISH LANGUAGE (CBCS-R)",
+              "subjectPdf": "/pdfs/question-bank/15_31026b3627.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/16_98a77003c8.pdf"
+            },
+            {
+              "subjectName": "KANNADA BASHA PATYA-3 (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/17_317beb65bc.pdf"
+            }
+          ],
+          "semester4": [
+            {
+              "subjectName": "SANSKRIT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_SANSKRIT_SEPOCT_2022_f371a0526f.pdf"
+            },
+            {
+              "subjectName": "LANGUAGE ENGLISH - II (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_LANGUAGE_ENGLISH_II_SEPOCT_2022_6e2ffb7080.pdf"
+            },
+            {
+              "subjectName": "KANNADA BHASHA PATYA (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_KANNADA_BHASHA_PATYA_SEPOCT_2022_165d1684f0.pdf"
+            },
+            {
+              "subjectName": "HINDI MBS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COMMBS_CBCS_HINDI_SEPOCT_2022_6da612bce3.pdf"
+            },
+            {
+              "subjectName": "CBCS COST ACCOUNTING",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_COST_ACCOUNTING_SEPOCT_2022_994e594f5b.pdf"
+            },
+            {
+              "subjectName": "GOODS AND SERVICES TAX (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_GOODS_AND_SERVICES_TAX_SEPOCT_2022_1e46876d16.pdf"
+            },
+            {
+              "subjectName": "ADVANCED CORPORATE ACCOUNTING",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_ADVANCED_CORPORATE_ACCOUNTING_SEPOCT_2022_853347ee96.pdf"
+            },
+            {
+              "subjectName": "E-BUSINESS AND ACCOUNTING",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_GEN_CBCS_E_BUSINESS_AND_ACCOUNTING_SEPOCT_2022_f52e87565a.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_PRACTICALS_ON_SKILL_DEVELOPMENT_SEPOCT_2022_67880ed493.pdf"
+            },
+            {
+              "subjectName": "BUSINESS REGULATORY FRAMEWORK",
+              "subjectPdf": "/pdfs/question-bank/4_TH_SEM_B_COM_CBCS_BUSINESS_REGULATORY_FRAMEWORK_SEPOCT_2022_5951337542.pdf"
+            }
+          ],
+          "semester5": [
+            {
+              "subjectName": "INTERNATIONAL FINANCE (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_INTERNATIONAL_FINANCE_SEPOCT_2022_b3cc181a72.pdf"
+            },
+            {
+              "subjectName": "COSTING METHODS (CBCS-R-RE)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_COSTING_METHODS_CBCS_R_RE_MARCH_APRIL_2022_905e2de6da.pdf"
+            },
+            {
+              "subjectName": "ADVANCED FINANCIAL MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_FINANCIAL_MANAGEMENT_CBCS_APRIL_2022_877b29f580.pdf"
+            },
+            {
+              "subjectName": "ADVANCED ACCOUNTING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_ACCOUNTING_CBCS_MARCH_APRIL_2022_99ae822ceb.pdf"
+            },
+            {
+              "subjectName": "INCOME TAX-I (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_BOM_INCOME_TAX_I_CBCS_MARCHAPRIL_2022_7cffeb6846.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_PRACTICALS_ON_SKILL_DEVELOPMENT_CBCS_APRIL_2022_0b2653ff51.pdf"
+            },
+            {
+              "subjectName": "METHODS AND TECHNIQUES OF COST ACCOUNTING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_METHODS_AND_TECHNIQUES_OF_COST_ACCOUNTING_CBCS_MARCHAPRIL_2022_4d3e2d46fb.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL REPORTING STANDARDS (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_REPORTING_STANDARDS_CBCS_MARCHAPRIL_2022_932db31b8c.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_MANAGEMENT_CBCS_APRIL_2022_2fd698ab07.pdf"
+            },
+            {
+              "subjectName": "GOODS AND SERVICES TAX (CBCS -R)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_GOODS_AND_SERVICES_TAX_CBCS_R_APRIL_2022_9d42067325.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL SERVICES (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_FINANCIAL_SERVICES_CBCS_APRIL_2022_a4068fc563.pdf"
+            }
+          ],
+          "semester6": [
+            {
+              "subjectName": "INTERNATIONAL FINANCE (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_INTERNATIONAL_FINANCE_SEPOCT_2022_ea7563b00c.pdf"
+            },
+            {
+              "subjectName": "INCOME TAX - II (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_INCOME_TAX_II_SEPOCT_2022_6a664d6c2d.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_PRACTICALS_ON_SKILL_DEVELOPMENT_SEPOCT_2022_d65811542c.pdf"
+            },
+            {
+              "subjectName": "PERFORMANCE MANAGEMENT (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_PERFORMANCE_MANAGEMENT_SEPOCT_2022_428d70f2f7.pdf"
+            },
+            {
+              "subjectName": "PRINCIPLES AND PRACTICE OF AUDITING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_PRINCIPLES_AND_PRACTICE_OF_AUDITING_SEPOCT_2022_f0d283e3ef.pdf"
+            },
+            {
+              "subjectName": "MANAGEMENT ACCOUNTING (CBCS)",
+              "subjectPdf": "/pdfs/question-bank/6_TH_SEM_B_COM_CBCS_MANAGEMENT_ACCOUNTING_SEPOCT_2022_50d3862835.pdf"
+            }
+          ],
+          "semester7": [],
+          "semester8": [],
+          "semester9": []
+        },
+        "2023": {
+          "semester1": [
+            {
+              "subjectName": "Corporate Structure and Administration",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_CORPORATE_STRUCTURE_AND_ADMINISTRATION_CBCS_SCHEME_REPEATERS_2019_2020_ONWARDS_MARCH_APRIL_2023_c35681b0be.pdf"
+            },
+            {
+              "subjectName": "Financial Accounting - I",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_FINANCIAL_ACCOUNTING_I_CBCS_SCHEME_REGULAR_2019_2020_MARCH_APRIL_2023_65b4b382bc.pdf"
+            },
+            {
+              "subjectName": "Indian Financial Institutions andMarkets",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_INDIAN_FINANCIAL_INSTITUTIONS_AND_MARKETS_CBCS_SEMESTER_SCHEME_REGULAR_AND_REPEATERS_2019_2020_MARCH_APRIL_2023_348c4c0cc5.pdf"
+            },
+            {
+              "subjectName": "Kannada Language",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_KANNADA_BHASHA_PATYA_I_CBCS_SCHEME_REPEATERS_MARCH_APRIL_2023_2_bcec48c079.pdf"
+            },
+            {
+              "subjectName": "KANNADA BHASHA PATYA-I",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_KANNADA_BHASHA_PATYA_I_CBCS_SCHEME_REPEATERS_MARCH_APRIL_2023_0a4a87281d.pdf"
+            },
+            {
+              "subjectName": "Practicalon Skill Development",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_PRACTICAL_ON_SKILL_DEVELOPMENT_MARCH_APRIL_2023_d482b15416.pdf"
+            },
+            {
+              "subjectName": "Raghuvamsham - I Canto, Grammar and Comprehension",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COM_SANSKRIT_RAGHUVAMSHAM_I_CANTOGRAMMAR_AND_COMPREHENSION_NEP_SCHEME_2021_2022_AND_ONWARDS_MARCH_APRIL_2023_9a19dcd7d1.pdf"
+            },
+            {
+              "subjectName": "LANGUAGE HINDI(AECC)",
+              "subjectPdf": "/pdfs/question-bank/1_ST_SEM_B_COMMBSB_COM_HON_HINDI_GADYA_AUR_VYAKARAN_NEP_SEMESTER_FRESHER_AND_REPEATER_2021_2022_ONWARDS_SCHEME_MARCH_APRIL_2023_af9812679b.pdf"
+            }
+          ],
+          "semester2": [
+            {
+              "subjectName": "Corporate Accounting",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COM_CORPORATE_ACCOUNTING_CBCS_SCHEME_REPEATERS_2019_20_MARCH_APRIL_2023_87692316de.pdf"
+            },
+            {
+              "subjectName": "KANNADA BHASHA PATYA-3",
+              "subjectPdf": "/pdfs/question-bank/3_RD_SEM_B_COM_KANNADA_BHASHA_PATYA_3_CBCS_SCHEME_REPEATERS_MARCH_APRIL_2023_1_f072d614ab.pdf"
+            }
+          ],
+          "semester3": [
+            {
+              "subjectName": "ADVANCED ACCOUNTING",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_ADVANCED_ACCOUNTING_CBCS_SCHEME_MARCH_APRIL_2023_9f31594162.pdf"
+            },
+            {
+              "subjectName": "AUDITING AND CORPORATE GOVERNANCE",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_AUDITING_AND_CORPORATE_GOVERNANCE_CBCS_SCHEME_REGULAR_AND_REPEATERS_MARCH_APRIL_2023_349a90a6e4.pdf"
+            },
+            {
+              "subjectName": "FINANCIAL SERVICES",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_FINANCIAL_SERVICES_CBCS_SCHEME_REGULAR_MARCH_APRIL_2023_9cd66b2f7c.pdf"
+            },
+            {
+              "subjectName": "INCOME TAX-I",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INCOME_TAX_I_CBCS_SCHEME_MARCH_APRIL_2023_027235dc0d.pdf"
+            },
+            {
+              "subjectName": "INTERNATIONAL FINANCIAL REPORTING STANDARDS",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_INTERNATIONAL_FINANCIAL_REPORTING_STANDARDS_CBCS_SCHEME_REPEATERS_2016_17_AND_ONWARDS_MARCH_APRIL_2023_15faed4042.pdf"
+            },
+            {
+              "subjectName": "PRACTICALS ON SKILL DEVELOPMENT",
+              "subjectPdf": "/pdfs/question-bank/5_TH_SEM_B_COM_PRACTICALS_ON_SKILL_DEVELOPMENT_CBCS_SCHEME_REGULAR_MARCH_APRIL_2023_d869823d68.pdf"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "students": {
+    "data": {
+      "BannerSection": {
+        "title": "Students",
+        "image": "/images/students/Group_153_3_2aeab4ed49.png"
+      },
+      "MentoringCell": {
+        "title": "Mentoring Cell",
+        "description": "The basic idea of Mentoring cell is to create a conducive environment for faculty (Mentor) and student (Mentee) relationship. In order to resolve day to day academic problems of the students the following guidelines are followed in our college NDC. The main objective is to motivate the students and develop confidence to take up challenging tasks in their live and help the society in the nation building.",
+        "GuideLines": {
+          "title": "Guidelines For Mentors",
+          "points": [
+            "Each mentor is allotted with a batch of 30- 40 students, as suggested by the principal in consultation with respective Head of the Departments.",
+            "Mentors should conduct at least three meetings",
+            "Mentors should take care of mentee’s batch for academic interests and support them for improvement.",
+            "Mentors should encourage students for extracurricular activities within the institute and at university as well as inter-University level.",
+            "Mentors should interact with parents only in case of extreme situations.",
+            "Mentors should maintain records of all the meetings held with mentees/ parents.",
+            "Mentors should update regularly the record in the formats / mentoring form supplied.",
+            "The record has to be handed over to the new mentor in case mentors are changed."
+          ]
+        },
+        "table": [
+          {
+            "name": "Dr. K Rajeswari",
+            "role": "Faculty Coordinator"
+          },
+          {
+            "name": "Mrs. Pushpa",
+            "role": "Faculty In-charge"
+          },
+          {
+            "name": "Mrs. Navatha S",
+            "role": "Faculty In-charge"
+          },
+          {
+            "name": "Mrs. Gayathri B",
+            "role": "Faculty In-charge"
+          }
+        ]
+      },
+      "RedRessalCellSection": {
+        "title": "Redressal Cell",
+        "description": "The Cell enables students to express feelings by initiating and chasing the grievance procedure in accordance with the rules and regulations of the College. ‘Student’s Grievance Cell’ enquires and analyses the nature and pattern of the grievances in a strictly confidential manner. Cell ensures Prominence on fairness with a view to “the right to be heard and right to be treated without bias”. The cell members report directly to principal.",
+        "sections": [
+          {
+            "title": "Our Vision",
+            "description": "To develop a responsive and accountability among all the stakeholders in order to maintain a harmonious educational atmosphere in the institute.",
+            "list": []
+          },
+          {
+            "title": "Our Mission",
+            "description": "",
+            "list": [
+              "To support those students who have been deprived of the services offered by the college, for which he / she is entitled.",
+              "To make officials of the college responsive, accountable and courteous in dealing with the students.",
+              "To ensure effective solution to the students' grievances with an impartial and fair approach."
+            ]
+          },
+          {
+            "title": "Functions",
+            "description": "",
+            "list": [
+              "Redressal of Students’ Grievances to solve their academic and administrative problems.",
+              "To co-ordinate between students and Departments / Sections to redress the grievances.",
+              "To guide ways and means to the students to redress their problems."
+            ]
+          }
+        ],
+        "ProcedureSection": {
+          "title": "Procedure For Loading Complaint",
+          "procedurepoints": [
+            "The students can lodge their grievance through online mechanism in the link provided below - https://forms.gle/up7K5DsYu2AbjBFm7 for lodging grievance",
+            "The students may feel free to drop the writing (can be anonymous if required) in the grievance / suggestion box.",
+            "The Grievance Cell will act upon those cases which have been forwarded along with the necessary documents."
+          ]
+        },
+        "TableSection": [
+          {
+            "name": "Dr. Harish Babu S",
+            "designation": "Principal, Nagarjuna Degree College",
+            "role": "Chairman",
+            "contactNumber": "9901540808",
+            "Email": "ndcprinicpal@ncetmail.com"
+          },
+          {
+            "name": "Dr. Vala Ghanshyam Kantilal",
+            "designation": "Professor, Department of Management, MBA",
+            "role": "Member",
+            "contactNumber": "9845172211",
+            "Email": "valaghanshyamk@ncetmail.com"
+          },
+          {
+            "name": "Dr. K Rajeshwari",
+            "designation": "Associate Professor NDC",
+            "role": "Member",
+            "contactNumber": "9845765147",
+            "Email": "rajeshwarianand18@gmail.com  "
+          },
+          {
+            "name": "Prof. Gayathri",
+            "designation": "Assistant Professor NDC",
+            "role": "Member",
+            "contactNumber": "7019532932",
+            "Email": "bgayathriramesh62426@gmail.com"
+          },
+          {
+            "name": "Mr. Abhilash M",
+            "designation": "Student I Year MBA",
+            "role": "Student Representative",
+            "contactNumber": "9036247035",
+            "Email": "abhilashm@nagarjunadegreecollege.in"
+          },
+          {
+            "name": "Mr. Sunil Edward Mandes",
+            "designation": "Academic Council Member ",
+            "role": "University Nominee",
+            "contactNumber": "9742976219",
+            "Email": "Sunil.mendes@gmail.com "
+          }
+        ]
+      },
+      "CareerAdvancementCenter": {
+        "title": "Career Advancement Center",
+        "image": "/images/students/image_49_c2685b2ae3.png",
+        "PlacementPartnersImages": [
+          "/images/students/download_4e5cab3cba.png",
+          "/images/students/download_1_4442491c6d.png",
+          "/images/students/OIP_1_e127f60555.jpeg",
+          "/images/students/download_3_e150b19c73.png",
+          "/images/students/download_2_e82757cf82.png",
+          "/images/students/download_ce672b4517.png",
+          "/images/students/Accenture_id4v_Rr_A_Ypl_1_2e6e03fdcb.png",
+          "/images/students/download_5_ee909d92f6.png",
+          "/images/students/download_7d9c7bc6ee.jpeg",
+          "/images/students/download_1_c54c866945.png",
+          "/images/students/download_6_f2db7af475.png",
+          "/images/students/download_7_45885632ef.png",
+          "/images/students/download_1_a4811111c8.jpeg",
+          "/images/students/download_4_e2a40216c0.png",
+          "/images/students/download_8_30711266a6.png"
+        ],
+        "sections": [
+          {
+            "title": "“The best way to predict the future is to create it.\"- Abraham Lincoln",
+            "description": "NDC is proud of being a focal point for the Commerce, Management and Computer Application Education in Bangalore. The institute focuses on excellence. NDC Career Advancement Centre looks at the future horizons of career opportunities for the students.",
+            "list": []
+          },
+          {
+            "title": "The Centre aims at:",
+            "description": "",
+            "list": [
+              "Grooming the students perfectly for their career ahead.",
+              "Campus to Corporate training initiated from the first year.",
+              "Collaborations with different industries, institutions, and associations for training programs and internships for the students.",
+              "Industrial visits are conducted regularly for more exposure and to learn from the experts.",
+              "Project and Internships.",
+              "Conduct In-campus placement drives.",
+              "Provide Placement assistance.",
+              "Guide students towards higher education."
+            ]
+          }
+        ]
+      },
+      "TrainingPlacementAndInternshipCell": {
+        "title": "Training and Placement Cell",
+        "description": "The Training and placement cell of Nagarjuna Degree College was started to impart to Bridge Gap Between Industry And Academic Through Mutually Exploring The Opportunities Organizing Aptitude & Corporate Skills Training Program To Prepare Out Students To Face Campus Recruitment Process To Update Students For The Competitive Examinations From Experts Arranging Technical Seminars And Arranging Guest Lecture By Eminent Personalities From Industry & Career Counselling Arranging Interview Activities for Students",
+        "images": [
+          "/images/students/image_50_5e8ed95a0e.png",
+          "/images/students/image_cb030ba2ae.png"
+        ],
+        "sections": [
+          {
+            "title": "Our Vision",
+            "description": "To enhance employability of the students by empowering them with corporate communication skills, technical competence, leadership, techno-managerial qualities, to provide personal and career related support to ensure they are industry ready.",
+            "list": []
+          },
+          {
+            "title": "Our Mission",
+            "description": "Mentor and prepare every student for their careers. Transform them into well-rounded professionals & empathetic humans, who are ready to take on the industry with their skills and knowledge.",
+            "list": []
+          }
+        ],
+        "facilitiesTable": [
+          {
+            "name": "Mrs. Pushpa S",
+            "role": "Co-ordinator"
+          },
+          {
+            "name": "Mr. Chethan Kumar S",
+            "role": "Co-ordinator"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,9 +1,16 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+node_modules/
 /node_modules
 /.pnp
 .pnp.js
+.env
+.env*.local
+.env.local
+.DS_Store
+*.pem
+Page_Assignments.xlsx
+create_excel.js
+NDC_Website_Sitemap.xlsx
+.playwright-mcp/
 
 # testing
 /coverage
@@ -15,18 +22,10 @@
 # production
 /build
 
-# misc
-.DS_Store
-*.pem
-
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# local env files
-.env*.local
-.env
 
 # vercel
 .vercel
@@ -34,3 +33,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Reference-only project, not part of this repo
+NCET-main/
+# Large asset archives, not meant for git
+ndc-web-main/public/images.zip
+ndc-web-main/public/pdfs.zip
+# Ad-hoc screenshots/recordings from local testing
+*.mp4
+columns-check.png
+gallery-check.png
+gallery-mobile.png
+lib-1.png
+lib-2.png
+lib-3.png
+lib-4.png
+lib-5.png
+lib-new-1.png

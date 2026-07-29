@@ -1,0 +1,12 @@
+{
+  "apply-now": {
+    "data": {
+      "BannerSection": {
+        "title": "Apply Now",
+        "BannerImage": "/images/apply-now/image_da5dae1ef6.svg",
+        "subTitle": "Start Your Application Now",
+        "image": "/images/apply-now/Apply_Now_1_9c01741725.svg"
+      }
+    }
+  }
+}
