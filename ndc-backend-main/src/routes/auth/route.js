@@ -5,6 +5,8 @@ const { authenticate } = require("../../middleware/auth");
 const router = express.Router();
 
 router.post("/login", controller.login);
+router.post("/forgot-password", controller.forgotPassword);
+router.put("/update-password", controller.updatePassword);
 router.get("/me", authenticate, controller.me);
 router.put("/profile", authenticate, controller.updateProfile);
 

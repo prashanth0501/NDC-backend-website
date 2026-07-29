@@ -76,4 +76,45 @@ const updateProfile = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { login, me, updateProfile };
+const forgotPassword = asyncHandler(async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ success: false, message: "Email is required" });
+  }
+
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(404).json({ success: false, message: "User not found" });
+  }
+
+  // Same pattern as NCET: mock success message without sending email
+  res.json({ success: true, message: "Password reset link sent to your email" });
+});
+
+const updatePassword = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  
+  if (!email || !password) {
+    return res.status(400).json({ success: false, message: "Email and new password are required" });
+  }
+
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(404).json({ success: false, message: "User not found" });
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
+  }
+
+  const salt = await bcrypt.genSalt(10);
+  const hashedPassword = await bcrypt.hash(password, salt);
+
+  user.password = hashedPassword;
+  await user.save();
+
+  res.json({ success: true, message: "Password updated successfully" });
+});
+
+module.exports = { login, me, updateProfile, forgotPassword, updatePassword };

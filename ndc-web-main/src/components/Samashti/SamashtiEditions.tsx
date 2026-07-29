@@ -65,8 +65,8 @@ const SamashtiEditions = ({ data }: any) => {
 
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[22px]">
-          {(showAll ? data?.Editions : data?.Editions?.slice(0,8))?.map((edition: any, index: number) => {
-            const volMatch = edition.title.match(/Edition (\d+)/i);
+          {(showAll ? (data?.Editions || data) : (data?.Editions || data)?.slice(0,8))?.map((edition: any, index: number) => {
+            const volMatch = edition?.title?.match(/Edition (\d+)/i);
             const vol = volMatch ? volMatch[1] : (12 - index); // Fallback
 
             return (
@@ -77,8 +77,8 @@ const SamashtiEditions = ({ data }: any) => {
                 {/* Image Container */}
                 <div className="relative w-full aspect-[3/4] bg-gradient-to-br from-[#0e2455] to-[#0a1a3f] overflow-hidden block">
                   <Image 
-                    src={edition.imageUrl} 
-                    alt={edition.title} 
+                    src={edition?.imageUrl || "/images/placeholder.png"} 
+                    alt={edition?.title || "Edition"} 
                     fill 
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
                   />
@@ -91,14 +91,14 @@ const SamashtiEditions = ({ data }: any) => {
                 <div className="p-[16px_16px_18px] flex flex-col flex-grow">
                   <div className="flex items-center gap-[7px] text-[12.5px] font-semibold text-[#777] mb-[7px]">
                     <IconCalendar />
-                    {edition.date}
+                    {edition?.date}
                   </div>
                   <h3 className="text-[15.5px] font-extrabold text-[#0e2455] leading-[1.3] m-[0_0_14px]">
-                    Samashti — Volume {vol}
+                    {edition?.title || `Samashti — Volume ${vol}`}
                   </h3>
                   
                   <button 
-                    onClick={() => openPdf(edition.pdfUrl)}
+                    onClick={() => openPdf(edition?.pdfUrl)}
                     className="mt-auto w-full p-[11px_14px] bg-[#f6872a] text-white text-[13.5px] font-bold rounded-[10px] flex items-center justify-center gap-[8px] hover:bg-[#e2761d] transition-colors"
                   >
                     Read Edition <IconOpen />
@@ -111,7 +111,7 @@ const SamashtiEditions = ({ data }: any) => {
         </div>
         
         {/* Bottom CTA */}
-        {data?.Editions?.length > 8 && (
+        {(data?.Editions || data)?.length > 8 && (
           <div className="text-center mt-[26px]">
             <button 
               onClick={() => setShowAll(!showAll)}

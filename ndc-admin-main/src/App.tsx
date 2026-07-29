@@ -26,6 +26,9 @@ import { QuestionBankPage } from "./pages/QuestionBankPage";
 import { HomePage } from "./pages/HomePage";
 import { SportsPage } from "./pages/SportsPage";
 import { SamasthiPage } from "./pages/SamasthiPage";
+import { UsersPage } from "./pages/UsersPage";
+
+import { AdminRoute } from "./auth/AdminRoute";
 
 export default function App() {
   return (
@@ -55,6 +58,9 @@ export default function App() {
               <Route path="/home-page" element={<HomePage />} />
               <Route path="/sports" element={<SportsPage />} />
               <Route path="/samashti" element={<SamasthiPage />} />
+              <Route element={<AdminRoute />}>
+                <Route path="/users" element={<UsersPage />} />
+              </Route>
               <Route path="/blogs" element={<BlogsListPage />} />
               <Route path="/blogs/:postId" element={<BlogEditPage />} />
               <Route path="/submissions/:kind" element={<SubmissionsInboxPage />} />

@@ -14,7 +14,7 @@ import {
   type FlexProps,
   type IconButtonProps,
 } from "@chakra-ui/react";
-import { MdAdd, MdClose, MdDelete, MdInbox, MdSave } from "react-icons/md";
+import { MdAdd, MdClose, MdDelete, MdInbox, MdSave, MdMoreVert, MdVisibility, MdAssignment, MdInventory2, MdKeyboardArrowUp, MdKeyboardArrowDown } from "react-icons/md";
 import Swal from "sweetalert2";
 
 // Shared editor UI kit
@@ -270,6 +270,78 @@ export function SaveBar({
         </Button>
       </Panel>
     </Box>
+  );
+}
+
+// Added for Array UI Empty States & Object Headers
+export function PublishedBadge() {
+  return (
+    <Flex align="center" gap={2} bg="green.50" px={3} py={1} borderRadius="full" border="1px solid" borderColor="green.100">
+      <Box w="6px" h="6px" borderRadius="full" bg="green.500" />
+      <Text fontSize="xs" fontWeight={800} color="green.700">Published</Text>
+    </Flex>
+  );
+}
+
+export function LightOrangeAddButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return (
+    <Button
+      type="button"
+      size="sm"
+      bg="orange.50"
+      color="brand.orange"
+      border="1px solid"
+      borderColor="orange.100"
+      fontWeight={800}
+      borderRadius="lg"
+      px={4}
+      _hover={{ bg: "brand.orange", color: "white" }}
+      transition="all 0.2s"
+      onClick={onClick}
+    >
+      <MdAdd size={16} style={{ marginRight: '4px' }} />
+      {children}
+    </Button>
+  );
+}
+
+export function ArrayEmptyState({ type, onAdd, label }: { type: "points" | "accordion" | "descriptions" | "default"; onAdd: () => void; label: string }) {
+  const isPoints = type === "points";
+  const isAccordion = type === "accordion";
+  const isDescriptions = type === "descriptions";
+  
+  const Icon = isPoints ? MdAssignment : isAccordion ? MdInventory2 : MdInbox;
+  const title = isPoints ? "No Points Added Yet" : isAccordion ? "No Items Yet" : isDescriptions ? "No items yet." : `No ${label} Yet`;
+  const hint = isPoints ? "Click Add Point to include key highlights." : isAccordion ? "Use Add Item to include accordion content." : isDescriptions ? "" : `Click Add to include ${label.toLowerCase()} content.`;
+
+  if (isDescriptions) {
+    return (
+      <Box border="2px dashed" borderColor="gray.200" borderRadius="2xl" px={6} py={16} textAlign="center" color="gray.400" bg="gray.50/50" transition="all 0.3s" _hover={{ bg: "gray.50" }}>
+        <Flex justify="center" mb={4}>
+          <Flex w="80px" h="80px" borderRadius="full" bg="white" border="1px solid" borderColor="orange.100" align="center" justify="center" boxShadow="sm">
+              <Icon size={40} style={{ color: "#f6872a" }} />
+          </Flex>
+        </Flex>
+        <Text mt={2} fontSize="lg" fontWeight={800} color="brand.navy">
+          {title}
+        </Text>
+      </Box>
+    );
+  }
+
+  return (
+    <Flex align="center" justify="space-between" bg="gray.50" border="1px solid" borderColor={isAccordion ? "transparent" : "gray.200"} borderStyle={isAccordion ? "dashed" : "solid"} borderRadius="xl" p={6}>
+      <Flex align="center" gap={6}>
+        <Flex w="80px" h="80px" borderRadius="xl" bg="white" border="1px solid" borderColor="gray.200" align="center" justify="center" boxShadow="sm">
+          <Icon size={40} style={{ color: "#94a3b8" }} />
+        </Flex>
+        <Box>
+          <Text fontSize="md" fontWeight={800} color="brand.navy" mb={1}>{title}</Text>
+          <Text fontSize="sm" color="gray.500" fontWeight={500}>{hint}</Text>
+        </Box>
+      </Flex>
+      <PrimaryButton onClick={onAdd} icon={MdAdd}>Add {isPoints ? "Point" : "Item"}</PrimaryButton>
+    </Flex>
   );
 }
 
