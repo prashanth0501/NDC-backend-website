@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Flex, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import {
   MdHome as HomeIcon,
   MdImage as BannerIcon,
@@ -10,6 +10,8 @@ import {
   MdOndemandVideo as CampusLifeIcon,
   MdMenuBook as EducationIcon,
   MdNotifications as NotificationsIcon,
+  MdArrowDropUp,
+  MdArrowDropDown,
 } from "react-icons/md";
 import { ImageControl } from "../components/ImageControl";
 import { FileControl } from "../components/FileControl";
@@ -70,6 +72,50 @@ const HOME_TABS: TabCardSpec[] = [
 // existing object before patching a single field, so those dead values are
 // never dropped on Save even without a field for them.
 
+function StatCounterInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  function handleStep(direction: 1 | -1) {
+    const current = value || "";
+    const match = current.match(/^(\D*)(\d+)(\D*)$/);
+    if (match) {
+      const prefix = match[1];
+      const num = parseInt(match[2], 10);
+      const suffix = match[3];
+      onChange(`${prefix}${num + direction}${suffix}`);
+    } else {
+      if (!current) onChange(direction === 1 ? "1" : "0");
+    }
+  }
+
+  return (
+    <Box position="relative" flex="1">
+      <Input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Count (e.g. 2000+)"
+        size="sm"
+        bg="white"
+        borderRadius="lg"
+        pr="24px"
+      />
+      <Flex
+        direction="column"
+        position="absolute"
+        right="4px"
+        top="50%"
+        transform="translateY(-50%)"
+        gap="0px"
+      >
+        <Box as="button" onClick={() => handleStep(1)} color="gray.500" _hover={{ color: "brand.navy" }} display="flex" alignItems="center" justifyContent="center" h="12px" cursor="pointer">
+          <MdArrowDropUp size={20} />
+        </Box>
+        <Box as="button" onClick={() => handleStep(-1)} color="gray.500" _hover={{ color: "brand.navy" }} display="flex" alignItems="center" justifyContent="center" h="12px" cursor="pointer">
+          <MdArrowDropDown size={20} />
+        </Box>
+      </Flex>
+    </Box>
+  );
+}
+
 function StringListEditor({
   items,
   onChange,
@@ -99,9 +145,9 @@ function StringListEditor({
       {items.map((item, i) => (
         <RowCard key={i} align={multiline ? "flex-start" : "center"} mb={0}>
           {multiline ? (
-            <Textarea value={item} onChange={(e) => updateItem(i, e.target.value)} rows={2} bg="white" border="none" px={0} flex="1" />
+            <Textarea size="xs" value={item} onChange={(e) => updateItem(i, e.target.value)} rows={2} bg="white" border="none" px={0} flex="1" />
           ) : (
-            <Input value={item} onChange={(e) => updateItem(i, e.target.value)} bg="white" size="sm" flex="1" placeholder={placeholder} />
+            <Input value={item} onChange={(e) => updateItem(i, e.target.value)} bg="white" size="xs" flex="1" placeholder={placeholder} />
           )}
           <IconBtn aria-label="Remove item" tone="danger" confirm={false} onClick={() => removeItem(i)} />
         </RowCard>
@@ -341,27 +387,32 @@ export function HomePage() {
                       </Text>
                       <IconBtn aria-label="Delete slide" tone="danger" onClick={() => removeSlide(i)} />
                     </CardHeader>
-                    <Box p={4}>
-                      <Stack gap={3}>
-                        <Box>
-                          <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                            Title
-                          </Text>
-                          <Input value={slide.title ?? ""} onChange={(e) => updateSlideField(i, "title", e.target.value)} bg="white" />
+                    <Box p={3}>
+                      <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                        <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                          <ImageControl label="Slide Image" value={slide.image ?? ""} onChange={(url) => updateSlideField(i, "image", url)} />
                         </Box>
-                        <Box>
-                          <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                            Description
-                          </Text>
-                          <Textarea
-                            value={slide.description ?? ""}
-                            onChange={(e) => updateSlideField(i, "description", e.target.value)}
-                            rows={2}
-                            bg="white"
-                          />
-                        </Box>
-                        <ImageControl label="Slide Image" value={slide.image ?? ""} onChange={(url) => updateSlideField(i, "image", url)} />
-                      </Stack>
+                        <Stack flex="1" gap={2} w="full">
+                          <Box>
+                            <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                              Title
+                            </Text>
+                            <Input size="xs" value={slide.title ?? ""} onChange={(e) => updateSlideField(i, "title", e.target.value)} bg="white" />
+                          </Box>
+                          <Box>
+                            <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                              Description
+                            </Text>
+                            <Textarea
+                              size="xs"
+                              value={slide.description ?? ""}
+                              onChange={(e) => updateSlideField(i, "description", e.target.value)}
+                              rows={2}
+                              bg="white"
+                            />
+                          </Box>
+                        </Stack>
+                      </Flex>
                     </Box>
                   </SubtleCard>
                 ))}
@@ -375,89 +426,90 @@ export function HomePage() {
 
           {/* Stats strip */}
           {tabKey === "stats" && (
-          <>
+          <Stack gap={6}>
             <SectionHead icon={StatsIcon} title="Stats Strip" subtitle="The counters row (e.g. Happy Alumni, Students Intake)." />
-            <Stack gap={2}>
+            <Stack gap={3}>
               {records.map((record, i) => (
-                <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
-                  <Stack flex="1" minW="180px" gap={2}>
-                    <Input
-                      value={record.title ?? ""}
-                      onChange={(e) => updateRecordField(i, "title", e.target.value)}
-                      placeholder="Label (e.g. Happy Alumni)"
-                      size="sm"
-                      bg="white"
-                    />
-                  </Stack>
-                  <Stack flex="1" minW="140px" gap={2}>
-                    <Input
-                      value={record.count ?? ""}
-                      onChange={(e) => updateRecordField(i, "count", e.target.value)}
-                      placeholder="Count (e.g. 2000+)"
-                      size="sm"
-                      bg="white"
-                    />
-                  </Stack>
+                <Flex key={i} align="center" gap={3}>
+                  <Input
+                    flex="1"
+                    value={record.title ?? ""}
+                    onChange={(e) => updateRecordField(i, "title", e.target.value)}
+                    placeholder="Label (e.g. Happy Alumni)"
+                    size="sm"
+                    bg="white"
+                    borderRadius="lg"
+                  />
+                  <StatCounterInput
+                    value={record.count ?? ""}
+                    onChange={(val) => updateRecordField(i, "count", val)}
+                  />
                   <IconBtn aria-label="Remove stat" tone="danger" onClick={() => removeRecord(i)} />
-                </RowCard>
+                </Flex>
               ))}
-              <AddButton dashed size="sm" onClick={addRecord}>
-                Add Stat
-              </AddButton>
+              <Box>
+                <AddButton dashed size="sm" onClick={addRecord} borderRadius="full" px={5}>
+                  Add Stat
+                </AddButton>
+              </Box>
             </Stack>
-          </>
+          </Stack>
           )}
 
           {/* About NDC */}
           {tabKey === "about" && (
-          <>
+          <Stack gap={6}>
             <SectionHead icon={AboutIcon} title="About NDC" subtitle="The introductory section about the college." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
-                </Text>
-                <Input value={about.title ?? ""} onChange={(e) => updateAboutField("title", e.target.value)} bg="white" />
+            <Flex gap={4} align="flex-start">
+              <Box w="180px" flexShrink={0}>
+                <ImageControl label="About Image" value={about.image ?? ""} onChange={(url) => updateAboutField("image", url)} />
               </Box>
-              <Box>
-                <Text fontSize="sm" fontWeight={600} mb={2}>
-                  Description Paragraphs
-                </Text>
-                <StringListEditor items={aboutDescription} onChange={(v) => updateAboutField("description", v)} addLabel="Add paragraph" multiline />
-              </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Button Text
-                </Text>
-                <Input value={about.buttonText ?? ""} onChange={(e) => updateAboutField("buttonText", e.target.value)} bg="white" />
-              </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Button Link
-                </Text>
-                <Input value={about.link ?? ""} onChange={(e) => updateAboutField("link", e.target.value)} bg="white" placeholder="/about-ndc" />
-              </Box>
-              <ImageControl label="About Image" value={about.image ?? ""} onChange={(url) => updateAboutField("image", url)} />
-            </Stack>
-          </>
+              <Stack gap={3} flex="1">
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Title
+                  </Text>
+                  <Input size="xs" value={about.title ?? ""} onChange={(e) => updateAboutField("title", e.target.value)} bg="white" />
+                </Box>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} mb={1}>
+                    Description Paragraphs
+                  </Text>
+                  <StringListEditor items={aboutDescription} onChange={(v) => updateAboutField("description", v)} addLabel="Add paragraph" multiline />
+                </Box>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Button Text
+                  </Text>
+                  <Input size="xs" value={about.buttonText ?? ""} onChange={(e) => updateAboutField("buttonText", e.target.value)} bg="white" />
+                </Box>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Button Link
+                  </Text>
+                  <Input size="xs" value={about.link ?? ""} onChange={(e) => updateAboutField("link", e.target.value)} bg="white" placeholder="/about-ndc" />
+                </Box>
+              </Stack>
+            </Flex>
+          </Stack>
           )}
 
           {/* 25 Years */}
           {tabKey === "yrs25" && (
           <>
             <SectionHead icon={AnniversaryIcon} title="25 Years Section" subtitle="The anniversary/milestone banner." />
-            <Stack gap={4}>
+            <Stack gap={3}>
               <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+                <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                   Title
                 </Text>
-                <Input value={yrs25.title ?? ""} onChange={(e) => updateYrs25Field("title", e.target.value)} bg="white" />
+                <Input size="xs" value={yrs25.title ?? ""} onChange={(e) => updateYrs25Field("title", e.target.value)} bg="white" />
               </Box>
               <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+                <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                   Description
                 </Text>
-                <Textarea value={yrs25.description ?? ""} onChange={(e) => updateYrs25Field("description", e.target.value)} rows={3} bg="white" />
+                <Textarea size="xs" value={yrs25.description ?? ""} onChange={(e) => updateYrs25Field("description", e.target.value)} rows={3} bg="white" />
               </Box>
             </Stack>
           </>
@@ -465,23 +517,28 @@ export function HomePage() {
 
           {/* Certificate courses */}
           {tabKey === "certCourses" && (
-          <>
+          <Stack gap={6}>
             <SectionHead icon={CoursesIcon} title="Explore Certificate Courses" subtitle="The certificate courses promo panel." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Button Link
-                </Text>
-                <Input
-                  value={certCourses.link ?? ""}
-                  onChange={(e) => updateCertCoursesField("link", e.target.value)}
-                  bg="white"
-                  placeholder="/certificate-courses"
-                />
+            <Flex gap={4} align="flex-start">
+              <Box w="180px" flexShrink={0}>
+                <ImageControl label="Section Image" value={certCourses.image ?? ""} onChange={(url) => updateCertCoursesField("image", url)} />
               </Box>
-              <ImageControl label="Section Image" value={certCourses.image ?? ""} onChange={(url) => updateCertCoursesField("image", url)} />
-            </Stack>
-          </>
+              <Stack gap={3} flex="1">
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Button Link
+                  </Text>
+                  <Input
+                    size="xs"
+                    value={certCourses.link ?? ""}
+                    onChange={(e) => updateCertCoursesField("link", e.target.value)}
+                    bg="white"
+                    placeholder="/certificate-courses"
+                  />
+                </Box>
+              </Stack>
+            </Flex>
+          </Stack>
           )}
 
           {/* Campus life */}
@@ -494,87 +551,96 @@ export function HomePage() {
 
           {/* Education excellence */}
           {tabKey === "eduExcellence" && (
-          <>
+          <Stack gap={6}>
             <SectionHead icon={EducationIcon} title="Education & Excellence" subtitle="The programmes overview section." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
-                </Text>
-                <Input value={eduExcellence.title ?? ""} onChange={(e) => updateEduField("title", e.target.value)} bg="white" />
+            <Flex gap={4} align="flex-start">
+              <Box w="180px" flexShrink={0}>
+                <ImageControl label="Section Image" value={eduExcellence.image ?? ""} onChange={(url) => updateEduField("image", url)} />
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Subtitle
-                </Text>
-                <Input value={eduExcellence.subTitle ?? ""} onChange={(e) => updateEduField("subTitle", e.target.value)} bg="white" />
-              </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Description
-                </Text>
-                <Textarea
-                  value={eduExcellence.description ?? ""}
-                  onChange={(e) => updateEduField("description", e.target.value)}
-                  rows={3}
-                  bg="white"
-                />
-              </Box>
+              <Stack gap={3} flex="1">
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Title
+                  </Text>
+                  <Input size="xs" value={eduExcellence.title ?? ""} onChange={(e) => updateEduField("title", e.target.value)} bg="white" />
+                </Box>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Subtitle
+                  </Text>
+                  <Input size="xs" value={eduExcellence.subTitle ?? ""} onChange={(e) => updateEduField("subTitle", e.target.value)} bg="white" />
+                </Box>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Description
+                  </Text>
+                  <Textarea
+                    size="xs"
+                    value={eduExcellence.description ?? ""}
+                    onChange={(e) => updateEduField("description", e.target.value)}
+                    rows={2}
+                    bg="white"
+                  />
+                </Box>
 
-              <Box>
-                <Text fontSize="sm" fontWeight={600} mb={2}>
-                  Buttons
-                </Text>
-                <Stack gap={2}>
-                  {eduButtons.map((btn, i) => (
-                    <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
-                      <Stack flex="1" minW="200px" gap={2}>
-                        <Input
-                          value={btn.title ?? ""}
-                          onChange={(e) => updateEduButtonField(i, "title", e.target.value)}
-                          placeholder="Button label"
-                          size="sm"
-                          bg="white"
-                        />
-                        <Input
-                          value={btn.url ?? ""}
-                          onChange={(e) => updateEduButtonField(i, "url", e.target.value)}
-                          placeholder="Department anchor (used as /departments#value)"
-                          size="sm"
-                          bg="white"
-                        />
-                      </Stack>
-                      <IconBtn aria-label="Remove button" tone="danger" onClick={() => removeEduButton(i)} />
-                    </RowCard>
-                  ))}
-                  <AddButton dashed size="sm" onClick={addEduButton}>
-                    Add Button
-                  </AddButton>
-                </Stack>
-              </Box>
-
-              <ImageControl label="Section Image" value={eduExcellence.image ?? ""} onChange={(url) => updateEduField("image", url)} />
-            </Stack>
-          </>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} mb={1}>
+                    Buttons
+                  </Text>
+                  <Flex wrap="wrap" gap={2} align="center">
+                    {eduButtons.map((btn, i) => (
+                      <RowCard key={i} align="center" wrap="nowrap" mb={0} w="max-content" p={2} gap={2}>
+                        <Flex w="260px" gap={1}>
+                          <Input
+                            flex="1"
+                            value={btn.title ?? ""}
+                            onChange={(e) => updateEduButtonField(i, "title", e.target.value)}
+                            placeholder="Button label"
+                            size="xs"
+                            bg="white"
+                          />
+                          <Input
+                            flex="1"
+                            value={btn.url ?? ""}
+                            onChange={(e) => updateEduButtonField(i, "url", e.target.value)}
+                            placeholder="Department anchor"
+                            size="xs"
+                            bg="white"
+                          />
+                        </Flex>
+                        <IconBtn aria-label="Remove button" tone="danger" onClick={() => removeEduButton(i)} />
+                      </RowCard>
+                    ))}
+                    <Box>
+                      <AddButton dashed size="sm" onClick={addEduButton} borderRadius="full">
+                        Add Button
+                      </AddButton>
+                    </Box>
+                  </Flex>
+                </Box>
+              </Stack>
+            </Flex>
+          </Stack>
           )}
 
           {/* Notifications */}
           {tabKey === "notifications" && (
-          <>
+          <Stack gap={6}>
             <SectionHead icon={NotificationsIcon} title="Notifications" subtitle="Notification tabs and their PDF announcements." />
-            <Stack gap={4}>
+            <Stack gap={3}>
               {notifTabs.map((tab, tabIdx) => {
                 const items: any[] = tab.Data ?? [];
                 return (
                   <SubtleCard key={tabIdx}>
                     <CardHeader justify="space-between">
                       <Input
+                        size="xs"
                         value={tab.tabName ?? ""}
                         onChange={(e) => updateTabName(tabIdx, e.target.value)}
                         bg="white"
                         fontWeight={700}
                         flex="1"
-                        maxW="360px"
+                        maxW="300px"
                       />
                       <IconBtn
                         aria-label="Delete tab"
@@ -583,36 +649,44 @@ export function HomePage() {
                         onClick={() => removeTab(tabIdx)}
                       />
                     </CardHeader>
-                    <Box p={4}>
-                      <Stack gap={2} maxH="420px" overflowY="auto" pr={1} mb={3}>
+                    <Box p={4} pt={2}>
+                      <Flex wrap="wrap" gap={4} maxH="420px" overflowY="auto" pr={1} mb={3}>
                         {items.map((item, itemIdx) => (
-                          <RowCard key={itemIdx} align="flex-start" wrap="wrap" mb={0}>
-                            <Stack flex="1" minW="220px" gap={2}>
+                          <Box key={itemIdx} w="calc(50% - 8px)">
+                            <Flex align="center" gap={2} mb={2}>
                               <Input
+                                flex="1"
+                                maxW="500px"
                                 value={item.title ?? ""}
                                 onChange={(e) => updateNotifItem(tabIdx, itemIdx, "title", e.target.value)}
                                 placeholder="Notification title"
-                                size="sm"
+                                size="xs"
                                 bg="white"
                               />
+                              <IconBtn aria-label="Remove notification" tone="danger" onClick={() => removeNotifItem(tabIdx, itemIdx)} />
+                            </Flex>
+                            <Box>
                               <FileControl value={item.pdf ?? ""} onChange={(url) => updateNotifItem(tabIdx, itemIdx, "pdf", url)} />
-                            </Stack>
-                            <IconBtn aria-label="Remove notification" tone="danger" onClick={() => removeNotifItem(tabIdx, itemIdx)} />
-                          </RowCard>
+                            </Box>
+                          </Box>
                         ))}
-                      </Stack>
-                      <AddButton dashed size="sm" onClick={() => addNotifItem(tabIdx)}>
-                        Add Notification
-                      </AddButton>
+                      </Flex>
+                      <Box mt={2}>
+                        <AddButton dashed size="sm" onClick={() => addNotifItem(tabIdx)} borderRadius="full">
+                          Add Notification
+                        </AddButton>
+                      </Box>
                     </Box>
                   </SubtleCard>
                 );
               })}
-              <AddButton dashed size="sm" onClick={addTab}>
-                Add Tab
-              </AddButton>
+              <Box>
+                <AddButton dashed size="sm" onClick={addTab} borderRadius="full" px={5}>
+                  Add Tab
+                </AddButton>
+              </Box>
             </Stack>
-          </>
+          </Stack>
           )}
           </Panel>
 

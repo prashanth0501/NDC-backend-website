@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Flex, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import {
   MdApartment as DeptIcon,
   MdImage as BannerIcon,
@@ -117,7 +117,7 @@ function StringListEditor({
 
 function findRowsKey(table: any): string {
   if (!table) return "Rows";
-  const arrKey = Object.keys(table).find((k) => Array.isArray(table[k]));
+  const arrKey = Object.keys(table).find((k) => k !== "columns" && Array.isArray(table[k]));
   return arrKey || "Rows";
 }
 
@@ -148,50 +148,53 @@ function RecordsTableEditor({ table, onChange }: { table: any; onChange: (t: any
   }
 
   return (
-    <Stack gap={3}>
+    <Stack gap={4}>
+      <Grid templateColumns={{ base: "1fr", md: "1fr 2fr" }} gap={4} alignItems="flex-start">
+        <Box>
+          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1} textTransform="uppercase">
+            Table Name
+          </Text>
+          <Input value={table?.TabName ?? ""} onChange={(e) => updateField("TabName", e.target.value)} bg="gray.50" size="xs" fontWeight={600} />
+        </Box>
+        <Box>
+          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1} textTransform="uppercase">
+            Column Headers
+          </Text>
+          <StringListEditor items={columns} onChange={(v) => updateField("columns", v)} addLabel="Add column" />
+        </Box>
+      </Grid>
+      
       <Box>
-        <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-          Table Name
-        </Text>
-        <Input value={table?.TabName ?? ""} onChange={(e) => updateField("TabName", e.target.value)} bg="white" size="sm" />
-      </Box>
-      <Box>
-        <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-          Column Headers
-        </Text>
-        <StringListEditor items={columns} onChange={(v) => updateField("columns", v)} addLabel="Add column" />
-      </Box>
-      <Box>
-        <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+        <Text fontSize="11px" fontWeight={700} color="brand.navy" mb={2} textTransform="uppercase">
           Rows ({rows.length})
         </Text>
-        <Stack gap={2} maxH="440px" overflowY="auto" pr={1} mb={2}>
+        <Flex wrap="wrap" gap={3} maxH="440px" overflowY="auto" pr={1} mb={2}>
           {rows.map((row, i) => (
-            <SubtleCard key={i} mb={0}>
-              <CardHeader justify="space-between">
-                <Text fontWeight={600} fontSize="xs">
-                  Row {i + 1}
+            <Box key={i} w={{ base: "full", xl: "calc(50% - 6px)" }} bg="gray.50" p={3} borderRadius="lg" border="1px solid" borderColor="gray.100" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+              <Flex justify="space-between" align="center" mb={2} borderBottom="1px solid" borderColor="gray.200" pb={2}>
+                <Text fontWeight={700} fontSize="11px" color="brand.navy">
+                  ROW {i + 1}
                 </Text>
-                <IconBtn aria-label="Remove row" tone="danger" size="xs" onClick={() => removeRow(i)} />
-              </CardHeader>
-              <Box p={3}>
-                <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr" }} gap={2}>
-                  {Object.keys(row).map((key) => (
-                    <Box key={key}>
-                      <Text fontSize="9px" fontWeight={600} color="gray.400" mb={1} textTransform="uppercase">
-                        {humanize(key)}
-                      </Text>
-                      <Input value={row[key] ?? ""} onChange={(e) => updateRow(i, key, e.target.value)} size="sm" bg="white" />
-                    </Box>
-                  ))}
-                </Grid>
-              </Box>
-            </SubtleCard>
+                <IconBtn aria-label="Remove row" tone="danger" onClick={() => removeRow(i)} />
+              </Flex>
+              <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr" }} gap={2}>
+                {Object.keys(row).map((key) => (
+                  <Box key={key}>
+                    <Text fontSize="9px" fontWeight={700} color="gray.400" mb={1} textTransform="uppercase" letterSpacing="0.05em">
+                      {humanize(key)}
+                    </Text>
+                    <Input value={row[key] ?? ""} onChange={(e) => updateRow(i, key, e.target.value)} size="xs" bg="white" />
+                  </Box>
+                ))}
+              </Grid>
+            </Box>
           ))}
-        </Stack>
-        <AddButton dashed size="xs" onClick={addRow}>
-          Add Row
-        </AddButton>
+          <Box w="full" mt={1}>
+            <AddButton dashed size="sm" onClick={addRow} borderRadius="full" px={5}>
+              Add Row
+            </AddButton>
+          </Box>
+        </Flex>
       </Box>
     </Stack>
   );
@@ -392,250 +395,280 @@ export function DepartmentsOverviewPage() {
         <Spinner size="md" />
       ) : (
         <EditorLayout tabs={TABS} activeTab={activeTab} onChange={setActiveTab}>
-          <Panel p={5}>
+          <Panel p={5} overflow="visible">
             <SectionHead icon={activeTabSpec.icon} title={activeTabSpec.label} subtitle={activeTabSpec.desc} />
             {activeTab === "banner" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Title
-                  </Text>
-                  <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+              <Flex gap={4} align="flex-start">
+                <Box w="180px" flexShrink={0} position="sticky" top="90px">
+                  <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
                 </Box>
-                <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-              </Stack>
+                <Stack gap={3} flex="1">
+                  <Box>
+                    <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                      Title
+                    </Text>
+                    <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                  </Box>
+                </Stack>
+              </Flex>
             )}
 
             {activeTab === "programmes" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Title
-                  </Text>
-                  <Input value={programmes.title ?? ""} onChange={(e) => updateProgrammesField("title", e.target.value)} bg="white" />
+              <Flex gap={4} align="flex-start">
+                <Box w="180px" flexShrink={0} position="sticky" top="90px">
+                  <ImageControl label="Image" value={programmes.image ?? ""} onChange={(url) => updateProgrammesField("image", url)} />
                 </Box>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Description
-                  </Text>
-                  <Textarea
-                    value={programmes.description ?? ""}
-                    onChange={(e) => updateProgrammesField("description", e.target.value)}
-                    rows={3}
-                    bg="white"
-                  />
-                </Box>
-                <ImageControl label="Image" value={programmes.image ?? ""} onChange={(url) => updateProgrammesField("image", url)} />
-              </Stack>
+                <Stack gap={3} flex="1">
+                  <Box>
+                    <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                      Title
+                    </Text>
+                    <Input size="xs" value={programmes.title ?? ""} onChange={(e) => updateProgrammesField("title", e.target.value)} bg="white" />
+                  </Box>
+                  <Box>
+                    <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                      Description
+                    </Text>
+                    <Textarea
+                      size="xs"
+                      value={programmes.description ?? ""}
+                      onChange={(e) => updateProgrammesField("description", e.target.value)}
+                      rows={3}
+                      bg="white"
+                    />
+                  </Box>
+                </Stack>
+              </Flex>
             )}
 
             {activeTab === "collaboration" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Title
-                  </Text>
-                  <Input value={collab.title ?? ""} onChange={(e) => updateCollabField("title", e.target.value)} bg="white" />
+              <Flex gap={4} align="flex-start">
+                <Box w="180px" flexShrink={0} position="sticky" top="90px">
+                  <ImageControl label="Image" value={collab.image ?? ""} onChange={(url) => updateCollabField("image", url)} />
                 </Box>
-                <ImageControl label="Image" value={collab.image ?? ""} onChange={(url) => updateCollabField("image", url)} />
+                <Stack gap={3} flex="1">
+                  <Box>
+                    <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                      Title
+                    </Text>
+                    <Input size="xs" value={collab.title ?? ""} onChange={(e) => updateCollabField("title", e.target.value)} bg="white" />
+                  </Box>
 
-                <Stack gap={3}>
-                  {details.map((d, i) => (
-                    <SubtleCard key={i} mb={0}>
-                      <CardHeader justify="space-between">
-                        <Input
-                          value={d.title ?? ""}
-                          onChange={(e) => updateDetailField(i, "title", e.target.value)}
-                          bg="white"
-                          fontWeight={700}
-                          flex="1"
-                          maxW="360px"
-                        />
-                        <IconBtn aria-label="Delete collaboration" tone="danger" onClick={() => removeDetail(i)} />
-                      </CardHeader>
-                      <Box p={4}>
-                        <StringListEditor
-                          items={d.descriptions ?? []}
-                          onChange={(v) => updateDetailField(i, "descriptions", v)}
-                          addLabel="Add paragraph"
-                          multiline
-                        />
-                      </Box>
-                    </SubtleCard>
-                  ))}
-                  <AddButton dashed size="sm" onClick={addDetail}>
-                    Add Collaboration
-                  </AddButton>
+                  <Stack gap={3} mt={2}>
+                    {details.map((d, i) => (
+                      <SubtleCard key={i} mb={0}>
+                        <CardHeader justify="space-between">
+                          <Input
+                            size="xs"
+                            value={d.title ?? ""}
+                            onChange={(e) => updateDetailField(i, "title", e.target.value)}
+                            bg="white"
+                            fontWeight={700}
+                            flex="1"
+                            maxW="360px"
+                          />
+                          <IconBtn aria-label="Delete collaboration" tone="danger" onClick={() => removeDetail(i)} />
+                        </CardHeader>
+                        <Box p={4} pt={2}>
+                          <StringListEditor
+                            items={d.descriptions ?? []}
+                            onChange={(v) => updateDetailField(i, "descriptions", v)}
+                            addLabel="Add paragraph"
+                            multiline
+                          />
+                        </Box>
+                      </SubtleCard>
+                    ))}
+                    <Box>
+                      <AddButton dashed size="sm" onClick={addDetail} borderRadius="full" px={5}>
+                        Add Collaboration
+                      </AddButton>
+                    </Box>
+                  </Stack>
                 </Stack>
-              </Stack>
+              </Flex>
             )}
 
             {activeTab === "courses" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+              <Stack gap={6}>
+                <Box maxW="500px">
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                     Section Title
                   </Text>
-                  <Input value={courses.title ?? ""} onChange={(e) => updateCoursesField("title", e.target.value)} bg="white" />
+                  <Input size="xs" value={courses.title ?? ""} onChange={(e) => updateCoursesField("title", e.target.value)} bg="white" />
                 </Box>
-                <Stack gap={3}>
+                
+                <Flex wrap="wrap" gap={4}>
                   {tabsSection.map((tab, i) => (
-                    <SubtleCard key={i} mb={0}>
-                      <CardHeader justify="space-between">
+                    <Box key={i} w="calc(50% - 8px)" bg="white" p={4} borderRadius="xl" border="1px solid" borderColor="gray.200" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+                      <Flex align="center" gap={2} mb={3}>
                         <Input
+                          size="xs"
                           value={tab.TabName ?? ""}
                           onChange={(e) => updateCourseTabField(i, "TabName", e.target.value)}
-                          bg="white"
+                          bg="gray.50"
                           fontWeight={700}
                           flex="1"
-                          maxW="200px"
                           placeholder="e.g. CA"
                         />
-                        <IconBtn aria-label="Delete course tab" tone="danger" onClick={() => removeCourseTab(i)} />
-                      </CardHeader>
-                      <Box p={4}>
+                        <IconBtn aria-label="Delete course" tone="danger" onClick={() => removeCourseTab(i)} />
+                      </Flex>
+                      <Box>
                         <StringListEditor
                           items={tab.points ?? []}
                           onChange={(v) => updateCourseTabField(i, "points", v)}
-                          addLabel="Add point"
+                          addLabel="Add bullet point"
                           multiline
                         />
                       </Box>
-                    </SubtleCard>
+                    </Box>
                   ))}
-                  <AddButton dashed size="sm" onClick={addCourseTab}>
-                    Add Course
-                  </AddButton>
-                </Stack>
+                  <Box w="100%" mt={2}>
+                    <AddButton dashed size="sm" onClick={addCourseTab} borderRadius="full" px={5}>
+                      Add Course Tab
+                    </AddButton>
+                  </Box>
+                </Flex>
               </Stack>
             )}
 
             {activeTab === "language" && (
-              <Stack gap={5}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+              <Stack gap={6}>
+                <Box maxW="500px">
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                     Title
                   </Text>
-                  <Input value={lang.title ?? ""} onChange={(e) => updateLangField("title", e.target.value)} bg="white" />
+                  <Input size="xs" value={lang.title ?? ""} onChange={(e) => updateLangField("title", e.target.value)} bg="white" />
                 </Box>
-                <Box>
-                  <Text fontSize="sm" fontWeight={600} mb={2}>
+                
+                <Box bg="white" p={5} borderRadius="xl" border="1px solid" borderColor="gray.200" boxShadow="sm">
+                  <Text fontSize="11px" fontWeight={700} color="brand.navy" mb={3} textTransform="uppercase">
                     About Paragraphs
                   </Text>
                   <StringListEditor items={aboutDescription} onChange={(v) => updateLangField("AboutDescription", v)} addLabel="Add paragraph" multiline />
                 </Box>
 
                 <Box>
-                  <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
-                    {visionMission.title || "Vision & Mission"}
-                  </Text>
-                  <Box mb={3}>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Block Title
+                  <Flex align="center" gap={3} mb={3}>
+                    <Text fontSize="11px" fontWeight={700} color="brand.navy" textTransform="uppercase">
+                      Vision & Mission Title:
                     </Text>
-                    <Input value={visionMission.title ?? ""} onChange={(e) => updateVmField("title", e.target.value)} bg="white" size="sm" />
-                  </Box>
-                  <Stack gap={3}>
+                    <Input maxW="300px" value={visionMission.title ?? ""} onChange={(e) => updateVmField("title", e.target.value)} bg="white" size="xs" placeholder="Vision & Mission" />
+                  </Flex>
+                  <Flex wrap="wrap" gap={4}>
                     {vmSections.map((s, i) => (
-                      <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
-                        <Stack flex="1" minW="240px" gap={2}>
+                      <Box key={i} w="calc(50% - 8px)" bg="white" p={4} borderRadius="xl" border="1px solid" borderColor="gray.200" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+                        <Flex align="center" gap={2} mb={3}>
                           <Input
+                            size="xs"
                             value={s.title ?? ""}
                             onChange={(e) => updateVmSection(i, "title", e.target.value)}
                             placeholder="e.g. Our Vision"
-                            size="sm"
-                            bg="white"
-                            fontWeight={600}
+                            bg="gray.50"
+                            fontWeight={700}
+                            flex="1"
                           />
+                          <IconBtn aria-label="Remove block" tone="danger" onClick={() => removeVmSection(i)} />
+                        </Flex>
+                        <Stack gap={2}>
                           <Textarea
                             value={s.description ?? ""}
                             onChange={(e) => updateVmSection(i, "description", e.target.value)}
                             placeholder="Description"
                             rows={2}
-                            size="sm"
+                            size="xs"
                             bg="white"
                           />
                           <StringListEditor items={s.points ?? []} onChange={(v) => updateVmSection(i, "points", v)} addLabel="Add point" />
                         </Stack>
-                        <IconBtn aria-label="Remove block" tone="danger" onClick={() => removeVmSection(i)} />
-                      </RowCard>
+                      </Box>
                     ))}
-                    <AddButton dashed size="xs" onClick={addVmSection}>
-                      Add Vision/Mission Block
-                    </AddButton>
-                  </Stack>
+                    <Box w="100%">
+                      <AddButton dashed size="sm" onClick={addVmSection} borderRadius="full" px={5}>
+                        Add Vision/Mission Block
+                      </AddButton>
+                    </Box>
+                  </Flex>
                 </Box>
 
                 <Box>
-                  <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+                  <Text fontSize="11px" fontWeight={700} color="brand.navy" mb={3} textTransform="uppercase">
                     Accordion Sections
                   </Text>
-                  <Stack gap={3}>
+                  <Flex wrap="wrap" gap={4}>
                     {accordionSections.map((a, i) => (
-                      <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
-                        <Stack flex="1" minW="240px" gap={2}>
+                      <Box key={i} w="calc(50% - 8px)" bg="white" p={4} borderRadius="xl" border="1px solid" borderColor="gray.200" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+                        <Flex align="center" gap={2} mb={3}>
                           <Input
+                            size="xs"
                             value={a.title ?? ""}
                             onChange={(e) => updateAccordionItem(i, "title", e.target.value)}
                             placeholder="e.g. Aim of the Department"
-                            size="sm"
-                            bg="white"
-                            fontWeight={600}
+                            bg="gray.50"
+                            fontWeight={700}
+                            flex="1"
                           />
+                          <IconBtn aria-label="Remove section" tone="danger" onClick={() => removeAccordionItem(i)} />
+                        </Flex>
+                        <Box>
                           <StringListEditor
                             items={a.ListPoints ?? []}
                             onChange={(v) => updateAccordionItem(i, "ListPoints", v)}
                             addLabel="Add bullet point"
                           />
-                        </Stack>
-                        <IconBtn aria-label="Remove section" tone="danger" onClick={() => removeAccordionItem(i)} />
-                      </RowCard>
+                        </Box>
+                      </Box>
                     ))}
-                    <AddButton dashed size="xs" onClick={addAccordionItem}>
-                      Add Accordion Section
-                    </AddButton>
-                  </Stack>
+                    <Box w="100%">
+                      <AddButton dashed size="sm" onClick={addAccordionItem} borderRadius="full" px={5}>
+                        Add Accordion Section
+                      </AddButton>
+                    </Box>
+                  </Flex>
                 </Box>
               </Stack>
             )}
 
             {activeTab === "hods" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+              <Stack gap={6}>
+                <Box maxW="500px">
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                     Section Title
                   </Text>
-                  <Input value={hodsSection.title ?? ""} onChange={(e) => updateHodsField("title", e.target.value)} bg="white" />
+                  <Input size="xs" value={hodsSection.title ?? ""} onChange={(e) => updateHodsField("title", e.target.value)} bg="white" />
                 </Box>
                 <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={4}>
                   {hods.map((h, i) => (
-                    <SubtleCard key={i} mb={0}>
-                      <CardHeader justify="space-between">
+                    <Box key={i} bg="white" p={4} borderRadius="xl" border="1px solid" borderColor="gray.200" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+                      <Flex align="center" gap={2} mb={3}>
                         <Input
+                          size="xs"
                           value={h.TabName ?? ""}
                           onChange={(e) => updateHodItem(i, "TabName", e.target.value)}
-                          bg="white"
+                          bg="gray.50"
                           fontWeight={700}
                           flex="1"
-                          maxW="200px"
                           placeholder="e.g. Hindi"
                         />
                         <IconBtn aria-label="Delete HOD" tone="danger" onClick={() => removeHod(i)} />
-                      </CardHeader>
-                      <Box p={4}>
-                        <Stack gap={3}>
+                      </Flex>
+                      <Flex gap={4} align="flex-start">
+                        <Box w="100px" flexShrink={0}>
+                          <ImageControl label="Photo" value={h.image ?? ""} onChange={(url) => updateHodItem(i, "image", url)} />
+                        </Box>
+                        <Stack gap={2} flex="1">
                           <Input
                             value={h.name ?? ""}
                             onChange={(e) => updateHodItem(i, "name", e.target.value)}
                             placeholder="Name"
-                            size="sm"
+                            size="xs"
                             bg="white"
                           />
                           <Input
                             value={h.designation ?? ""}
                             onChange={(e) => updateHodItem(i, "designation", e.target.value)}
                             placeholder="Designation"
-                            size="sm"
+                            size="xs"
                             bg="white"
                           />
                           <Textarea
@@ -643,31 +676,32 @@ export function DepartmentsOverviewPage() {
                             onChange={(e) => updateHodItem(i, "message", e.target.value)}
                             placeholder="Message"
                             rows={3}
-                            size="sm"
+                            size="xs"
                             bg="white"
                           />
-                          <ImageControl value={h.image ?? ""} onChange={(url) => updateHodItem(i, "image", url)} />
                         </Stack>
-                      </Box>
-                    </SubtleCard>
+                      </Flex>
+                    </Box>
                   ))}
                 </Grid>
-                <AddButton dashed size="sm" onClick={addHod}>
-                  Add HOD
-                </AddButton>
+                <Box>
+                  <AddButton dashed size="sm" onClick={addHod} borderRadius="full" px={5}>
+                    Add HOD
+                  </AddButton>
+                </Box>
               </Stack>
             )}
 
             {activeTab === "faculty" && (
               <Stack gap={6}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+                <Box maxW="500px">
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                     Section Title
                   </Text>
-                  <Input value={facPub.title ?? ""} onChange={(e) => updateFacPubField("title", e.target.value)} bg="white" />
+                  <Input size="xs" value={facPub.title ?? ""} onChange={(e) => updateFacPubField("title", e.target.value)} bg="white" />
                 </Box>
-                <Box>
-                  <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={3}>
+                <Box bg="white" p={5} borderRadius="xl" border="1px solid" borderColor="gray.200" boxShadow="sm">
+                  <Text fontSize="11px" fontWeight={700} color="brand.navy" mb={3} textTransform="uppercase" letterSpacing="0.05em">
                     Department Faculties
                   </Text>
                   <RecordsTableEditor
@@ -675,8 +709,8 @@ export function DepartmentsOverviewPage() {
                     onChange={(t) => updateFacPubField("Department_Faculties", t)}
                   />
                 </Box>
-                <Box>
-                  <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={3}>
+                <Box bg="white" p={5} borderRadius="xl" border="1px solid" borderColor="gray.200" boxShadow="sm">
+                  <Text fontSize="11px" fontWeight={700} color="brand.navy" mb={3} textTransform="uppercase" letterSpacing="0.05em">
                     Books Published
                   </Text>
                   <RecordsTableEditor table={facPub.Books_Published ?? {}} onChange={(t) => updateFacPubField("Books_Published", t)} />
@@ -685,29 +719,29 @@ export function DepartmentsOverviewPage() {
             )}
 
             {activeTab === "research" && (
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+              <Stack gap={6}>
+                <Box maxW="500px">
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                     Section Title
                   </Text>
-                  <Input value={research.title ?? ""} onChange={(e) => updateResearchField("title", e.target.value)} bg="white" />
+                  <Input size="xs" value={research.title ?? ""} onChange={(e) => updateResearchField("title", e.target.value)} bg="white" />
                 </Box>
-                <Stack gap={3}>
+                <Flex wrap="wrap" gap={4}>
                   {researchSections.map((s, i) => (
-                    <SubtleCard key={i} mb={0}>
-                      <CardHeader justify="space-between">
+                    <Box key={i} w="calc(50% - 8px)" bg="white" p={4} borderRadius="xl" border="1px solid" borderColor="gray.200" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
+                      <Flex align="center" gap={2} mb={3}>
                         <Input
+                          size="xs"
                           value={s.TabName ?? ""}
                           onChange={(e) => updateResearchSection(i, "TabName", e.target.value)}
-                          bg="white"
+                          bg="gray.50"
                           fontWeight={700}
                           flex="1"
-                          maxW="280px"
                           placeholder="e.g. Research Papers"
                         />
                         <IconBtn aria-label="Delete section" tone="danger" onClick={() => removeResearchSection(i)} />
-                      </CardHeader>
-                      <Box p={4}>
+                      </Flex>
+                      <Box>
                         <StringListEditor
                           items={s.ListPoints ?? []}
                           onChange={(v) => updateResearchSection(i, "ListPoints", v)}
@@ -715,12 +749,14 @@ export function DepartmentsOverviewPage() {
                           multiline
                         />
                       </Box>
-                    </SubtleCard>
+                    </Box>
                   ))}
-                  <AddButton dashed size="sm" onClick={addResearchSection}>
-                    Add Section
-                  </AddButton>
-                </Stack>
+                  <Box w="100%">
+                    <AddButton dashed size="sm" onClick={addResearchSection} borderRadius="full" px={5}>
+                      Add Section
+                    </AddButton>
+                  </Box>
+                </Flex>
               </Stack>
             )}
           </Panel>
