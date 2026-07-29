@@ -99,7 +99,7 @@ export function DepartmentEditorPage() {
   }
 
   const programmeSelector = (
-    <Panel p={3} mt={3}>
+    <Panel p={3} mb={3}>
       <Text fontSize="10px" fontWeight={700} color="gray.400" mb={2} textTransform="uppercase" letterSpacing="0.06em">
         Programme
       </Text>

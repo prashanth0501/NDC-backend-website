@@ -635,8 +635,15 @@ export function EditorLayout({
         flex={{ base: "1 1 auto", lg: "0 0 216px" }}
         w={{ base: "full", lg: "216px" }}
         position={{ lg: "sticky" }}
-        top={{ lg: "16px" }}
+        top={{ lg: "90px" }}
+        maxH={{ lg: "calc(100vh - 110px)" }}
+        overflowY={{ lg: "auto" }}
+        css={{
+          "&::-webkit-scrollbar": { width: "4px" },
+          "&::-webkit-scrollbar-thumb": { background: "rgba(0,0,0,0.1)", borderRadius: "4px" }
+        }}
       >
+        {sidebarExtra}
         <Panel p={2}>
           <Stack gap="2px">
             {tabs.map((tab) => {
@@ -686,7 +693,6 @@ export function EditorLayout({
             })}
           </Stack>
         </Panel>
-        {sidebarExtra}
       </Box>
       <Box flex="1 1 0%" minW={0} w="full">
         {children}
