@@ -1,11 +1,38 @@
 node_modules/
+/node_modules
+/.pnp
+.pnp.js
 .env
+.env*.local
 .env.local
 .DS_Store
+*.pem
 Page_Assignments.xlsx
 create_excel.js
 NDC_Website_Sitemap.xlsx
 .playwright-mcp/
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
 
 # Reference-only project, not part of this repo
 NCET-main/
