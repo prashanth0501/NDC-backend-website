@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Box,
-  Button,
   Flex,
-  Heading,
-  IconButton,
   Spinner,
   Input,
   Text,
@@ -45,7 +42,6 @@ const permMap = (permissions: Permission[] = []) =>
 export function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
   const token = localStorage.getItem("ndc_admin_token");
   
   const [isOpen, setIsOpen] = useState(false);
@@ -366,13 +362,13 @@ export function UsersPage() {
                 
                 <Box flex="1">
                   <Text mb={1} fontWeight="500" fontSize="sm">Role <Text as="span" color="red.500">*</Text></Text>
-                  <Box
-                    as="select"
-                    w="100%"
-                    p={2}
-                    border="1px solid"
-                    borderColor="gray.200"
-                    rounded="md"
+                  <select
+                    style={{
+                      width: "100%",
+                      padding: "8px",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "6px",
+                    }}
                     value={formData.role}
                     onChange={(e: any) => handleRoleChange(e.target.value)}
                   >
@@ -382,7 +378,7 @@ export function UsersPage() {
                     <option value="principal">Principal</option>
                     <option value="hod">HOD (department scoped)</option>
                     <option value="faculty">Faculty (read only)</option>
-                  </Box>
+                    </select>
                 </Box>
               </Flex>
 
