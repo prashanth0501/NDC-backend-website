@@ -17,7 +17,7 @@ const Library = async () => {
   if (!libraryData) return null;
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div style={{ zoom: '0.9' }} className="flex flex-col min-h-screen bg-white">
       <GlobalBanner
         eyebrow="Academics"
         title="Library"
