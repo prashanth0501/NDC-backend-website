@@ -1,5 +1,6 @@
 "use client";
 
+import { hasRealData } from "../../utils/hasRealData";
 import React from "react";
 import { useSearchParams } from "next/navigation";
 import { DepartmentBanners } from "@/app/Data/DepartmentBanners";

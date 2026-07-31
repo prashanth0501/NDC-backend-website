@@ -1,3 +1,4 @@
+import { hasRealData } from "../../utils/hasRealData";
 import React, { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,6 +16,7 @@ const Objectives = ({ haveContentCheck }: any) => {
   const { data: apiData } = useLiveData(() => getDepartmentTab("/department/objectives"));
 
   const content = useMemo(() => {
+    if (!apiData) return null;
     let matchedData: any = null;
     Object.keys(apiData).forEach((k) => {
       if (normalizeKey(k) === normalizedProgramme) {
@@ -25,7 +27,7 @@ const Objectives = ({ haveContentCheck }: any) => {
   }, [apiData, normalizedProgramme]);
 
   useEffect(() => {
-    haveContentCheck(content != null);
+    haveContentCheck(content != null && hasRealData(content));
   }, [content, haveContentCheck]);
 
   if (!content) return null;

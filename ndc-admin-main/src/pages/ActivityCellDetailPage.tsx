@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Box, chakra, Input, Spinner, Stack, Text } from "@chakra-ui/react";
+import { Box, chakra, Input, Spinner, Stack, Text, Flex } from "@chakra-ui/react";
 import { MdArrowBack as BackIcon, MdDescription as ContentIcon, MdImage as BannerTabIcon, MdFolder as SectionIcon } from "react-icons/md";
 import { ACTIVITY_GROUPS } from "../config/adminPages";
 import { HIDDEN_KEYS, humanize } from "../components/fieldHeuristics";
@@ -8,7 +8,7 @@ import { ImageControl } from "../components/ImageControl";
 import { getActivityCellById, updateActivityCell } from "../services/data.service";
 import { triggerRevalidate } from "../services/revalidate";
 import { StructuredEditorBody } from "../components/StructuredEditorBody";
-import { Callout, EditorLayout, Panel, SaveBar, SectionHead, type TabCardSpec } from "../components/editorKit";
+import { Callout, EditorLayout, Panel, SaveBar, SectionHead, type TabCardSpec, SubtleCard, CardHeader } from "../components/editorKit";
 
 function findGroup(cellId: string): string {
   for (const [group, cells] of Object.entries(ACTIVITY_GROUPS)) {
@@ -148,15 +148,28 @@ export function ActivityCellDetailPage() {
             {activeTab === "banner" ? (
               <>
                 <SectionHead icon={ContentIcon} title="Banner" subtitle="Shown at the top of this cell's public page." />
-                <Stack gap={4}>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Title
+                <SubtleCard>
+                  <CardHeader justify="space-between">
+                    <Text fontWeight={700} color="brand.navy">
+                      Banner Details
                     </Text>
-                    <Input value={bannerSection.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                  </CardHeader>
+                  <Box p={3}>
+                    <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                      <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                        <ImageControl label="Banner Image" value={bannerSection.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                      </Box>
+                      <Stack flex="1" gap={2} w="full">
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Title
+                          </Text>
+                          <Input size="xs" value={bannerSection.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                        </Box>
+                      </Stack>
+                    </Flex>
                   </Box>
-                  <ImageControl label="Banner Image" value={bannerSection.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-                </Stack>
+                </SubtleCard>
               </>
             ) : (
               <>

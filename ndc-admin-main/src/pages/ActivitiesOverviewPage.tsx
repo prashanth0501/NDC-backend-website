@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Grid, Input, Spinner, Stack, Text, Textarea, Flex } from "@chakra-ui/react";
 import {
   MdEventNote as ActivitiesIcon,
   MdImage as BannerIcon,
@@ -78,10 +78,10 @@ function StringListEditor({
     onChange(items.filter((_, idx) => idx !== i));
   }
   return (
-    <Stack gap={2}>
+    <Stack gap={1.5}>
       {items.map((item, i) => (
-        <RowCard key={i} mb={0}>
-          <Input value={item} onChange={(e) => updateItem(i, e.target.value)} bg="white" size="sm" flex="1" placeholder={placeholder} />
+        <RowCard key={i} mb={0} px={2} py={1.5}>
+          <Input value={item} onChange={(e) => updateItem(i, e.target.value)} bg="white" size="xs" flex="1" placeholder={placeholder} />
           <IconBtn aria-label="Remove item" tone="danger" confirm={false} onClick={() => removeItem(i)} />
         </RowCard>
       ))}
@@ -282,15 +282,28 @@ export function ActivitiesOverviewPage() {
           {tabKey === "banner" && (
           <>
             <SectionHead icon={BannerIcon} title="Banner" subtitle="Shown at the top of the public Activities page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader justify="space-between">
+                <Text fontWeight={700} color="brand.navy">
+                  Banner Details
                 </Text>
-                <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-            </Stack>
+            </SubtleCard>
           </>
           )}
 
@@ -298,21 +311,34 @@ export function ActivitiesOverviewPage() {
           {tabKey === "know" && (
           <>
             <SectionHead icon={KnowIcon} title="Know Everything" subtitle="The introductory summary section." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader justify="space-between">
+                <Text fontWeight={700} color="brand.navy">
+                  Know Everything Details
                 </Text>
-                <Input value={know.title ?? ""} onChange={(e) => updateKnowField("title", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Image" value={know.image ?? ""} onChange={(url) => updateKnowField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={know.title ?? ""} onChange={(e) => updateKnowField("title", e.target.value)} bg="white" />
+                    </Box>
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Description
+                      </Text>
+                      <Textarea size="xs" value={know.description ?? ""} onChange={(e) => updateKnowField("description", e.target.value)} rows={4} bg="white" />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Description
-                </Text>
-                <Textarea value={know.description ?? ""} onChange={(e) => updateKnowField("description", e.target.value)} rows={4} bg="white" />
-              </Box>
-              <ImageControl label="Image" value={know.image ?? ""} onChange={(url) => updateKnowField("image", url)} />
-            </Stack>
+            </SubtleCard>
           </>
           )}
 
@@ -320,12 +346,21 @@ export function ActivitiesOverviewPage() {
           {tabKey === "cultural" && (
           <>
             <SectionHead icon={CulturalIcon} title="Cultural & Leadership Activities" subtitle="The tabbed activity groups (theatre, clubs, cells, etc.)." />
-            <Box mb={4}>
-              <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                Section Title
-              </Text>
-              <Input value={cultural.title ?? ""} onChange={(e) => updateCulturalField("title", e.target.value)} bg="white" />
-            </Box>
+            <SubtleCard mb={4}>
+              <CardHeader justify="space-between">
+                <Text fontWeight={700} color="brand.navy">
+                  Cultural & Leadership Details
+                </Text>
+              </CardHeader>
+              <Box p={3}>
+                <Box>
+                  <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                    Section Title
+                  </Text>
+                  <Input size="xs" value={cultural.title ?? ""} onChange={(e) => updateCulturalField("title", e.target.value)} bg="white" />
+                </Box>
+              </Box>
+            </SubtleCard>
 
             <Stack gap={4}>
               {sections.map((section, sIdx) => {
@@ -335,12 +370,13 @@ export function ActivitiesOverviewPage() {
                 const table = section.Table_Section;
                 return (
                   <SubtleCard key={sIdx}>
-                    <CardHeader justify="space-between">
+                    <CardHeader justify="space-between" px={4} py={3}>
                       <Input
                         value={section.TabName ?? ""}
                         onChange={(e) => updateSectionField(sIdx, "TabName", e.target.value)}
                         bg="white"
                         fontWeight={700}
+                        size="sm"
                         flex="1"
                         maxW="360px"
                       />
@@ -351,34 +387,35 @@ export function ActivitiesOverviewPage() {
                         onClick={() => removeSection(sIdx)}
                       />
                     </CardHeader>
-                    <Box p={4}>
-                      <Stack gap={5}>
+                    <Box p={3}>
+                      <Stack gap={4}>
                         <Box>
-                          <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
                             About
                           </Text>
                           <Textarea
                             value={section.About ?? ""}
                             onChange={(e) => updateSectionField(sIdx, "About", e.target.value)}
                             rows={2}
+                            size="xs"
                             bg="white"
                           />
                         </Box>
 
                         {/* Vision / Mission */}
                         <Box>
-                          <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+                          <Text fontSize="11px" textTransform="uppercase" fontWeight={800} color="brand.navy" mb={2}>
                             Vision / Mission Blocks
                           </Text>
-                          <Stack gap={3}>
+                          <Stack gap={2}>
                             {vm.map((item, vmIdx) => (
-                              <RowCard key={vmIdx} align="flex-start" wrap="wrap" mb={0}>
-                                <Stack flex="1" minW="240px" gap={2}>
+                              <RowCard key={vmIdx} align="flex-start" wrap="wrap" mb={0} px={3} py={2} gap={2}>
+                                <Stack flex="1" minW="240px" gap={1.5}>
                                   <Input
                                     value={item.title ?? ""}
                                     onChange={(e) => updateVmItem(sIdx, vmIdx, "title", e.target.value)}
                                     placeholder="e.g. Vision, Mission"
-                                    size="sm"
+                                    size="xs"
                                     bg="white"
                                     fontWeight={600}
                                   />
@@ -387,7 +424,7 @@ export function ActivitiesOverviewPage() {
                                     onChange={(e) => updateVmItem(sIdx, vmIdx, "description", e.target.value)}
                                     placeholder="Description"
                                     rows={2}
-                                    size="sm"
+                                    size="xs"
                                     bg="white"
                                   />
                                   <StringListEditor
@@ -407,18 +444,18 @@ export function ActivitiesOverviewPage() {
 
                         {/* Other sections (bullet groups) */}
                         <Box>
-                          <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+                          <Text fontSize="11px" textTransform="uppercase" fontWeight={800} color="brand.navy" mb={2}>
                             Bullet Point Groups
                           </Text>
-                          <Stack gap={3}>
+                          <Stack gap={2}>
                             {other.map((item, oIdx) => (
-                              <RowCard key={oIdx} align="flex-start" wrap="wrap" mb={0}>
-                                <Stack flex="1" minW="240px" gap={2}>
+                              <RowCard key={oIdx} align="flex-start" wrap="wrap" mb={0} px={3} py={2} gap={2}>
+                                <Stack flex="1" minW="240px" gap={1.5}>
                                   <Input
                                     value={item.title ?? ""}
                                     onChange={(e) => updateOtherItem(sIdx, oIdx, "title", e.target.value)}
                                     placeholder="e.g. Objectives"
-                                    size="sm"
+                                    size="xs"
                                     bg="white"
                                     fontWeight={600}
                                   />
@@ -439,19 +476,19 @@ export function ActivitiesOverviewPage() {
 
                         {/* Images */}
                         <Box>
-                          <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+                          <Text fontSize="11px" textTransform="uppercase" fontWeight={800} color="brand.navy" mb={2}>
                             Images ({images.length})
                           </Text>
-                          <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr" }} gap={3} maxH="440px" overflowY="auto" pr={1} mb={2}>
+                          <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr" }} gap={2} maxH="440px" overflowY="auto" pr={1} mb={2}>
                             {images.map((url, imgIdx) => (
                               <SubtleCard key={imgIdx} mb={0}>
-                                <CardHeader justify="space-between">
-                                  <Text fontWeight={600} fontSize="xs">
+                                <CardHeader justify="space-between" px={2} py={1.5}>
+                                  <Text fontWeight={600} fontSize="10px">
                                     Image {imgIdx + 1}
                                   </Text>
                                   <IconBtn aria-label="Remove image" tone="danger" size="xs" onClick={() => removeSectionImage(sIdx, imgIdx)} />
                                 </CardHeader>
-                                <Box p={2}>
+                                <Box p={1.5}>
                                   <ImageControl value={url} onChange={(u) => updateSectionImage(sIdx, imgIdx, u)} />
                                 </Box>
                               </SubtleCard>
@@ -464,27 +501,27 @@ export function ActivitiesOverviewPage() {
 
                         {/* Table section */}
                         <Box>
-                          <Text fontSize="sm" fontWeight={700} color="brand.navy" mb={2}>
+                          <Text fontSize="11px" textTransform="uppercase" fontWeight={800} color="brand.navy" mb={2}>
                             Coordinators Table
                           </Text>
                           {table ? (
-                            <Stack gap={3}>
+                            <Stack gap={2}>
                               <Input
                                 value={table.title ?? ""}
                                 onChange={(e) => updateTableTitle(sIdx, e.target.value)}
                                 placeholder="Table title (e.g. Committee coordinators)"
-                                size="sm"
+                                size="xs"
                                 bg="white"
                               />
-                              <Stack gap={2}>
+                              <Stack gap={1.5}>
                                 {(table.Rows ?? []).map((row: any, rIdx: number) => (
-                                  <RowCard key={rIdx} wrap="wrap" mb={0}>
-                                    <Box w="70px">
+                                  <RowCard key={rIdx} wrap="wrap" mb={0} px={2} py={2} gap={2}>
+                                    <Box w="50px">
                                       <Input
                                         value={row.Slno ?? ""}
                                         onChange={(e) => updateTableRow(sIdx, rIdx, "Slno", e.target.value)}
                                         placeholder="#"
-                                        size="sm"
+                                        size="xs"
                                         bg="white"
                                       />
                                     </Box>
@@ -492,19 +529,19 @@ export function ActivitiesOverviewPage() {
                                       value={row.name ?? ""}
                                       onChange={(e) => updateTableRow(sIdx, rIdx, "name", e.target.value)}
                                       placeholder="Name"
-                                      size="sm"
+                                      size="xs"
                                       bg="white"
                                       flex="2"
-                                      minW="160px"
+                                      minW="120px"
                                     />
                                     <Input
                                       value={row.role ?? ""}
                                       onChange={(e) => updateTableRow(sIdx, rIdx, "role", e.target.value)}
                                       placeholder="Role"
-                                      size="sm"
+                                      size="xs"
                                       bg="white"
                                       flex="1"
-                                      minW="140px"
+                                      minW="100px"
                                     />
                                     <IconBtn aria-label="Remove row" tone="danger" onClick={() => removeTableRow(sIdx, rIdx)} />
                                   </RowCard>
@@ -513,7 +550,7 @@ export function ActivitiesOverviewPage() {
                                   Add Row
                                 </AddButton>
                               </Stack>
-                              <Box>
+                              <Box mt={1}>
                                 <AddButton
                                   dashed
                                   size="xs"
@@ -527,7 +564,7 @@ export function ActivitiesOverviewPage() {
                               </Box>
                             </Stack>
                           ) : (
-                            <AddButton dashed size="sm" onClick={() => addTableSection(sIdx)}>
+                            <AddButton dashed size="xs" onClick={() => addTableSection(sIdx)}>
                               Add Coordinators Table
                             </AddButton>
                           )}
@@ -548,26 +585,40 @@ export function ActivitiesOverviewPage() {
           {tabKey === "highlight" && (
           <>
             <SectionHead icon={HighlightIcon} title="Activities Highlight" subtitle="A single featured highlight card on the page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader justify="space-between">
+                <Text fontWeight={700} color="brand.navy">
+                  Highlight Card
                 </Text>
-                <Input value={highlight.title ?? ""} onChange={(e) => updateHighlightField("title", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Image" value={highlight.image ?? ""} onChange={(url) => updateHighlightField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={highlight.title ?? ""} onChange={(e) => updateHighlightField("title", e.target.value)} bg="white" />
+                    </Box>
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Description
+                      </Text>
+                      <Textarea
+                        size="xs"
+                        value={highlight.description ?? ""}
+                        onChange={(e) => updateHighlightField("description", e.target.value)}
+                        rows={3}
+                        bg="white"
+                      />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Description
-                </Text>
-                <Textarea
-                  value={highlight.description ?? ""}
-                  onChange={(e) => updateHighlightField("description", e.target.value)}
-                  rows={3}
-                  bg="white"
-                />
-              </Box>
-              <ImageControl label="Image" value={highlight.image ?? ""} onChange={(url) => updateHighlightField("image", url)} />
-            </Stack>
+            </SubtleCard>
           </>
           )}
           </Panel>

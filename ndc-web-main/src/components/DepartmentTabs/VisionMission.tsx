@@ -1,5 +1,6 @@
 "use client";
 
+import { hasRealData } from "../../utils/hasRealData";
 import React, { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Text } from "@mantine/core";
@@ -41,7 +42,7 @@ export default function VisionMission({ haveContentCheck }: any) {
     const exists =
       apiData != null &&
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
-    haveContentCheck(exists);
+    haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
 
   if (!apiData) {

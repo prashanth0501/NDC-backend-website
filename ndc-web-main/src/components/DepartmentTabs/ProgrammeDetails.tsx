@@ -1,5 +1,6 @@
 "use client";
 
+import { hasRealData } from "../../utils/hasRealData";
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
@@ -46,10 +47,10 @@ const ProgrammeDetails = ({ haveContentCheck }: any) => {
     const exists =
       apiData != null &&
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
-    haveContentCheck(exists);
+    haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
 
-  if (!courseData) {
+  if (!courseData || !Array.isArray(courseData)) {
     return (
       <p className="text-center text-gray-500 mt-4">
         No data found for this department: <strong>{programme}</strong>
@@ -58,8 +59,8 @@ const ProgrammeDetails = ({ haveContentCheck }: any) => {
   }
 
   const overviewLabels = ["course name", "year of approval", "faculties", "faculty"];
-  const overviewItems = courseData.filter(item => overviewLabels.includes(item.label.trim().toLowerCase()));
-  const regularItems = courseData.filter(item => !overviewLabels.includes(item.label.trim().toLowerCase()));
+  const overviewItems = courseData.filter(item => item?.label && overviewLabels.includes(item.label.trim().toLowerCase()));
+  const regularItems = courseData.filter(item => item?.label && !overviewLabels.includes(item.label.trim().toLowerCase()));
 
   return (
     <Reveal>

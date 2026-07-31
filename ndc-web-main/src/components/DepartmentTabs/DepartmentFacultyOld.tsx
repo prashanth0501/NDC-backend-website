@@ -1,6 +1,7 @@
-// "use client";
+"use client";
 
-// import React, {useState, useEffect, Suspense} from "react";
+import { hasRealData } from "../../utils/hasRealData";
+// // import React, {useState, useEffect, Suspense} from "react";
 // import { useSearchParams } from "next/navigation";
 // import { motion } from "framer-motion";
 // import { IoClose } from "react-icons/io5";
