@@ -28,5 +28,9 @@
   "allowScripts": {
     "bcrypt@5.1.1": true,
     "mongodb-memory-server@11.2.0": true
+  },
+  "overrides": {
+    "tar": "^7.5.22",
+    "brace-expansion": "^5.0.9"
   }
 }
