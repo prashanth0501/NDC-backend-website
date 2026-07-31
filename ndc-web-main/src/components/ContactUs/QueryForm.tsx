@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { submitContactUs } from "@/services/data.service";
+import toast from "react-hot-toast";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -80,7 +81,17 @@ const QueryForm = () => {
     try {
       await submitContactUs(formDataToSend);
 
-      showMessage("Form submitted successfully!", "success");
+      toast.success("Form submitted successfully!", {
+        style: {
+          background: '#f6872a',
+          color: '#fff',
+          fontWeight: 'bold'
+        },
+        iconTheme: {
+          primary: '#fff',
+          secondary: '#f6872a',
+        },
+      });
 
       setFormData({
         fullName: "",

@@ -28,12 +28,16 @@ import { SportsPage } from "./pages/SportsPage";
 import { SamasthiPage } from "./pages/SamasthiPage";
 import { UsersPage } from "./pages/UsersPage";
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import { AdminRoute } from "./auth/AdminRoute";
 
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="colored" />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<ProtectedRoute />}>

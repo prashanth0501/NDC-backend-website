@@ -54,6 +54,12 @@ export function Login() {
     setLoginError("");
     try {
       await login(email.trim(), password);
+      
+      const { toast } = await import("react-toastify");
+      toast("Successfully logged in!", {
+        style: { background: "#F6872A", color: "#fff", fontWeight: 600 }
+      });
+      
       navigate("/", { replace: true });
     } catch (err: any) {
       setLoginError(err.response?.data?.message || "Invalid credentials or server error.");
