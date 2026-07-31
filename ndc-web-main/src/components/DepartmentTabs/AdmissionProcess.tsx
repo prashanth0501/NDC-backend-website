@@ -1,3 +1,4 @@
+import { hasRealData } from "../../utils/hasRealData";
 import React, { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,6 +17,7 @@ const AdmissionProcess = ({ haveContentCheck }: any) => {
   const { data: apiData } = useLiveData(() => getDepartmentTab("/department/admission-process"));
 
   const content = useMemo(() => {
+    if (!apiData) return null;
     let matchedData: any = null;
     Object.keys(apiData).forEach((k) => {
       if (normalizeKey(k) === normalizedProgramme) {
@@ -26,7 +28,7 @@ const AdmissionProcess = ({ haveContentCheck }: any) => {
   }, [apiData, normalizedProgramme]);
 
   useEffect(() => {
-    haveContentCheck(content != null);
+    haveContentCheck(content != null && hasRealData(content));
   }, [content, haveContentCheck]);
 
   if (!content) return null;

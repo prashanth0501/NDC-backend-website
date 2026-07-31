@@ -1,5 +1,6 @@
 "use client";
 
+import { hasRealData } from "../../utils/hasRealData";
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -101,8 +102,10 @@ const Activities = ({ haveContentCheck }: any) => {
     const exists =
       apiData != null &&
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
-    haveContentCheck(exists);
+    haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  const [isExpanded, setIsExpanded] = useState(false);
 
   if (!content)
     return (
@@ -115,7 +118,6 @@ const Activities = ({ haveContentCheck }: any) => {
   const title = content?.title || "Activities";
   const sections = Array.isArray(content?.sections) ? content.sections : [];
 
-  const [isExpanded, setIsExpanded] = useState(false);
   const visibleSections = isExpanded ? sections : sections.slice(0, 5);
 
   return (

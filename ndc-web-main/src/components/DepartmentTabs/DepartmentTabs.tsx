@@ -208,7 +208,7 @@ export default function DepartmentTabs() {
 
           {/* Hidden components to ensure data hooks continue to run */}
           <div className="hidden">
-            {visibleTabs.map((tab) => {
+            {tabs.map((tab) => {
               if (tab === activeTab) return null;
               return <div key={tab}>{components[tab]}</div>;
             })}

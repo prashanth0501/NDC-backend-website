@@ -1,5 +1,6 @@
 "use client";
 
+import { hasRealData } from "../../utils/hasRealData";
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, cubicBezier } from "framer-motion";
@@ -97,7 +98,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
   };
 
   const departmentKey = contentMapping[normalizedProgramme];
-  const department = departmentKey ? facultyData[departmentKey] : null;
+  const department = departmentKey && facultyData ? facultyData[departmentKey] : null;
 
   const content =
     department?.members?.map((item: Faculty, idx: number) => ({
@@ -111,7 +112,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
   const currentFaculties = content.slice(startIndex, startIndex + itemsPerPage);
 
   useEffect(() => {
-    haveContentCheck(!!facultyData[departmentKey]);
+    haveContentCheck(hasRealData(facultyData?.[departmentKey]));
   }, [facultyData, departmentKey, haveContentCheck]);
 
   useEffect(() => {
