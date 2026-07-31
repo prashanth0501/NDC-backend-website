@@ -4,6 +4,7 @@ import Script from "next/script";
 import AppliIntegration from "@/components/AppliIntegration";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { Toaster } from 'react-hot-toast';
 
 import type { Metadata } from "next";
 import { Geist_Mono, Poppins, Caveat } from "next/font/google";
@@ -52,6 +53,7 @@ export default function RootLayout({
         <MantineProvider>
 
           <main className="font-sans">
+            <Toaster position="top-right" />
             <Banner/>
             <Header/>
             {children}
