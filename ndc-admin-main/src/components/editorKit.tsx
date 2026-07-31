@@ -14,7 +14,7 @@ import {
   type FlexProps,
   type IconButtonProps,
 } from "@chakra-ui/react";
-import { MdAdd, MdClose, MdDelete, MdInbox, MdSave, MdMoreVert, MdVisibility, MdAssignment, MdInventory2, MdKeyboardArrowUp, MdKeyboardArrowDown } from "react-icons/md";
+import { MdAdd, MdClose, MdDelete, MdInbox, MdSave, MdAssignment, MdInventory2 } from "react-icons/md";
 import Swal from "sweetalert2";
 
 // Shared editor UI kit
