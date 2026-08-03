@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Flex, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import {
   MdInfo as AboutIcon,
   MdRecordVoiceOver as PrincipalIcon,
@@ -334,26 +334,39 @@ export function AboutNdcPage() {
             {tabKey === "about" && (
               <>
                 <SectionHead icon={AboutIcon} title="About Us" subtitle="The main introduction section." />
-                <Stack gap={4}>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Title
+                <SubtleCard>
+                  <CardHeader>
+                    <Text fontWeight={700} color="brand.navy">
+                      About Us Content
                     </Text>
-                    <Input value={aboutUs.title ?? ""} onChange={(e) => updateAboutField("title", e.target.value)} bg="white" />
+                  </CardHeader>
+                  <Box p={3}>
+                    <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                      <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                        <ImageControl label="Cover Image" value={aboutUs.image ?? ""} onChange={(url) => updateAboutField("image", url)} />
+                      </Box>
+                      <Stack flex="1" gap={2} w="full">
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Title
+                          </Text>
+                          <Input size="xs" value={aboutUs.title ?? ""} onChange={(e) => updateAboutField("title", e.target.value)} bg="white" />
+                        </Box>
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Description Paragraphs
+                          </Text>
+                          <StringListEditor
+                            items={aboutDescription}
+                            onChange={(v) => updateAboutField("description", v)}
+                            addLabel="Add paragraph"
+                            multiline
+                          />
+                        </Box>
+                      </Stack>
+                    </Flex>
                   </Box>
-                  <Box>
-                    <Text fontSize="sm" fontWeight={600} mb={2}>
-                      Description Paragraphs
-                    </Text>
-                    <StringListEditor
-                      items={aboutDescription}
-                      onChange={(v) => updateAboutField("description", v)}
-                      addLabel="Add paragraph"
-                      multiline
-                    />
-                  </Box>
-                  <ImageControl label="Cover Image" value={aboutUs.image ?? ""} onChange={(url) => updateAboutField("image", url)} />
-                </Stack>
+                </SubtleCard>
               </>
             )}
 
@@ -361,42 +374,56 @@ export function AboutNdcPage() {
             {tabKey === "principal" && (
               <>
                 <SectionHead icon={PrincipalIcon} title="Principal's Message" subtitle="Details and message from the principal." />
-                <Stack gap={4}>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Section Title
+                <SubtleCard>
+                  <CardHeader>
+                    <Text fontWeight={700} color="brand.navy">
+                      Principal's Message Content
                     </Text>
-                    <Input value={principal.title ?? ""} onChange={(e) => updatePrincipalField("title", e.target.value)} bg="white" />
+                  </CardHeader>
+                  <Box p={3}>
+                    <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                      <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                        <ImageControl label="Principal Photo" value={principal.image ?? ""} onChange={(url) => updatePrincipalField("image", url)} />
+                      </Box>
+                      <Stack flex="1" gap={2} w="full">
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Section Title
+                          </Text>
+                          <Input size="xs" value={principal.title ?? ""} onChange={(e) => updatePrincipalField("title", e.target.value)} bg="white" />
+                        </Box>
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Principal Name
+                          </Text>
+                          <Input
+                            size="xs"
+                            value={principal.principalName ?? ""}
+                            onChange={(e) => updatePrincipalField("principalName", e.target.value)}
+                            bg="white"
+                          />
+                        </Box>
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Position
+                          </Text>
+                          <Input size="xs" value={principal.position ?? ""} onChange={(e) => updatePrincipalField("position", e.target.value)} bg="white" />
+                        </Box>
+                        <Box>
+                          <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                            Message Paragraphs
+                          </Text>
+                          <StringListEditor
+                            items={principalMessageParas}
+                            onChange={(v) => updatePrincipalField("message", v)}
+                            addLabel="Add paragraph"
+                            multiline
+                          />
+                        </Box>
+                      </Stack>
+                    </Flex>
                   </Box>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Principal Name
-                    </Text>
-                    <Input
-                      value={principal.principalName ?? ""}
-                      onChange={(e) => updatePrincipalField("principalName", e.target.value)}
-                      bg="white"
-                    />
-                  </Box>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Position
-                    </Text>
-                    <Input value={principal.position ?? ""} onChange={(e) => updatePrincipalField("position", e.target.value)} bg="white" />
-                  </Box>
-                  <Box>
-                    <Text fontSize="sm" fontWeight={600} mb={2}>
-                      Message Paragraphs
-                    </Text>
-                    <StringListEditor
-                      items={principalMessageParas}
-                      onChange={(v) => updatePrincipalField("message", v)}
-                      addLabel="Add paragraph"
-                      multiline
-                    />
-                  </Box>
-                  <ImageControl label="Principal Photo" value={principal.image ?? ""} onChange={(url) => updatePrincipalField("image", url)} />
-                </Stack>
+                </SubtleCard>
               </>
             )}
 

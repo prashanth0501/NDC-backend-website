@@ -18,6 +18,7 @@ import {
   SaveBar,
   SectionHead,
   SubtleCard,
+  CardHeader,
   type TabCardSpec,
 } from "../components/editorKit";
 
@@ -128,20 +129,28 @@ export function SamasthiPage() {
           {tabKey === "hero" && (
           <>
             <SectionHead icon={SamasthiIcon} title="Hero Section" subtitle="Main banner and title" />
-            <Stack gap={5}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Page Title
+            <SubtleCard>
+              <CardHeader>
+                <Text fontWeight={700} color="brand.navy">
+                  Hero Section
                 </Text>
-                <Input value={BannerSection.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Banner Image" value={BannerSection.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Page Title
+                      </Text>
+                      <Input size="xs" value={BannerSection.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Banner Image
-                </Text>
-                <ImageControl label="" value={BannerSection.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-              </Box>
-            </Stack>
+            </SubtleCard>
           </>
           )}
 

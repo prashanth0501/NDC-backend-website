@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Badge, Box, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Badge, Box, Flex, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import {
   MdHowToReg as AdmissionsIcon,
   MdImage as BannerIcon,
@@ -233,15 +233,28 @@ export function AdmissionsPage() {
           {tabKey === "banner" && (
           <>
             <SectionHead icon={BannerIcon} title="Banner" subtitle="Shown at the top of the public Admissions page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader>
+                <Text fontWeight={700} color="brand.navy">
+                  Banner Section
                 </Text>
-                <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-            </Stack>
+            </SubtleCard>
           </>
           )}
 
@@ -346,54 +359,67 @@ export function AdmissionsPage() {
           {tabKey === "procedure" && (
           <>
             <SectionHead icon={ProcedureIcon} title="Application Procedure" subtitle="The step cards on the public page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader>
+                <Text fontWeight={700} color="brand.navy">
+                  Procedure Details
                 </Text>
-                <Input value={applicationProcedure.title ?? ""} onChange={(e) => updateProcedureField("title", e.target.value)} bg="white" />
-              </Box>
-              <ImageControl label="Image" value={applicationProcedure.image ?? ""} onChange={(url) => updateProcedureField("image", url)} />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Image" value={applicationProcedure.image ?? ""} onChange={(url) => updateProcedureField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={4} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={applicationProcedure.title ?? ""} onChange={(e) => updateProcedureField("title", e.target.value)} bg="white" />
+                    </Box>
 
-              <Box>
-                <Text fontSize="sm" fontWeight={600} mb={2}>
-                  Steps
-                </Text>
-                {procedures.length === 0 && (
-                  <EmptyState title="No steps yet" hint="Add a step to build out the application procedure." />
-                )}
-                <Stack gap={2}>
-                  {procedures.map((p, i) => (
-                    <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
-                      <Badge colorPalette="gray" flexShrink={0} mt={1}>
-                        Step {i + 1}
-                      </Badge>
-                      <Stack flex="1" minW="220px" gap={2}>
-                        <Input
-                          value={p.title ?? ""}
-                          onChange={(e) => updateProcedureRow(i, "title", e.target.value)}
-                          placeholder="Step title"
-                          size="sm"
-                          bg="white"
-                        />
-                        <Textarea
-                          value={p.description ?? ""}
-                          onChange={(e) => updateProcedureRow(i, "description", e.target.value)}
-                          placeholder="Step description"
-                          rows={2}
-                          size="sm"
-                          bg="white"
-                        />
+                    <Box>
+                      <Text fontSize="sm" fontWeight={600} mb={2}>
+                        Steps
+                      </Text>
+                      {procedures.length === 0 && (
+                        <EmptyState title="No steps yet" hint="Add a step to build out the application procedure." />
+                      )}
+                      <Stack gap={2}>
+                        {procedures.map((p, i) => (
+                          <RowCard key={i} align="flex-start" wrap="wrap" mb={0}>
+                            <Badge colorPalette="gray" flexShrink={0} mt={1}>
+                              Step {i + 1}
+                            </Badge>
+                            <Stack flex="1" minW="220px" gap={2}>
+                              <Input
+                                value={p.title ?? ""}
+                                onChange={(e) => updateProcedureRow(i, "title", e.target.value)}
+                                placeholder="Step title"
+                                size="sm"
+                                bg="white"
+                              />
+                              <Textarea
+                                value={p.description ?? ""}
+                                onChange={(e) => updateProcedureRow(i, "description", e.target.value)}
+                                placeholder="Step description"
+                                rows={2}
+                                size="sm"
+                                bg="white"
+                              />
+                            </Stack>
+                            <IconBtn aria-label="Remove step" tone="danger" onClick={() => removeProcedureRow(i)} />
+                          </RowCard>
+                        ))}
+                        <AddButton dashed size="sm" onClick={addProcedureRow}>
+                          Add Step
+                        </AddButton>
                       </Stack>
-                      <IconBtn aria-label="Remove step" tone="danger" onClick={() => removeProcedureRow(i)} />
-                    </RowCard>
-                  ))}
-                  <AddButton dashed size="sm" onClick={addProcedureRow}>
-                    Add Step
-                  </AddButton>
-                </Stack>
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-            </Stack>
+            </SubtleCard>
           </>
           )}
 

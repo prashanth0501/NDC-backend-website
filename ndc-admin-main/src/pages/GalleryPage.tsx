@@ -44,6 +44,8 @@ import {
   PrimaryButton,
   SaveBar,
   SectionHead,
+  SubtleCard,
+  CardHeader,
 } from "../components/editorKit";
 
 type TabImages = Record<string, string[]>;
@@ -201,34 +203,49 @@ export function GalleryPage() {
         <>
           <Panel p={6}>
             <SectionHead icon={BannerFieldIcon} title="Hero Banner" subtitle="Shown at the top of the public Gallery page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
+            <SubtleCard>
+              <CardHeader>
+                <Text fontWeight={700} color="brand.navy">
+                  Hero Banner
                 </Text>
-                <Input
-                  value={data?.BannerSection?.title ?? ""}
-                  onChange={(e) => updateBannerField("title", e.target.value)}
-                  bg="white"
-                />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl
+                      label="Banner Image"
+                      value={data?.BannerSection?.image ?? ""}
+                      onChange={(url) => updateBannerField("image", url)}
+                    />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input
+                        size="xs"
+                        value={data?.BannerSection?.title ?? ""}
+                        onChange={(e) => updateBannerField("title", e.target.value)}
+                        bg="white"
+                      />
+                    </Box>
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Description
+                      </Text>
+                      <Textarea
+                        size="xs"
+                        value={data?.BannerSection?.description ?? ""}
+                        onChange={(e) => updateBannerField("description", e.target.value)}
+                        rows={2}
+                        bg="white"
+                      />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Description
-                </Text>
-                <Textarea
-                  value={data?.BannerSection?.description ?? ""}
-                  onChange={(e) => updateBannerField("description", e.target.value)}
-                  rows={2}
-                  bg="white"
-                />
-              </Box>
-              <ImageControl
-                label="Banner Image"
-                value={data?.BannerSection?.image ?? ""}
-                onChange={(url) => updateBannerField("image", url)}
-              />
-            </Stack>
+            </SubtleCard>
           </Panel>
 
           <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={4}>
