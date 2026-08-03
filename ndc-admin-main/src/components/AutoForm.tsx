@@ -1,15 +1,22 @@
 import { Box, Flex, Input, Switch, Text, Textarea } from "@chakra-ui/react";
-import { MdFolder as SectionIcon, MdInbox as EmptyIcon } from "react-icons/md";
+import { MdInbox as EmptyIcon } from "react-icons/md";
 import { ImageControl } from "./ImageControl";
 import { FileControl } from "./FileControl";
 import { YoutubeControl } from "./YoutubeControl";
 import { MapLocationControl } from "./MapLocationControl";
-import { AddButton, EmptyState, IconChip, IconBtn } from "./editorKit";
+import { AddButton, EmptyState, IconBtn } from "./editorKit";
 import { HIDDEN_KEYS, emptyLike, humanize, isImageField, isPdfField, isVideoField, itemLabel, isYoutubeField, isMapLocationField } from "./fieldHeuristics";
 
 type Json = any;
 
 export function AutoForm({ value, onChange }: { value: Json; onChange: (v: Json) => void }) {
+  if (Array.isArray(value)) {
+    return (
+      <Box bg="white" borderRadius="xl" boxShadow="sm" p={5} borderWidth="1px" borderColor="gray.200">
+        <ArrayField fieldKey="root" label="Items" value={value} level={0} onChange={onChange} />
+      </Box>
+    );
+  }
   return (
     <Box bg="white" borderRadius="xl" boxShadow="sm" overflow="hidden" borderWidth="1px" borderColor="gray.200">
       <ObjectFields value={value ?? {}} onChange={onChange} level={0} />
@@ -22,6 +29,40 @@ function ObjectFields({ value, onChange, level = 0 }: { value: Record<string, Js
   if (keys.length === 0) {
     return <EmptyState icon={EmptyIcon} title="No fields yet" hint='Use "Advanced: raw JSON" below to seed the initial shape.' />;
   }
+
+  const imageKeys = keys.filter(k => isImageField(k, value[k]));
+  const otherKeys = keys.filter(k => !isImageField(k, value[k]));
+
+  if (imageKeys.length === 1 && otherKeys.length > 0) {
+    const imgKey = imageKeys[0];
+    return (
+      <Flex p={level === 0 ? 5 : 2} bg={level === 0 ? "white" : "transparent"} gap={4} direction={{ base: "column", md: "row" }} align="flex-start">
+        <Box w={{ base: "full", md: "280px" }} flexShrink={0}>
+          <FieldRow
+            fieldKey={imgKey}
+            label={humanize(imgKey)}
+            value={value[imgKey]}
+            level={level}
+            onChange={(next: Json) => onChange({ ...value, [imgKey]: next })}
+          />
+        </Box>
+        <Flex flex="1" direction="column" gap={3} w="full">
+          {otherKeys.map((key) => (
+            <Box key={key}>
+              <FieldRow
+                fieldKey={key}
+                label={humanize(key)}
+                value={value[key]}
+                level={level}
+                onChange={(next: Json) => onChange({ ...value, [key]: next })}
+              />
+            </Box>
+          ))}
+        </Flex>
+      </Flex>
+    );
+  }
+
   return (
     <Box>
       {keys.map((key, index) => (
@@ -80,14 +121,13 @@ function FieldRow({
 
   if (value !== null && typeof value === "object") {
     return (
-      <Box borderLeft="3px solid" borderColor="brand.orange" pl={4} ml={1}>
-        <Flex align="center" gap={3} mb={4}>
-          <IconChip icon={SectionIcon} size={16} box={32} onDark={false} />
-          <Text fontWeight={700} color="brand.navy" fontSize="sm" textTransform="uppercase" letterSpacing="wide">
+      <Box w="full" bg="white" borderRadius="xl" border="1px solid" borderColor="orange.200" transition="all 0.2s" _hover={{ borderColor: "orange.400", boxShadow: "sm" }} overflow="hidden" mb={2}>
+        <Flex align="center" p={4} borderBottom="1px solid" borderColor="gray.100">
+          <Text fontWeight={800} fontSize="lg" color="brand.navy">
             {label}
           </Text>
         </Flex>
-        <Box borderRadius="md" overflow="hidden" borderWidth="1px" borderColor="gray.200">
+        <Box p={2}>
           <ObjectFields value={value} onChange={onChange} level={level + 1} />
         </Box>
       </Box>
@@ -165,39 +205,44 @@ function ArrayField({ fieldKey, label, value, level, onChange }: { fieldKey: str
       </Flex>
       
       {value.length > 0 ? (
-        <Flex wrap="wrap" gap={3}>
+        <Box 
+          display={isObjectArray ? "grid" : "flex"} 
+          gridTemplateColumns={isObjectArray ? "repeat(auto-fit, minmax(320px, 1fr))" : undefined}
+          flexWrap={isObjectArray ? undefined : "wrap"}
+          gap={3}
+          w="full"
+        >
           {value.map((item, i) =>
             isObjectArray ? (
-              <Box key={i} w={{ base: "full", xl: "calc(50% - 6px)" }} bg="gray.50" p={3} borderRadius="lg" border="1px solid" borderColor="gray.100" transition="all 0.2s" _hover={{ borderColor: "brand.orange", boxShadow: "sm" }}>
-                <Flex align="center" justify="space-between" mb={2} borderBottom="1px solid" borderColor="gray.200" pb={2}>
-                  <Flex align="center" gap={3}>
-                    <IconChip icon={SectionIcon} size={14} box={24} onDark={false} />
-                    <Text fontWeight={700} fontSize="11px" color="brand.navy" textTransform="uppercase" letterSpacing="0.05em">
-                      {itemLabel(item, i)}
-                    </Text>
-                  </Flex>
+              <Box key={i} w="full" bg="white" borderRadius="xl" border="1px solid" borderColor="orange.200" transition="all 0.2s" _hover={{ borderColor: "orange.400", boxShadow: "sm" }} overflow="hidden">
+                <Flex align="center" justify="space-between" p={4} borderBottom="1px solid" borderColor="gray.100">
+                  <Text fontWeight={800} fontSize="lg" color="brand.navy">
+                    {itemLabel(item, i)}
+                  </Text>
                   <IconBtn aria-label="Remove item" tone="danger" onClick={() => removeItem(i)} />
                 </Flex>
-                <Box>
+                <Box p={2}>
                   <ObjectFields value={item} onChange={(next) => updateItem(i, next)} level={level + 1} />
                 </Box>
               </Box>
             ) : (
-              <Flex key={i} w="full" align="center" p={3} gap={3} bg="gray.50" borderRadius="lg" border="1px solid" borderColor="gray.100">
+              <Flex key={i} w="full" align="center" gap={3} position="relative" role="group">
                 <Box flex="1">
                   {isYoutubeField(fieldKey, item) ? (
                     <YoutubeControl value={item ?? ""} onChange={(v) => updateItem(i, v)} />
                   ) : isMapLocationField(fieldKey, item) ? (
                     <MapLocationControl value={item ?? ""} onChange={(v) => updateItem(i, v)} />
                   ) : (
-                    <Input value={item ?? ""} onChange={(e) => updateItem(i, e.target.value)} size="xs" bg="white" w="full" borderColor="gray.300" _focus={{ borderColor: "brand.orange", boxShadow: "none" }} />
+                    <Input value={item ?? ""} onChange={(e) => updateItem(i, e.target.value)} size="sm" bg="white" w="full" borderColor="gray.300" _focus={{ borderColor: "brand.orange", boxShadow: "none" }} />
                   )}
                 </Box>
-                <IconBtn aria-label="Remove item" tone="danger" onClick={() => removeItem(i)} />
+                <Box opacity={{ base: 1, md: 0.5 }} transition="opacity 0.2s" _groupHover={{ opacity: 1 }}>
+                  <IconBtn aria-label="Remove item" tone="danger" onClick={() => removeItem(i)} />
+                </Box>
               </Flex>
             )
           )}
-        </Flex>
+        </Box>
       ) : (
         <Box p={4} borderWidth="1px" borderColor="gray.200" borderStyle="dashed" borderRadius="md" textAlign="center">
           <Text fontSize="sm" color="gray.500">No items yet.</Text>

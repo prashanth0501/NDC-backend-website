@@ -189,6 +189,30 @@
         "hodName": "Prof. Ajay Kumar T",
         "hodDesignation": "HOD – BBA Department",
         "hodMessage": "Dear students,\n\nWelcome to the Bachelor of Business Administration (BBA) department of Nagarjuna Degree College. The BBA program is a 4 year full time Degree course (As per NEP 2020) affiliated to Bengaluru City University (BCU). The Journey of the Department started in the year 2013. Over the years we recorded consistent improvement in its academic, placement, sports and cultural forte. The Department of BBA offers a wide range of innovative programs which is a blend of both curricular and co-curricular which helps the students to constantly update themselves in this competitive era and holistic development of students.\n\nWe have semester based BBA Programme with specialisations in three important areas: Marketing management, Finance and Human Resource Management along with Value added Programs (VAP) in each semester.\n\nWe believe that our students have been given wide opportunity to get hands on experience in the corporate world through internship projects with reputed organisations. In this curriculum they are encouraged to take up projects to supplement theoretical knowledge with practical experience. We have tied up MOUs with reputed entities to understand the relevance of working in a group.\n\nThe department curriculum is taught by distinguished faculty combining academic excellence and commitment. We are confident that our current curriculum has enabled the overall development of budding entrepreneurs, managers, finance analysts, HR managers and so on.\n\nWith this brief introduction, I welcome you all to be a part of NDC journey towards being a world class centre of excellence in education, training and research."
+      },
+      "Bcom_BDA": {
+        "hodImage": "",
+        "hodName": "",
+        "hodDesignation": "",
+        "hodMessage": ""
+      },
+      "BCOM": {
+        "hodImage": "",
+        "hodName": "",
+        "hodDesignation": "",
+        "hodMessage": ""
+      },
+      "BCA": {
+        "hodImage": "",
+        "hodName": "",
+        "hodDesignation": "",
+        "hodMessage": ""
+      },
+      "MCA": {
+        "hodImage": "",
+        "hodName": "",
+        "hodDesignation": "",
+        "hodMessage": ""
       }
     }
   },
@@ -202,6 +226,48 @@
           "Encourage leadership and entrepreneurial attitude by exposing people to innovations and business practices. ",
           "Give students the technical know-how and moral principles they need to thrive in a variety of corporate settings. ",
           "Encourage lifelong learning and flexibility in response to changing international business trends. "
+        ]
+      },
+      "BCOM": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "BBA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "BCA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "MBA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "MCom": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "MCA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "points": [
+          ""
         ]
       }
     }
@@ -632,7 +698,14 @@
             }
           ]
         }
-      ]
+      ],
+      "Bcom_BDA": {
+        "0": {
+          "label": "",
+          "value": "",
+          "sections": []
+        }
+      }
     }
   },
   "about-departments": {
@@ -794,6 +867,19 @@
             "title": "MEDIUM OF INSTRUCTION",
             "points": [
               "The medium of instruction shall be English."
+            ]
+          }
+        ],
+        "vision": [],
+        "mission": []
+      },
+      "BScience": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "points": [
+              ""
             ]
           }
         ],
@@ -1461,6 +1547,36 @@
             ]
           }
         ]
+      },
+      "Bcom_BDA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "images": []
+          }
+        ]
+      },
+      "MBA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "images": []
+          }
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "images": []
+          }
+        ]
       }
     }
   },
@@ -1474,6 +1590,90 @@
             "description": "Applicants may be admitted if they have fulfilled the requirements listed below:  ",
             "points": [
               "Students must have completed a two-year Karnataka Pre-University Course (PUC) or any other equivalent qualification. Students with a background in accounting, statistics, mathematics, or commerce are given preference."
+            ]
+          }
+        ]
+      },
+      "BCOM": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "BBA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "BCA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "MBA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "MCom": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "MCA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
+            ]
+          }
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": [
+              ""
             ]
           }
         ]
@@ -1655,6 +1855,74 @@
           ]
         },
         "Patient_Right": {}
+      },
+      "Bcom_BDA": {
+        "title": "",
+        "Books": {
+          "title": "",
+          "Columns": [
+            ""
+          ],
+          "BooksTable": [
+            {
+              "title": "",
+              "Author": "",
+              "year": ""
+            }
+          ]
+        },
+        "Patient_Right": {}
+      },
+      "BBA": {
+        "title": "",
+        "Books": {
+          "title": "",
+          "Columns": [
+            ""
+          ],
+          "BooksTable": [
+            {
+              "title": "",
+              "Author": "",
+              "year": ""
+            }
+          ]
+        },
+        "Patient_Right": {}
+      },
+      "MCA": {
+        "title": "",
+        "Books": {
+          "title": "",
+          "Columns": [
+            ""
+          ],
+          "BooksTable": [
+            {
+              "title": "",
+              "Author": "",
+              "year": ""
+            }
+          ]
+        },
+        "Patient_Right": {}
+      },
+      "BScience": {
+        "title": "",
+        "Books": {
+          "title": "",
+          "Columns": [
+            ""
+          ],
+          "BooksTable": [
+            {
+              "title": "",
+              "Author": "",
+              "year": ""
+            }
+          ]
+        },
+        "Patient_Right": {}
       }
     }
   },
@@ -1674,6 +1942,76 @@
             "points": [
               "Lectures, case studies, group discussions, and real-world projects are among the teaching approaches; • English is the medium of instruction, guaranteeing accessibility to worldwide business knowledge. "
             ]
+          }
+        ]
+      },
+      "BCOM": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "BBA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "BCA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "MBA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "MCom": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "MCA": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
+          }
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "sections": [
+          {
+            "title": "",
+            "description": "",
+            "points": []
           }
         ]
       }
@@ -1850,6 +2188,24 @@
           "Nandini V, Shoba M, “Using Robots from ohbot to use Tiny-ML techniques for face recognition in Social Robotics” at “International Conference”, ISBN 978-93-92229-11-4, Page No 571, July-2023.",
           "Nandini V, Shobha M, “Using Robots from ohbot to Tiiny-ML Techniques face Recognition in Social Robotics”, at Indian “Journal of Natural Sciences”, ISSN:0976-0997, Page No:484, Volume-14, Issue-79, August 2023.",
           "RESEARCH PUBLICATION – ILA AISHWARYA B P, SONIYA S “Scheduling job and online Dispatching in Edge Cloud “, INTERNATIONAL JOURNAL OF ADVANCE RESEARCH AND INNOVATIVE IDEAS IN EDUCATION (IJARIIE)”, ISSN: 2395-4396 (Online), Page No. 1691–1695 Volume-10, Issue-2 2024."
+        ]
+      },
+      "Bcom_BDA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "MCA": {
+        "title": "",
+        "points": [
+          ""
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "points": [
+          ""
         ]
       }
     }
@@ -2054,6 +2410,104 @@
               {
                 "name": "Part 2-  CC",
                 "courses": "Internship"
+              }
+            ]
+          }
+        ]
+      },
+      "BCOM": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "BBA": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "BCA": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "MBA": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "MCom": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "MCA": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
+              }
+            ]
+          }
+        ]
+      },
+      "BScience": {
+        "title": "",
+        "SyllabusSection": [
+          {
+            "tabName": "",
+            "rows": [
+              {
+                "name": "",
+                "courses": ""
               }
             ]
           }
@@ -2775,6 +3229,27 @@
             "image": "",
             "about": [
               "15 Years of teaching experience"
+            ],
+            "listOfPublications": {
+              "title": "",
+              "content": []
+            },
+            "details": []
+          }
+        ]
+      },
+      "Bcom_BDA": {
+        "title": "",
+        "description": "",
+        "members": [
+          {
+            "id": 0,
+            "name": "",
+            "designation": "",
+            "qualification": "",
+            "image": "",
+            "about": [
+              ""
             ],
             "listOfPublications": {
               "title": "",

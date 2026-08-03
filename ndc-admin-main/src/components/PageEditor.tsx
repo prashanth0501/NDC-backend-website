@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { Box, Spinner } from "@chakra-ui/react";
+import { Box, Spinner, Flex, Stack, Text } from "@chakra-ui/react";
 import { MdDescription as PageIcon, MdFolder as SectionIcon } from "react-icons/md";
 import { getPage, putPage } from "../services/data.service";
 import { triggerRevalidate } from "../services/revalidate";
 import { publicPathForRoute } from "../config/publicPathMap";
 import { StructuredEditorBody } from "./StructuredEditorBody";
 import { HIDDEN_KEYS, humanize } from "./fieldHeuristics";
-import { Callout, EditorHeader, EditorLayout, Panel, SaveBar, SectionHead, type TabCardSpec } from "./editorKit";
+import { ImageControl } from "./ImageControl";
+import { Callout, EditorHeader, EditorLayout, Panel, SaveBar, SectionHead, type TabCardSpec, SubtleCard, CardHeader } from "./editorKit";
 
 // Generic editor for every "singleton page" collection that hasn't earned a
 // bespoke page (Certificate Courses, Contact Us, Research, Research Forum,
@@ -90,10 +91,36 @@ export function PageEditor({ title, route, eyebrow = "Content Manager" }: { titl
         <EditorLayout tabs={tabs} activeTab={activeTab} onChange={setTabKey}>
           <Panel p={5}>
             <SectionHead icon={SectionIcon} title={humanize(activeTab)} />
-            <StructuredEditorBody
-              data={{ [activeTab]: data[activeTab] }}
-              onChange={(next) => setData((prev: any) => ({ ...prev, [activeTab]: next[activeTab] }))}
-            />
+            {activeTab.toLowerCase() === "image" && typeof data[activeTab] === "string" ? (
+              <SubtleCard>
+                <CardHeader justify="space-between">
+                  <Text fontWeight={700} color="brand.navy">
+                    {humanize(activeTab)} Details
+                  </Text>
+                </CardHeader>
+                <Box p={3}>
+                  <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                    <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                      <ImageControl
+                        label={humanize(activeTab)}
+                        value={data[activeTab] ?? ""}
+                        onChange={(url) => setData((prev: any) => ({ ...prev, [activeTab]: url }))}
+                      />
+                    </Box>
+                    <Stack flex="1" gap={2} w="full" justify="center">
+                      <Text fontSize="11px" fontWeight={600} color="gray.500">
+                        This image is used as the banner background.
+                      </Text>
+                    </Stack>
+                  </Flex>
+                </Box>
+              </SubtleCard>
+            ) : (
+              <StructuredEditorBody
+                data={{ [activeTab]: data[activeTab] }}
+                onChange={(next) => setData((prev: any) => ({ ...prev, [activeTab]: next[activeTab] }))}
+              />
+            )}
           </Panel>
           <Box mt={6}>
             <SaveBar
