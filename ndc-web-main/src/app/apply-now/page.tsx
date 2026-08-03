@@ -1,6 +1,17 @@
 import React, { Suspense } from "react";
 import GlobalBanner from "@/components/GlobalBanner";
 import ContactDetails from "@/components/ContactUs/ContactDetails";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Apply Now",
+  description: "Start your journey with Nagarjuna Degree College. Fill out the online application form for our undergraduate courses.",
+};
+
+import { Box } from "@mantine/core";
+
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
+import ApplyNowBanner from "@/components/ApplyNow/ApplyNowBanner";
 import QueryForm from "@/components/ApplyNow/QueryForm";
 import { getApplyNowPage, getContactUsPage } from "@/services/data.service";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";

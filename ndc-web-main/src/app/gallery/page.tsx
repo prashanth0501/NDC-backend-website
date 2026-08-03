@@ -1,4 +1,10 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Photo Gallery",
+  description: "View photos of Nagarjuna Degree College's campus, events, infrastructure, and vibrant student life.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import GalleryImages from "@/components/GalleryPage/GalleryImages";

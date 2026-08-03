@@ -34,9 +34,9 @@ const DotsPattern = () => (
 
 const MetricCard = ({ title, value, icon, colorScheme, dotColor }: any) => {
   const colors: Record<string, any> = {
-    blue: { bg: "blue.500", lightBg: "blue.50", shadow: "0 10px 20px -10px rgba(49, 130, 206, 0.5)" },
-    orange: { bg: "orange.400", lightBg: "orange.50", shadow: "0 10px 20px -10px rgba(237, 137, 54, 0.5)" },
-    purple: { bg: "purple.500", lightBg: "purple.50", shadow: "0 10px 20px -10px rgba(128, 90, 213, 0.5)" }
+    blue: { bg: "brand.navy", lightBg: "blue.50", shadow: "none" },
+    orange: { bg: "brand.orange", lightBg: "orange.50", shadow: "none" },
+    purple: { bg: "purple.600", lightBg: "purple.50", shadow: "none" }
   };
   const theme = colors[colorScheme];
 
@@ -48,7 +48,7 @@ const MetricCard = ({ title, value, icon, colorScheme, dotColor }: any) => {
       
       <Flex align="center" gap={6} position="relative" zIndex={1}>
         {/* Squircle Icon */}
-        <Flex align="center" justify="center" w={16} h={16} bg={theme.bg} color="white" borderRadius="20px" boxShadow={theme.shadow}>
+        <Flex align="center" justify="center" w={16} h={16} bg={theme.lightBg} color={theme.bg} borderRadius="20px">
           <Icon as={icon} boxSize={8} />
         </Flex>
         
@@ -88,7 +88,7 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
         </Button>
       </Flex>
       
-      <Box bg="white" rounded="xl" shadow="sm" overflow="hidden" border="1px solid" borderColor="gray.100">
+      <Box bg="white" rounded="xl" shadow="sm" overflow="hidden" border="1px solid" borderColor="gray.100" p={5}>
         <Box overflowX="auto">
           <Table.Root variant="outline" size="sm">
             <Table.Header bg="gray.50">
@@ -254,7 +254,7 @@ export function DashboardPage() {
         <Flex align="center" justify="space-between" mb={6}>
           <Heading size="md" color="gray.800">Recent Notifications</Heading>
           <Button asChild size="sm" bg="orange.500" color="white" _hover={{ bg: "orange.600" }}>
-            <RouterLink to="/home">
+            <RouterLink to="/home-page">
               <MdEdit />
               Edit Notifications
             </RouterLink>

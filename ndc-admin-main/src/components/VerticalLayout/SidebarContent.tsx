@@ -133,7 +133,7 @@ export function SidebarContent({ collapsed = false }: { collapsed?: boolean }) {
                     <Flex
                       align="center"
                       gap={3}
-                      px="20px"
+                      px={collapsed ? 0 : "20px"}
                       py="11px"
                       fontSize="13.3px"
                       color={isActive ? "white" : "rgba(255,255,255,0.75)"}
@@ -145,7 +145,7 @@ export function SidebarContent({ collapsed = false }: { collapsed?: boolean }) {
                       justify={collapsed ? "center" : "flex-start"}
                       _hover={{ color: "brand.orange", bg: "rgba(255,255,255,0.04)" }}
                     >
-                      <Icon size={16} />
+                      <Icon size={collapsed ? 22 : 18} />
                       {!collapsed && <span>{item.label}</span>}
                     </Flex>
                   )}
