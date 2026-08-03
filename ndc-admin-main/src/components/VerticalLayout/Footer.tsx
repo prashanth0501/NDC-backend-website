@@ -1,4 +1,4 @@
-import { Flex, Link, Text, Box } from "@chakra-ui/react";
+import { Flex, Text, Link } from "@chakra-ui/react";
 import { FOOTER_HEIGHT } from "./LayoutContext";
 import ndcLogo from "../../assets/NDC-Logo.png";
 import toriiLogo from "../../assets/torii-minds-logo.png";
