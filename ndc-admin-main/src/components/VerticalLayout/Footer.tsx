@@ -1,4 +1,4 @@
-import { Flex, Link, Text } from "@chakra-ui/react";
+import { Flex, Text, Link } from "@chakra-ui/react";
 import { FOOTER_HEIGHT } from "./LayoutContext";
 import ndcLogo from "../../assets/NDC-Logo.png";
 import toriiLogo from "../../assets/torii-minds-logo.png";
@@ -11,12 +11,17 @@ export function Footer() {
   return (
     <Flex
       as="footer"
+      position="fixed"
+      bottom={0}
+      left={0}
+      right={0}
+      zIndex={1002}
       minH={FOOTER_HEIGHT}
       bg="brand.footerDark"
       align="center"
       justify="space-between"
       flexWrap="wrap"
-      gap={2}
+      gap={6}
       px={4}
       py={2}
     >
@@ -28,12 +33,13 @@ export function Footer() {
           justify="center"
           flexShrink={0}
         >
-          <img src={ndcLogo} alt="NDC Logo" style={{ maxHeight: "35px", objectFit: "contain" }} />
+          <img src={ndcLogo} alt="NDC Logo" style={{ maxHeight: "35px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
         </Flex>
         <Text fontSize="0.85rem" color="rgba(255,255,255,0.8)">
           © {year} <Text as="b" color="white">Nagarjuna Degree College</Text>. All Rights Reserved.
         </Text>
       </Flex>
+
       <Link
         href="https://toriiminds.com/"
         target="_blank"

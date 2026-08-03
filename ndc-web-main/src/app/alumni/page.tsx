@@ -1,4 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Alumni Network",
+  description: "Connect with the Nagarjuna Degree College alumni network. Stay updated with alumni events, achievements, and opportunities.",
+};
+
 import GlobalBanner from "@/components/GlobalBanner/GlobalBanner";
 import VisionMission from "@/components/Alumni/VisionMission";
 import Association from "@/components/Alumni/Association";

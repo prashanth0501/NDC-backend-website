@@ -1,4 +1,10 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Academic Departments",
+  description: "Explore the various academic departments at Nagarjuna Degree College, including Commerce, Management, and Sciences.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner/GlobalBanner";
 import FacultyPublications from "@/components/DepartmentsPage/FacultyPublications";

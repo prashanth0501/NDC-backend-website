@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../auth/AuthContext";
 import "./Login.scss";
 import ndcLogo from "../../assets/NDC-Logo.png";
 import axios from "axios";
@@ -9,8 +7,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5001
 type Step = "EMAIL" | "OTP" | "PASSWORD";
 
 export function Login() {
-  const { login } = useAuth();
-  const navigate = useNavigate();
   const [step, setStep] = useState<Step>("EMAIL");
   
   const [email, setEmail] = useState("");

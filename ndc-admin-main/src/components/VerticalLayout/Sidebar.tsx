@@ -1,6 +1,6 @@
 import { Box } from "@chakra-ui/react";
 import { SidebarContent } from "./SidebarContent";
-import { HEADER_HEIGHT, SIDEBAR_COLLAPSED_WIDTH, SIDEBAR_WIDTH, useLayout } from "./LayoutContext";
+import { HEADER_HEIGHT, FOOTER_HEIGHT, SIDEBAR_COLLAPSED_WIDTH, SIDEBAR_WIDTH, useLayout } from "./LayoutContext";
 
 // Mirrors NCET admin's Sidebar.js/.vertical-menu with data-sidebar="dark"
 // (NCET's actual default theme — store/layout/reducer.js INIT_STATE —
@@ -12,7 +12,7 @@ export function Sidebar() {
       as="nav"
       position="fixed"
       top={HEADER_HEIGHT}
-      bottom={0}
+      bottom={FOOTER_HEIGHT}
       left={0}
       w={collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH}
       bg="brand.sidebarDark"
@@ -22,6 +22,11 @@ export function Sidebar() {
       zIndex={1001}
       display={{ base: "none", lg: "block" }}
       transition="width 0.2s ease"
+      css={{
+        "&::-webkit-scrollbar": { display: "none" },
+        msOverflowStyle: "none",
+        scrollbarWidth: "none",
+      }}
     >
       <SidebarContent collapsed={collapsed} />
     </Box>

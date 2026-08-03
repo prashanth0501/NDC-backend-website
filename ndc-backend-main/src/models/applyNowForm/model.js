@@ -10,5 +10,7 @@ const applyNowFormSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+applyNowFormSchema.index({ createdAt: -1 });
+applyNowFormSchema.index({ isRead: 1 });
 
 module.exports = mongoose.model("ApplyNowSubmission", applyNowFormSchema);

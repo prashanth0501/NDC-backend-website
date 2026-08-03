@@ -1,4 +1,10 @@
 import React, { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Library",
+  description: "Discover the Nagarjuna Degree College library, featuring a vast collection of books, journals, and digital resources for students.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import AboutLibrary from "@/components/Library/AboutLibrary";

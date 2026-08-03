@@ -1,4 +1,10 @@
 import React, { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Student Life",
+  description: "Discover student life at Nagarjuna Degree College, including clubs, cultural activities, and campus events.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import MentoringCell from "@/components/StudentsPage/MentoringCell";

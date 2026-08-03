@@ -1,6 +1,7 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Box, Flex, Heading, IconButton, Menu, Portal, Text } from "@chakra-ui/react";
-import { MdMenu as MenuIcon, MdPerson as PersonIcon, MdLogout as LogoutIcon } from "react-icons/md";
+import { MdMenu as MenuIcon, MdPerson as PersonIcon, MdLogout as LogoutIcon, MdFullscreen, MdFullscreenExit } from "react-icons/md";
 import Swal from "sweetalert2";
 import { useAuth } from "../../auth/AuthContext";
 import { useLayout, HEADER_HEIGHT, SIDEBAR_WIDTH } from "./LayoutContext";
@@ -12,6 +13,25 @@ import ndcLogo from "../../assets/NDC-Logo.png";
 export function Header() {
   const { user, logout } = useAuth();
   const { toggle } = useLayout();
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.error("Error attempting to enable full-screen mode:", err.message);
+      });
+    } else {
+      document.exitFullscreen().catch(console.error);
+    }
+  };
 
   function handleLogout() {
     Swal.fire({
@@ -65,7 +85,19 @@ export function Header() {
         </Box>
       </Flex>
 
-      <Menu.Root>
+      <Flex align="center" gap={4}>
+        <IconButton
+          aria-label="Toggle fullscreen"
+          variant="ghost"
+          onClick={toggleFullscreen}
+          color="brand.navy"
+          size="sm"
+          display={{ base: "none", md: "inline-flex" }}
+        >
+          {isFullscreen ? <MdFullscreenExit size={24} /> : <MdFullscreen size={24} />}
+        </IconButton>
+
+        <Menu.Root>
         <Menu.Trigger asChild>
           <Flex
             as="button"
@@ -111,6 +143,7 @@ export function Header() {
           </Menu.Positioner>
         </Portal>
       </Menu.Root>
+      </Flex>
     </Flex>
   );
 }
