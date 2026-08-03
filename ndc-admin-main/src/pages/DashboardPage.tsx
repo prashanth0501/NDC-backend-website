@@ -1,26 +1,244 @@
-import { Stack, Text } from "@chakra-ui/react";
-import { MdDashboard as DashboardIcon } from "react-icons/md";
-import { Callout, EditorHeader, Panel } from "../components/editorKit";
+import { useState, useEffect } from "react";
+import { Stack, Text, Box, SimpleGrid, Flex, Heading, Button, Spinner, Icon, Badge, Table } from "@chakra-ui/react";
+import { MdEdit, MdDownload, MdNotifications, MdMail, MdArticle, MdHome, MdDomain, MdKeyboardArrowRight } from "react-icons/md";
+import { Link as RouterLink } from "react-router";
+import { getDashboardStats } from "../services/dashboard.service";
+import type { DashboardStats as DashboardStatsType } from "../services/dashboard.service";
+
+// Dummy wave SVGs for the background of the metric cards
+const WaveBg = ({ color }: { color: string }) => (
+  <svg position="absolute" bottom="0" right="0" width="100%" height="60%" viewBox="0 0 200 100" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0, right: 0, zIndex: 0, opacity: 0.1 }}>
+    <path d="M0,100 C50,50 150,150 200,50 L200,100 Z" fill={color} />
+    <path d="M0,100 C70,20 130,120 200,80 L200,100 Z" fill={color} opacity="0.5" />
+  </svg>
+);
+
+const DotsPattern = () => (
+  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.2 }}>
+    <circle cx="2" cy="2" r="2" fill="#F6872A" />
+    <circle cx="14" cy="2" r="2" fill="#F6872A" />
+    <circle cx="26" cy="2" r="2" fill="#F6872A" />
+    <circle cx="38" cy="2" r="2" fill="#F6872A" />
+    
+    <circle cx="2" cy="14" r="2" fill="#F6872A" />
+    <circle cx="14" cy="14" r="2" fill="#F6872A" />
+    <circle cx="26" cy="14" r="2" fill="#F6872A" />
+    <circle cx="38" cy="14" r="2" fill="#F6872A" />
+
+    <circle cx="2" cy="26" r="2" fill="#F6872A" />
+    <circle cx="14" cy="26" r="2" fill="#F6872A" />
+    <circle cx="26" cy="26" r="2" fill="#F6872A" />
+    <circle cx="38" cy="26" r="2" fill="#F6872A" />
+  </svg>
+);
+
+const MetricCard = ({ title, value, icon, colorScheme, dotColor }: any) => {
+  const colors: Record<string, any> = {
+    blue: { bg: "blue.500", lightBg: "blue.50", shadow: "0 10px 20px -10px rgba(49, 130, 206, 0.5)" },
+    orange: { bg: "orange.400", lightBg: "orange.50", shadow: "0 10px 20px -10px rgba(237, 137, 54, 0.5)" },
+    purple: { bg: "purple.500", lightBg: "purple.50", shadow: "0 10px 20px -10px rgba(128, 90, 213, 0.5)" }
+  };
+  const theme = colors[colorScheme];
+
+  return (
+    <Box position="relative" bg="white" rounded="2xl" p={6} shadow="sm" overflow="hidden" _hover={{ shadow: "md" }} transition="all 0.3s">
+      <WaveBg color={`var(--chakra-colors-${colorScheme}-500)`} />
+      
+      <Box position="absolute" top={4} right={4} w={2} h={2} rounded="full" bg={dotColor} />
+      
+      <Flex align="center" gap={6} position="relative" zIndex={1}>
+        {/* Squircle Icon */}
+        <Flex align="center" justify="center" w={16} h={16} bg={theme.bg} color="white" borderRadius="20px" boxShadow={theme.shadow}>
+          <Icon as={icon} boxSize={8} />
+        </Flex>
+        
+        <Box>
+          <Text fontSize="xs" fontWeight="bold" color="gray.800" textTransform="uppercase" letterSpacing="wide" mb={1}>
+            {title}
+          </Text>
+          <Heading size="xl" color="gray.900" display="inline-block" position="relative">
+            {value}
+            <Box position="absolute" bottom="-4px" left={0} w="100%" h="3px" bg={theme.bg} rounded="full" />
+          </Heading>
+        </Box>
+      </Flex>
+    </Box>
+  );
+};
+
+const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
+  return (
+    <Box mb={8}>
+      <Flex align="center" justify="space-between" mb={4}>
+        <Flex align="center" gap={3}>
+          <Box w="3px" h="24px" bg="orange.400" rounded="full" />
+          <Heading size="md" color="gray.800">{title}</Heading>
+        </Flex>
+        <Button size="sm" bg="#1a202c" color="white" _hover={{ bg: "gray.700" }} leftIcon={<MdDownload />}>
+          Export CSV
+        </Button>
+      </Flex>
+      
+      <Box bg="white" rounded="xl" shadow="sm" overflow="hidden" border="1px solid" borderColor="gray.100">
+        <Box overflowX="auto">
+          <Table.Root variant="simple" size="sm">
+            <Table.Header bg="gray.50">
+              <Table.Row>
+                <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Timestamp</Table.ColumnHeader>
+                <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">User</Table.ColumnHeader>
+                <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Resource</Table.ColumnHeader>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              {logs.length > 0 ? logs.map((log) => {
+                return (
+                  <Table.Row key={log._id} _hover={{ bg: "gray.50" }}>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm">
+                      {new Date(log.createdAt).toLocaleString("en-US", {
+                        month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
+                      }).replace(",", "")}
+                    </Table.Cell>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm">{log.user}</Table.Cell>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm">{log.resource}</Table.Cell>
+                  </Table.Row>
+                );
+              }) : (
+                <Table.Row>
+                  <Table.Cell colSpan={3} textAlign="center" py={8} color="gray.500">
+                    No activity found.
+                  </Table.Cell>
+                </Table.Row>
+              )}
+            </Table.Body>
+          </Table.Root>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
 
 export function DashboardPage() {
+  const [stats, setStats] = useState<DashboardStatsType | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const data = await getDashboardStats();
+        setStats(data);
+      } catch (err) {
+        console.error("Failed to load dashboard stats", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return (
+      <Flex justify="center" align="center" minH="100vh" bg="#f4f7fa">
+        <Spinner size="xl" color="orange.400" />
+      </Flex>
+    );
+  }
+
   return (
-    <Stack gap={5}>
-      <EditorHeader
-        icon={DashboardIcon}
-        eyebrow="NDC Admin"
-        title="Welcome"
-        subtitle="Use the left navigation to edit any page on the public NDC site."
-      />
-      <Panel p={6}>
-        <Text mb={4}>
-          Every page renders as proper fields — image previews, PDF view/download controls, repeatable lists — with
-          an "Advanced: raw JSON" section underneath for anything the structured form doesn't cover.
-        </Text>
-        <Callout tone="blue">
-          Changes save immediately to the live database, and trigger an on-demand revalidation so the public site
-          picks them up within seconds.
-        </Callout>
-      </Panel>
-    </Stack>
+    <Box bg="#f4f7fa" minH="100vh" p={8} fontFamily="system-ui, sans-serif">
+      <Stack gap={8} maxW="1200px" mx="auto">
+        
+        {/* Top Metric Cards */}
+        <SimpleGrid columns={{ base: 1, md: 3 }} gap={6}>
+          <MetricCard 
+            title="CONTACT US INBOX" 
+            value={stats?.contactUsCount || 0} 
+            icon={MdMail} 
+            colorScheme="blue" 
+            dotColor="blue.300" 
+          />
+          <MetricCard 
+            title="NOTIFICATIONS" 
+            value={stats?.notificationsCount || 0} 
+            icon={MdNotifications} 
+            colorScheme="orange" 
+            dotColor="orange.300" 
+          />
+          <MetricCard 
+            title="TOTAL BLOGS" 
+            value={stats?.blogsCount || 0} 
+            icon={MdArticle} 
+            colorScheme="purple" 
+            dotColor="purple.300" 
+          />
+        </SimpleGrid>
+
+
+
+        {/* Quick Access Links */}
+        <Box bg="white" rounded="2xl" p={6} shadow="sm" position="relative" overflow="hidden">
+          <Box position="absolute" top={6} right={6}>
+            <DotsPattern />
+          </Box>
+          <Heading size="md" color="gray.800" mb={6}>Quick Access Links</Heading>
+          
+          <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} gap={4} position="relative" zIndex={1}>
+            {[
+              { label: "Edit Home Page", icon: MdHome, link: "/home" },
+              { label: "Manage Departments", icon: MdDomain, link: "/departments-page" },
+              { label: "View Inboxes", icon: MdMail, link: "/contactUsForm" },
+              { label: "Manage Blogs", icon: MdArticle, link: "/blog" },
+            ].map((item, i) => (
+              <Flex key={i} as={RouterLink} to={item.link} align="center" gap={3} p={4} rounded="xl" border="1px solid" borderColor="gray.100" _hover={{ bg: "gray.50", shadow: "sm" }}>
+                <Flex align="center" justify="center" w={12} h={12} bg="orange.50" color="orange.500" rounded="xl">
+                  <Icon as={item.icon} boxSize={6} />
+                </Flex>
+                <Text fontWeight="bold" color="gray.800" fontSize="sm">{item.label}</Text>
+              </Flex>
+            ))}
+          </SimpleGrid>
+        </Box>
+
+        {/* Activity Logs */}
+        <Box>
+          <ActivityTable title="Departments Activity" logs={stats?.departmentLogs || []} />
+          <ActivityTable title="Other Pages Activity" logs={stats?.otherLogs || []} />
+        </Box>
+
+      </Stack>
+      
+      {/* Recent Notifications Box */}
+      <Box bg="white" rounded="2xl" p={6} shadow="sm" borderLeft="4px solid" borderLeftColor="orange.400">
+        <Flex align="center" justify="space-between" mb={6}>
+          <Heading size="md" color="gray.800">Recent Notifications</Heading>
+          <Button as={RouterLink} to="/home" size="sm" bg="#1a202c" color="white" _hover={{ bg: "gray.700" }} leftIcon={<MdEdit />}>
+            Edit Notifications
+          </Button>
+        </Flex>
+
+        <Stack gap={4}>
+          {stats?.recentNotifications && stats.recentNotifications.length > 0 ? (
+            stats.recentNotifications.slice(0, 5).map((notif: any, i: number) => (
+              <Flex key={i} align="center" justify="space-between" p={4} rounded="xl" border="1px solid" borderColor="gray.100">
+                <Flex align="center" gap={4}>
+                  <Flex align="center" justify="center" w={10} h={10} bg="orange.50" color="orange.500" rounded="full">
+                    <Icon as={MdNotifications} boxSize={5} />
+                  </Flex>
+                  <Box>
+                    <Text fontWeight="bold" color="gray.800" fontSize="sm">{notif.title || notif.text}</Text>
+                    <Text fontSize="xs" color="gray.500" mt={0.5}>{notif.date || "No date set"}</Text>
+                  </Box>
+                </Flex>
+                {(notif.link || notif.pdf) && (
+                  <Button size="xs" variant="outline" colorScheme="gray">View</Button>
+                )}
+              </Flex>
+            ))
+          ) : (
+            <Text color="gray.500" fontSize="sm" textAlign="center" py={4}>No recent notifications found.</Text>
+          )}
+        </Stack>
+      </Box>
+
+    </Box>
   );
 }

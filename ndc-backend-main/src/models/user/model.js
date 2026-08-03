@@ -14,6 +14,18 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     role: { type: String, enum: ["admin", "coo", "dean", "principal", "hod", "faculty"], default: "faculty" },
+    loginOtp: {
+      type: String,
+      default: null,
+    },
+    loginOtpExpiry: {
+      type: Date,
+      default: null,
+    },
+    loginOtpAttempts: {
+      type: Number,
+      default: 0,
+    },
     department: { type: String, default: "" },
     permissions: { type: [permissionSchema], default: [] },
     dob: { type: String },

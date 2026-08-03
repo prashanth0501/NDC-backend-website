@@ -9,6 +9,7 @@ router.use("/blogs", require("./blog/route"));
 router.use("/activity-cells", require("./activityCell/route"));
 router.use("/apply-now-forms", require("./applyNowForm/route"));
 router.use("/contact-us-forms", require("./contactUsForm/route"));
+router.use("/dashboard", require("./dashboard/route"));
 
 // Generated singleton modules (see scripts/generateSingletonModules.js —
 // re-run that script if this list needs to change, don't hand-edit around it)
