@@ -11,5 +11,7 @@ const contactUsFormSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+contactUsFormSchema.index({ createdAt: -1 });
+contactUsFormSchema.index({ isRead: 1 });
 
 module.exports = mongoose.model("ContactUsSubmission", contactUsFormSchema);
