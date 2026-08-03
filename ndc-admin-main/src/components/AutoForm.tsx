@@ -4,7 +4,7 @@ import { ImageControl } from "./ImageControl";
 import { FileControl } from "./FileControl";
 import { YoutubeControl } from "./YoutubeControl";
 import { MapLocationControl } from "./MapLocationControl";
-import { AddButton, EmptyState, IconBtn } from "./editorKit";
+import { AddButton, EmptyState, IconBtn, SubtleCard, CardHeader } from "./editorKit";
 import { HIDDEN_KEYS, emptyLike, humanize, isImageField, isPdfField, isVideoField, itemLabel, isYoutubeField, isMapLocationField } from "./fieldHeuristics";
 
 type Json = any;
@@ -33,11 +33,15 @@ function ObjectFields({ value, onChange, level = 0 }: { value: Record<string, Js
   const imageKeys = keys.filter(k => isImageField(k, value[k]));
   const otherKeys = keys.filter(k => !isImageField(k, value[k]));
 
-  if (imageKeys.length === 1 && otherKeys.length > 0) {
+  // Only use the side-by-side layout for the root level (level === 0). 
+  // Nested levels (like array items in a grid) don't have enough width for this layout.
+  if (level === 0 && imageKeys.length > 0 && otherKeys.length > 0) {
     const imgKey = imageKeys[0];
+    const remainingKeys = keys.filter(k => k !== imgKey);
+
     return (
-      <Flex p={level === 0 ? 5 : 2} bg={level === 0 ? "white" : "transparent"} gap={4} direction={{ base: "column", md: "row" }} align="flex-start">
-        <Box w={{ base: "full", md: "280px" }} flexShrink={0}>
+      <Flex p={5} bg="white" gap={4} direction={{ base: "column", md: "row" }} align="flex-start">
+        <Box flex="0 0 200px" w={{ base: "full", md: "200px" }}>
           <FieldRow
             fieldKey={imgKey}
             label={humanize(imgKey)}
@@ -46,8 +50,8 @@ function ObjectFields({ value, onChange, level = 0 }: { value: Record<string, Js
             onChange={(next: Json) => onChange({ ...value, [imgKey]: next })}
           />
         </Box>
-        <Flex flex="1" direction="column" gap={3} w="full">
-          {otherKeys.map((key) => (
+        <Flex flex="1" direction="column" gap={3} w="full" minW={0}>
+          {remainingKeys.map((key) => (
             <Box key={key}>
               <FieldRow
                 fieldKey={key}
@@ -121,16 +125,16 @@ function FieldRow({
 
   if (value !== null && typeof value === "object") {
     return (
-      <Box w="full" bg="white" borderRadius="xl" border="1px solid" borderColor="orange.200" transition="all 0.2s" _hover={{ borderColor: "orange.400", boxShadow: "sm" }} overflow="hidden" mb={2}>
-        <Flex align="center" p={4} borderBottom="1px solid" borderColor="gray.100">
-          <Text fontWeight={800} fontSize="lg" color="brand.navy">
+      <SubtleCard mb={2}>
+        <CardHeader>
+          <Text fontWeight={700} color="brand.navy">
             {label}
           </Text>
-        </Flex>
-        <Box p={2}>
+        </CardHeader>
+        <Box p={3}>
           <ObjectFields value={value} onChange={onChange} level={level + 1} />
         </Box>
-      </Box>
+      </SubtleCard>
     );
   }
 
@@ -214,17 +218,17 @@ function ArrayField({ fieldKey, label, value, level, onChange }: { fieldKey: str
         >
           {value.map((item, i) =>
             isObjectArray ? (
-              <Box key={i} w="full" bg="white" borderRadius="xl" border="1px solid" borderColor="orange.200" transition="all 0.2s" _hover={{ borderColor: "orange.400", boxShadow: "sm" }} overflow="hidden">
-                <Flex align="center" justify="space-between" p={4} borderBottom="1px solid" borderColor="gray.100">
-                  <Text fontWeight={800} fontSize="lg" color="brand.navy">
+              <SubtleCard key={i} mb={2}>
+                <CardHeader justify="space-between">
+                  <Text fontWeight={700} color="brand.navy">
                     {itemLabel(item, i)}
                   </Text>
                   <IconBtn aria-label="Remove item" tone="danger" onClick={() => removeItem(i)} />
-                </Flex>
-                <Box p={2}>
+                </CardHeader>
+                <Box p={3}>
                   <ObjectFields value={item} onChange={(next) => updateItem(i, next)} level={level + 1} />
                 </Box>
-              </Box>
+              </SubtleCard>
             ) : (
               <Flex key={i} w="full" align="center" gap={3} position="relative" role="group">
                 <Box flex="1">

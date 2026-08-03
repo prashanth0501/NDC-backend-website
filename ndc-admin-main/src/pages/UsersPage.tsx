@@ -257,18 +257,16 @@ export function UsersPage() {
 
   return (
     <Box p={6} position="relative" minH="100vh">
-      <Flex justify="space-between" align="flex-start" mb={6} gap={4}>
-        <Box flex="1">
-          <EditorHeader 
-            title="User Management" 
-            subtitle="Manage admin panel access and permissions" 
-            icon={MdPeople} 
-          />
-        </Box>
-        <PrimaryButton icon={MdAdd} onClick={openNewUserModal} mt="-20px">
-          Add User
-        </PrimaryButton>
-      </Flex>
+      <EditorHeader 
+        title="User Management" 
+        subtitle="Manage admin panel access and permissions" 
+        icon={MdPeople} 
+        action={
+          <PrimaryButton icon={MdAdd} onClick={openNewUserModal}>
+            Add User
+          </PrimaryButton>
+        }
+      />
 
       <Panel p={0}>
         <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
