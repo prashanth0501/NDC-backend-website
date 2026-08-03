@@ -1,4 +1,11 @@
 import React, {Suspense} from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Certificate Courses",
+  description: "Enhance your skills with our specialized certificate courses designed to provide practical knowledge and industry readiness.",
+};
+
 import { Box } from "@mantine/core";
 
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";

@@ -1,4 +1,10 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: "Get in touch with Nagarjuna Degree College. Find our address, phone numbers, and email for inquiries and campus visits.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import ContactDetails from "@/components/ContactUs/ContactDetails";

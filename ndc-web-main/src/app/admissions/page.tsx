@@ -1,5 +1,11 @@
 import React, { Suspense } from "react";
+import { Metadata } from "next";
 import { getAdmissions } from "@/services/data.service";
+
+export const metadata: Metadata = {
+  title: "Admissions",
+  description: "Join Nagarjuna Degree College. Find out about our admission process, eligibility criteria, and undergraduate programs offered.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import Courses from "@/components/Admission/Courses";

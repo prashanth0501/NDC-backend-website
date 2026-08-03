@@ -1,4 +1,10 @@
 import React, { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sports & Athletics",
+  description: "Explore the sports facilities, physical education programs, and athletic achievements at Nagarjuna Degree College.",
+};
 import GlobalBanner from "@/components/GlobalBanner/GlobalBanner";
 import AboutSections from "@/components/Sports/AboutSections";
 import HodMessage from "@/components/Sports/HodMessage";

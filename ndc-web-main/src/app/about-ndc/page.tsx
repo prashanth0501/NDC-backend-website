@@ -1,5 +1,11 @@
 import React, { Suspense } from "react";
+import { Metadata } from "next";
 import { getAboutNdc } from "@/services/data.service";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn about Nagarjuna Degree College, our vision, mission, and our commitment to holistic education and academic excellence.",
+};
 
 import GlobalBanner from "@/components/GlobalBanner";
 import AboutUs from "@/components/AboutNDC/AboutUs";
