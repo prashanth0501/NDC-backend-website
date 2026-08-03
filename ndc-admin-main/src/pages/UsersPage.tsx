@@ -12,7 +12,9 @@ import { MdDelete, MdAdd, MdEdit, MdPeople, MdSave } from "react-icons/md";
 import { 
   GRANTABLE_PAGES, 
   rolePreset, 
-  DEPARTMENT_SCOPED_ROLES 
+  DEPARTMENT_SCOPED_ROLES,
+  PROGRAMME_CODES,
+  ROLES
 } from "../config/adminPages";
 import { PrimaryButton, GhostButton, IconBtn, EditorHeader, Panel, SubtleCard, Callout } from "../components/editorKit";
 
@@ -46,6 +48,7 @@ export function UsersPage() {
   
   const [isOpen, setIsOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [isCustomRole, setIsCustomRole] = useState(false);
   
   const [formData, setFormData] = useState({
     name: "",
@@ -57,6 +60,7 @@ export function UsersPage() {
   });
   
   const [isSaving, setIsSaving] = useState(false);
+  const [isCustomDept, setIsCustomDept] = useState(false);
 
   const fetchUsers = async () => {
     try {
@@ -108,6 +112,8 @@ export function UsersPage() {
       department: "",
       permissions: rolePreset("faculty"),
     });
+    setIsCustomRole(false);
+    setIsCustomDept(false);
     setIsOpen(true);
   };
   
@@ -134,6 +140,18 @@ export function UsersPage() {
       department: u.department || "",
       permissions: currentPerms,
     });
+    
+    setIsCustomRole(!ROLES.includes(u.role));
+
+    // Check if the user's department is in the known list
+    const defaultDepts = PROGRAMME_CODES;
+    const knownDepts = Array.from(new Set([...defaultDepts, ...users.map((user) => user.department).filter(Boolean)]));
+    if (u.department && !knownDepts.includes(u.department)) {
+      setIsCustomDept(true);
+    } else {
+      setIsCustomDept(false);
+    }
+    
     setIsOpen(true);
   };
   
@@ -232,15 +250,22 @@ export function UsersPage() {
   const isAdminRole = formData.role === "admin";
   const currentMap = permMap(formData.permissions);
 
+  // Merge default departments with any custom ones found in existing users
+  const defaultDepartments = PROGRAMME_CODES;
+  const uniqueDepartments = Array.from(new Set(users.map(u => u.department).filter(Boolean))) as string[];
+  const departmentOptions = Array.from(new Set([...defaultDepartments, ...uniqueDepartments]));
+
   return (
     <Box p={6} position="relative" minH="100vh">
-      <Flex justify="space-between" align="center" mb={6}>
-        <EditorHeader 
-          title="User Management" 
-          subtitle="Manage admin panel access and permissions" 
-          icon={MdPeople} 
-        />
-        <PrimaryButton icon={MdAdd} onClick={openNewUserModal} alignSelf="center" mt="-20px">
+      <Flex justify="space-between" align="flex-start" mb={6} gap={4}>
+        <Box flex="1">
+          <EditorHeader 
+            title="User Management" 
+            subtitle="Manage admin panel access and permissions" 
+            icon={MdPeople} 
+          />
+        </Box>
+        <PrimaryButton icon={MdAdd} onClick={openNewUserModal} mt="-20px">
           Add User
         </PrimaryButton>
       </Flex>
@@ -369,8 +394,17 @@ export function UsersPage() {
                       border: "1px solid #e2e8f0",
                       borderRadius: "6px",
                     }}
-                    value={formData.role}
-                    onChange={(e: any) => handleRoleChange(e.target.value)}
+                    value={isCustomRole ? "custom" : formData.role}
+                    onChange={(e: any) => {
+                      const val = e.target.value;
+                      if (val === "custom") {
+                        setIsCustomRole(true);
+                        setFormData({ ...formData, role: "", department: "" });
+                      } else {
+                        setIsCustomRole(false);
+                        handleRoleChange(val);
+                      }
+                    }}
                   >
                     <option value="admin">Admin (full access)</option>
                     <option value="coo">COO (read only)</option>
@@ -378,20 +412,59 @@ export function UsersPage() {
                     <option value="principal">Principal</option>
                     <option value="hod">HOD (department scoped)</option>
                     <option value="faculty">Faculty (read only)</option>
-                    </select>
+                    <option value="custom">Other (Custom)</option>
+                  </select>
+                  {isCustomRole && (
+                    <Box mt={2}>
+                      <Input
+                        placeholder="Enter custom role name (e.g. librarian)"
+                        value={formData.role}
+                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                        size="sm"
+                      />
+                    </Box>
+                  )}
                 </Box>
               </Flex>
 
-              {(formData.role === "hod" || formData.role === "faculty") && (
-                <Box>
-                  <Text mb={1} fontWeight="500" fontSize="sm">Department <Text as="span" color="red.500">*</Text> <Text as="span" color="gray.500" fontSize="xs">(e.g. computer-science)</Text></Text>
-                  <Input 
-                    value={formData.department} 
-                    onChange={(e) => setFormData({ ...formData, department: e.target.value })} 
-                    placeholder="computer-science-and-engineering"
-                  />
-                </Box>
-              )}
+                {DEPARTMENT_SCOPED_ROLES.includes(formData.role) && (
+                  <Box>
+                    <Text mb={1} fontWeight="500" fontSize="sm">Department <Text as="span" color="red.500">*</Text></Text>
+                    <select
+                      style={{
+                        width: "100%",
+                        padding: "8px",
+                        border: "1px solid #e2e8f0",
+                        borderRadius: "6px",
+                        marginBottom: isCustomDept ? "8px" : "0"
+                      }}
+                      value={isCustomDept ? "other" : (formData.department || "")}
+                      onChange={(e) => {
+                        if (e.target.value === "other") {
+                          setIsCustomDept(true);
+                          setFormData({ ...formData, department: "" });
+                        } else {
+                          setIsCustomDept(false);
+                          setFormData({ ...formData, department: e.target.value });
+                        }
+                      }}
+                    >
+                      <option value="" disabled>Select department</option>
+                      {departmentOptions.map(dept => (
+                        <option key={dept} value={dept}>{dept}</option>
+                      ))}
+                      <option value="other">Other (type custom)</option>
+                    </select>
+                    {isCustomDept && (
+                      <Input
+                        placeholder="e.g. computer-science"
+                        value={formData.department}
+                        onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                        autoFocus
+                      />
+                    )}
+                  </Box>
+                )}
               
               {/* Permissions Grid */}
               <SubtleCard mt={2}>

@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { Stack, Text, Box, SimpleGrid, Flex, Heading, Button, Spinner, Icon, Table } from "@chakra-ui/react";
 import { MdEdit, MdDownload, MdNotifications, MdMail, MdArticle, MdHome, MdDomain } from "react-icons/md";
-import { Link as RouterLink } from "react-router";
+import { Link as RouterLink } from "react-router-dom";
 import { getDashboardStats } from "../services/dashboard.service";
 import type { DashboardStats as DashboardStatsType } from "../services/dashboard.service";
+import { useAuth } from "../auth/AuthContext";
+import { Navigate } from "react-router-dom";
 
 // Dummy wave SVGs for the background of the metric cards
 const WaveBg = ({ color }: { color: string }) => (
@@ -69,9 +71,12 @@ const MetricCard = ({ title, value, icon, colorScheme, dotColor }: any) => {
 const formatResourceName = (resource: string) => {
   if (!resource) return "Unknown";
   let name = resource.replace("/api/", "");
-  name = name.split("/")[0]; // Just take the primary resource name
+  // Replace hyphens with spaces
   name = name.replace(/-/g, " ");
-  return name.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  // Split by slashes, capitalize each word, then join with ' - '
+  return name.split("/").map(part => 
+    part.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
+  ).join(" - ");
 };
 
 const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
@@ -95,6 +100,7 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
               <Table.Row>
                 <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Timestamp</Table.ColumnHeader>
                 <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">User</Table.ColumnHeader>
+                <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Action</Table.ColumnHeader>
                 <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Resource</Table.ColumnHeader>
               </Table.Row>
             </Table.Header>
@@ -108,12 +114,13 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
                       }).replace(",", "")}
                     </Table.Cell>
                     <Table.Cell py={4} color="gray.600" fontSize="sm">{log.user || "Unknown User"}</Table.Cell>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm" fontWeight="medium">{log.action || "API"}</Table.Cell>
                     <Table.Cell py={4} color="gray.600" fontSize="sm">{formatResourceName(log.resource)}</Table.Cell>
                   </Table.Row>
                 );
               }) : (
                 <Table.Row>
-                  <Table.Cell colSpan={3} textAlign="center" py={8} color="gray.500">
+                  <Table.Cell colSpan={4} textAlign="center" py={8} color="gray.500">
                     No activity found.
                   </Table.Cell>
                 </Table.Row>
@@ -127,6 +134,11 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
 };
 
 export function DashboardPage() {
+  const { user } = useAuth();
+  
+  // Quick redirect if the user does not have dashboard permission
+  const hasDashboardAccess = user?.role === "admin" || user?.permissions?.find(p => p.page === "dashboard")?.read;
+  
   const [stats, setStats] = useState<DashboardStatsType | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -150,6 +162,12 @@ export function DashboardPage() {
         <Spinner size="xl" color="orange.400" />
       </Flex>
     );
+  }
+
+  if (!hasDashboardAccess) {
+    // If they have department access, redirect them there. Otherwise to profile.
+    const hasDeptAccess = user?.permissions?.find(p => p.page === "departments")?.read;
+    return <Navigate to={hasDeptAccess ? "/departments-page" : "/profile"} replace />;
   }
 
   return (

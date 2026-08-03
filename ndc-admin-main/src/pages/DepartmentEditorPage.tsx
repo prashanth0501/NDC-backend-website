@@ -57,8 +57,14 @@ const TAB_ICONS: Record<string, ComponentType<{ size?: number }>> = {
 
 const TAB_CARDS: TabCardSpec[] = DEPARTMENT_TABS.map((t) => ({ id: t.key, label: t.label, icon: TAB_ICONS[t.key] ?? DeptIcon }));
 
+import { useAuth } from "../auth/AuthContext";
+
 export function DepartmentEditorPage() {
-  const [programme, setProgramme] = useState(PROGRAMME_CODES[0]);
+  const { user } = useAuth();
+  const isDeptScoped = user?.role === "hod" || user?.role === "faculty";
+  const allowedProgrammes = isDeptScoped && user?.department ? [user.department] : PROGRAMME_CODES;
+  
+  const [programme, setProgramme] = useState(allowedProgrammes[0] || PROGRAMME_CODES[0]);
   const [tabKey, setTabKey] = useState(DEPARTMENT_TABS[0].key);
   const activeTab = DEPARTMENT_TABS.find((t) => t.key === tabKey) || DEPARTMENT_TABS[0];
 
@@ -105,9 +111,9 @@ export function DepartmentEditorPage() {
       </Text>
       <NativeSelect.Root size="sm">
         <NativeSelect.Field value={programme} onChange={(e) => setProgramme(e.target.value)}>
-          {PROGRAMME_CODES.map((code) => (
-            <option key={code} value={code}>
-              {code}
+          {allowedProgrammes.map((p) => (
+            <option key={p} value={p}>
+              {p}
             </option>
           ))}
         </NativeSelect.Field>

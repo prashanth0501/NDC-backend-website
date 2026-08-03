@@ -5,6 +5,8 @@ import { MdPerson as ProfileIcon } from "react-icons/md";
 import { useAuth } from "../auth/AuthContext";
 import { getMe, updateProfile } from "../services/data.service";
 import { uploadFile } from "../services/upload.service";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import { Callout, EditorHeader, Panel, SaveBar, SectionHead } from "../components/editorKit";
 
 // Rebuilt on the shared Chakra v3 editorKit (Panel/EditorHeader/Callout/
@@ -211,11 +213,20 @@ export function ProfilePage() {
                 </Text>
                 <Input value={formData.name} onChange={(e) => updateField("name", e.target.value)} bg="white" />
               </Box>
-              <Box>
+              <Box css={{ "& .react-datepicker-wrapper": { width: "100%" } }}>
                 <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
                   Date of Birth
                 </Text>
-                <Input type="date" value={formData.dob} onChange={(e) => updateField("dob", e.target.value)} bg="white" />
+                <DatePicker
+                  selected={formData.dob ? new Date(formData.dob) : null}
+                  onChange={(date) => updateField("dob", date ? date.toISOString().split("T")[0] : "")}
+                  dateFormat="yyyy-MM-dd"
+                  customInput={<Input bg="white" />}
+                  showMonthDropdown
+                  showYearDropdown
+                  dropdownMode="select"
+                  placeholderText="Select date"
+                />
               </Box>
             </Grid>
 

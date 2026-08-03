@@ -97,7 +97,7 @@ export function Header() {
           {isFullscreen ? <MdFullscreenExit size={24} /> : <MdFullscreen size={24} />}
         </IconButton>
 
-        <Menu.Root>
+        <Menu.Root positioning={{ placement: "bottom-end" }}>
         <Menu.Trigger asChild>
           <Flex
             as="button"
@@ -109,19 +109,27 @@ export function Header() {
             _hover={{ bg: "gray.100" }}
             cursor="pointer"
           >
-            <Flex
-              w="32px"
-              h="32px"
-              borderRadius="full"
-              bg="brand.orange"
-              color="white"
-              align="center"
-              justify="center"
-              fontWeight={700}
-              fontSize="14px"
-            >
-              {(user?.name || "A")[0].toUpperCase()}
-            </Flex>
+            {user?.profileImage ? (
+              <img
+                src={user.profileImage}
+                alt={user.name || "Admin"}
+                style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover" }}
+              />
+            ) : (
+              <Flex
+                w="32px"
+                h="32px"
+                borderRadius="full"
+                bg="brand.orange"
+                color="white"
+                align="center"
+                justify="center"
+                fontWeight={700}
+                fontSize="14px"
+              >
+                {(user?.name || "A")[0].toUpperCase()}
+              </Flex>
+            )}
             <Text fontWeight={500}>{user?.name}</Text>
           </Flex>
         </Menu.Trigger>

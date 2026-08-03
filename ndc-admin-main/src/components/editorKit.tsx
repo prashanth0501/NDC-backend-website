@@ -16,6 +16,7 @@ import {
 } from "@chakra-ui/react";
 import { MdAdd, MdClose, MdDelete, MdInbox, MdSave, MdAssignment, MdInventory2 } from "react-icons/md";
 import Swal from "sweetalert2";
+import { usePageAccess } from "../auth/PageAccessContext";
 
 // Shared editor UI kit
 type IconComp = ComponentType<{ size?: number; style?: CSSProperties }>;
@@ -241,12 +242,16 @@ export function SaveBar({
   onSave: () => void;
   disabled?: boolean;
 }) {
+  const { hasWriteAccess } = usePageAccess();
+  const isDisabled = disabled || !hasWriteAccess;
+  const autoSummary = hasWriteAccess ? summary : "You do not have write access to this page.";
+
   return (
     <Box position="sticky" bottom={0} zIndex={10} mt={5} pb={4}>
       <Panel display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={3} px={6} py={4} boxShadow="0 -10px 40px rgba(14,36,85,0.08)" borderRadius="xl">
-        {summary && (
-          <Text color="gray.500" fontSize="sm" fontWeight={500}>
-            {summary}
+        {(summary || !hasWriteAccess) && (
+          <Text color={hasWriteAccess ? "gray.500" : "red.500"} fontSize="sm" fontWeight={500}>
+            {autoSummary}
           </Text>
         )}
         <Button 
@@ -254,10 +259,10 @@ export function SaveBar({
           gradientFrom="brand.orange" 
           gradientTo="#f89c4d" 
           color="white" 
-          _hover={!disabled && !saving ? { transform: "translateY(-2px)", boxShadow: "0 12px 25px rgba(246,135,42,0.4)" } : undefined} 
+          _hover={!isDisabled && !saving ? { transform: "translateY(-2px)", boxShadow: "0 12px 25px rgba(246,135,42,0.4)" } : undefined} 
           transition="all 0.3s"
           onClick={onSave} 
-          disabled={saving || disabled} 
+          disabled={saving || isDisabled} 
           ml="auto"
           px={8}
           py={6}
@@ -629,6 +634,8 @@ export function EditorLayout({
   children: ReactNode;
   sidebarExtra?: ReactNode;
 }) {
+  const { hasWriteAccess } = usePageAccess();
+
   return (
     <Flex align="flex-start" gap={4} direction={{ base: "column", lg: "row" }}>
       <Box
@@ -695,7 +702,9 @@ export function EditorLayout({
         </Panel>
       </Box>
       <Box flex="1 1 0%" minW={0} w="full">
-        {children}
+        <fieldset disabled={!hasWriteAccess} style={{ border: "none", padding: 0, margin: 0, minInlineSize: "auto" }}>
+          {children}
+        </fieldset>
       </Box>
     </Flex>
   );
