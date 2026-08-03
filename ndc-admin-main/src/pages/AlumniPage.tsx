@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Flex, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import { MdGroups as AlumniIcon, MdImage as BannerIcon, MdTrackChanges as VisionIcon, MdGroup as AssociationIcon } from "react-icons/md";
 import { ImageControl } from "../components/ImageControl";
 import { getAlumni, updateAlumni } from "../services/data.service";
@@ -13,6 +13,8 @@ import {
   RowCard,
   SaveBar,
   SectionHead,
+  SubtleCard,
+  CardHeader,
   type TabCardSpec,
 } from "../components/editorKit";
 
@@ -160,27 +162,40 @@ export function AlumniPage() {
           {tabKey === "banner" && (
           <>
             <SectionHead icon={BannerIcon} title="Banner" subtitle="Shown at the top of the public Alumni page." />
-            <Stack gap={4}>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Eyebrow
+            <SubtleCard>
+              <CardHeader>
+                <Text fontWeight={700} color="brand.navy">
+                  Banner Section
                 </Text>
-                <Input value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+              </CardHeader>
+              <Box p={3}>
+                <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                  <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                    <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                  </Box>
+                  <Stack flex="1" gap={2} w="full">
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Eyebrow
+                      </Text>
+                      <Input size="xs" value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+                    </Box>
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Title
+                      </Text>
+                      <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                    </Box>
+                    <Box>
+                      <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                        Subtitle
+                      </Text>
+                      <Textarea size="xs" value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={2} bg="white" />
+                    </Box>
+                  </Stack>
+                </Flex>
               </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Title
-                </Text>
-                <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
-              </Box>
-              <Box>
-                <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                  Subtitle
-                </Text>
-                <Textarea value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={2} bg="white" />
-              </Box>
-              <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-            </Stack>
+            </SubtleCard>
           </>
           )}
 

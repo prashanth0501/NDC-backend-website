@@ -14,7 +14,7 @@ import {
 } from "react-icons/md";
 import { ImageControl } from "../components/ImageControl";
 import { getIic, updateIic } from "../services/data.service";
-import { Callout, EditorHeader, EditorLayout, Panel, SaveBar, SectionHead, type TabCardSpec } from "../components/editorKit";
+import { Callout, EditorHeader, EditorLayout, Panel, SaveBar, SectionHead, SubtleCard, CardHeader, type TabCardSpec } from "../components/editorKit";
 
 // IIC editor — originally a 1:1 port of a client-approved public-site-style
 // mockup (full-bleed hero/stats-bar chrome instead of the admin Panel/
@@ -124,27 +124,40 @@ export function IicPage() {
           {tabKey === "banner" && (
             <>
               <SectionHead icon={BannerIcon} title="Banner" subtitle="Shown at the top of the public IIC page." />
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Eyebrow
+              <SubtleCard>
+                <CardHeader>
+                  <Text fontWeight={700} color="brand.navy">
+                    Banner Section
                   </Text>
-                  <Input value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+                </CardHeader>
+                <Box p={3}>
+                  <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                    <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                      <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                    </Box>
+                    <Stack flex="1" gap={2} w="full">
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Eyebrow
+                        </Text>
+                        <Input size="xs" value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Title
+                        </Text>
+                        <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Subtitle
+                        </Text>
+                        <Textarea size="xs" value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={3} bg="white" />
+                      </Box>
+                    </Stack>
+                  </Flex>
                 </Box>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Title
-                  </Text>
-                  <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
-                </Box>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Subtitle
-                  </Text>
-                  <Textarea value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={3} bg="white" />
-                </Box>
-                <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-              </Stack>
+              </SubtleCard>
             </>
           )}
 

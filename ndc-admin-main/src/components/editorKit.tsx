@@ -78,6 +78,7 @@ export function EditorHeader({
   subtitle,
   stats,
   mode,
+  action,
 }: {
   icon?: IconComp;
   eyebrow?: string;
@@ -85,6 +86,7 @@ export function EditorHeader({
   subtitle?: string;
   stats?: { value: string | number; label: string }[];
   mode?: "edit" | "create";
+  action?: ReactNode;
 }) {
   return (
     <Panel 
@@ -155,6 +157,7 @@ export function EditorHeader({
               {mode === "edit" ? "● Edit Mode" : "○ Create Mode"}
             </Box>
           )}
+          {action && <Box ml={2}>{action}</Box>}
         </Flex>
       </Flex>
     </Panel>
@@ -242,8 +245,17 @@ export function SaveBar({
   disabled?: boolean;
 }) {
   return (
-    <Box position="sticky" bottom={0} zIndex={10} mt={5} pb={4}>
-      <Panel display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={3} px={6} py={4} boxShadow="0 -10px 40px rgba(14,36,85,0.08)" borderRadius="xl">
+    <Box mt={8}>
+      <Panel 
+        display="flex" 
+        flexWrap="wrap" 
+        justifyContent="space-between" 
+        alignItems="center" 
+        gap={3} 
+        px={6} 
+        py={4} 
+        boxShadow="0 -10px 40px rgba(14,36,85,0.04)" 
+      >
         {summary && (
           <Text color="gray.500" fontSize="sm" fontWeight={500}>
             {summary}

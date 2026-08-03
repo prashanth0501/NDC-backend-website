@@ -99,11 +99,17 @@ const QueryForm = () => {
     setTimeout(() => setMessage(null), 3000);
   };
 
+  const inputClasses =
+    "w-full mt-1 mb-5 p-2.5 rounded-[10px] border border-card-border bg-white text-navy transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange";
+  const errorInputClasses =
+    "w-full mt-1 p-2.5 mb-5 rounded-[10px] border border-red-400 bg-white text-navy transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange";
+
   return (
-    <div className="mx-auto p-6 sm:p-8 bg-white border border-card-border shadow-[var(--shadow-card)] rounded-2xl mb-20">
-      <SectionHeading title="SUBMIT YOUR QUERY HERE" align="left" className="mb-8" />
+    <div className="mx-auto h-full p-6 rounded-[24px] border border-card-border bg-white sm:p-8 lg:p-10">
+      <SectionHeading eyebrow="Ready to join us?" title="Submit Your Query" className="mb-8" />
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Full Name */}
         <div>
           <label className="block text-navy font-medium">
             Enter Your Full Name <span className="text-orange">*</span>
@@ -114,11 +120,12 @@ const QueryForm = () => {
             value={formData.fullName}
             onChange={handleChange}
             required
-            className="w-full mt-1 mb-5 p-3 border border-card-border rounded-xl outline-none transition-colors duration-200 focus:ring-2 focus:ring-orange focus:border-orange"
+            className={inputClasses}
           />
         </div>
 
-        <div>
+        {/* Mobile Number & Email */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-navy font-medium">
               Enter Your Mobile Number <span className="text-orange">*</span>
@@ -129,10 +136,12 @@ const QueryForm = () => {
               value={formData.phoneNumber}
               onChange={handleChange}
               required
-              className={`w-full mt-1 p-3 border mb-5 ${errors.phoneNumber ? "border-red-500" : "border-card-border"} rounded-xl outline-none transition-colors duration-200 focus:ring-2 focus:ring-orange focus:border-orange`}
+              className={errors.phoneNumber ? errorInputClasses : inputClasses}
               maxLength={10}
             />
-            {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
+            {errors.phoneNumber && (
+              <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>
+            )}
           </div>
 
           <div>
@@ -145,12 +154,13 @@ const QueryForm = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className={`w-full mt-1 p-3 border mb-5 ${errors.email ? "border-red-500" : "border-card-border"} rounded-xl outline-none transition-colors duration-200 focus:ring-2 focus:ring-orange focus:border-orange`}
+              className={errors.email ? errorInputClasses : inputClasses}
             />
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
           </div>
         </div>
 
+        {/* Programs Offered */}
         <div>
           <label className="block text-navy font-medium">
             Programs Offered <span className="text-orange">*</span>
@@ -160,7 +170,7 @@ const QueryForm = () => {
             value={formData.course}
             onChange={handleChange}
             required
-            className={`w-full mt-1 p-3 border mb-5 ${errors.course ? "border-red-500" : "border-card-border"} rounded-xl outline-none transition-colors duration-200 focus:ring-2 focus:ring-orange focus:border-orange`}
+            className={errors.course ? errorInputClasses : inputClasses}
           >
             <option value="" disabled>
               Select a course
@@ -193,14 +203,31 @@ const QueryForm = () => {
           {errors.course && <p className="text-red-500 text-sm mt-1">{errors.course}</p>}
         </div>
 
+        {/* Consent Checkbox */}
+        <div className="mb-5 mt-5 flex items-start">
+          <input
+            id="checkBox"
+            type="checkbox"
+            name="consent"
+            checked={formData.consent}
+            onChange={handleChange}
+            className="mr-2 mt-1 accent-orange"
+            required
+          />
+          <label htmlFor="checkBox" className="text-navy font-medium text-sm">
+            I Authorise Nagarjuna Degree College and its representatives to contact me with updates and notifications via email, SMS, WhatsApp, and Call.
+          </label>
+        </div>
+
+        {/* Submit Button */}
         <Button
           type="submit"
           variant="primary"
-          className="w-full !py-4 text-lg"
           disabled={loading}
+          className="w-full justify-center py-5 text-xl"
         >
           {loading ? (
-            <svg className="animate-spin h-6 w-6 text-white" viewBox="0 0 24 24">
+            <svg className="animate-spin h-6 w-6 mr-3 text-white" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
             </svg>
@@ -208,18 +235,14 @@ const QueryForm = () => {
             "Register Request"
           )}
         </Button>
-      </form>
 
-      {/* Success/Error Message */}
-      {message && (
-        <div
-          className={`mt-4 p-3 text-center rounded-md font-medium ${
-            message.type === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
-          }`}
-        >
-          {message.text}
-        </div>
-      )}
+        {/* Message */}
+        {message && (
+          <div className={`mt-4 p-3 text-xl font-medium text-center rounded-[10px] ${message.type === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+            {message.text}
+          </div>
+        )}
+      </form>
     </div>
   );
 };

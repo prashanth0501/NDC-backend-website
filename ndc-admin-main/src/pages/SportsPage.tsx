@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
+import { Box, Flex, Grid, Input, Spinner, Stack, Text, Textarea } from "@chakra-ui/react";
 import {
   MdSportsSoccer as SportsIcon,
   MdImage as BannerIcon,
@@ -188,27 +188,40 @@ export function SportsPage() {
           {tabKey === "banner" && (
           <>
               <SectionHead icon={BannerIcon} title="Banner" subtitle="Shown at the top of the public Sports page." />
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Eyebrow
+              <SubtleCard>
+                <CardHeader>
+                  <Text fontWeight={700} color="brand.navy">
+                    Banner Section
                   </Text>
-                  <Input value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+                </CardHeader>
+                <Box p={3}>
+                  <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                    <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                      <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
+                    </Box>
+                    <Stack flex="1" gap={2} w="full">
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Eyebrow
+                        </Text>
+                        <Input size="xs" value={banner.eyebrow ?? ""} onChange={(e) => updateBannerField("eyebrow", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Title
+                        </Text>
+                        <Input size="xs" value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Subtitle
+                        </Text>
+                        <Textarea size="xs" value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={2} bg="white" />
+                      </Box>
+                    </Stack>
+                  </Flex>
                 </Box>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Title
-                  </Text>
-                  <Input value={banner.title ?? ""} onChange={(e) => updateBannerField("title", e.target.value)} bg="white" />
-                </Box>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Subtitle
-                  </Text>
-                  <Textarea value={banner.subtitle ?? ""} onChange={(e) => updateBannerField("subtitle", e.target.value)} rows={2} bg="white" />
-                </Box>
-                <ImageControl label="Banner Image" value={banner.image ?? ""} onChange={(url) => updateBannerField("image", url)} />
-              </Stack>
+              </SubtleCard>
           </>
           )}
 
@@ -373,24 +386,21 @@ export function SportsPage() {
                   </Text>
                   <Input value={gallery.title ?? ""} onChange={(e) => updateGalleryField("title", e.target.value)} bg="white" />
                 </Box>
-                <Stack gap={3}>
+                <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", lg: "repeat(4, 1fr)" }} gap={4}>
                   {galleryImages.map((url, i) => (
-                    <SubtleCard key={i} mb={0}>
-                      <CardHeader justify="space-between">
-                        <Text fontWeight={600} fontSize="sm">
-                          Image {i + 1}
-                        </Text>
-                        <IconBtn aria-label="Remove image" tone="danger" onClick={() => removeGalleryImage(i)} />
-                      </CardHeader>
-                      <Box p={3}>
-                        <ImageControl value={url} onChange={(u) => updateGalleryImage(i, u)} />
-                      </Box>
-                    </SubtleCard>
+                    <ImageControl 
+                      key={i} 
+                      value={url} 
+                      onChange={(u) => (u ? updateGalleryImage(i, u) : removeGalleryImage(i))} 
+                    />
                   ))}
-                  <AddButton dashed size="sm" onClick={addGalleryImage}>
-                    Add Image
-                  </AddButton>
-                </Stack>
+                  <Flex align="center" justify="center" minH="120px" border="2px dashed" borderColor="gray.200" borderRadius="md" _hover={{ bg: "gray.50", borderColor: "brand.orange" }} cursor="pointer" onClick={addGalleryImage} transition="all 0.2s">
+                    <Stack align="center" color="gray.400">
+                      <GalleryIcon size={24} />
+                      <Text fontSize="xs" fontWeight={600}>Add Image</Text>
+                    </Stack>
+                  </Flex>
+                </Grid>
               </Stack>
           </>
           )}
