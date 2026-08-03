@@ -37,6 +37,8 @@ const login = asyncHandler(async (req, res) => {
         dob: user.dob,
         address: user.address,
         profileImage: user.profileImage,
+        department: user.department,
+        permissions: user.permissions,
         createdAt: user.createdAt,
       },
     },
@@ -45,7 +47,7 @@ const login = asyncHandler(async (req, res) => {
 
 const me = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user.id);
-  if (!user) return res.status(404).json({ success: false, message: "User not found" });
+  if (!user) return res.status(401).json({ success: false, message: "User session invalid" });
   res.json({
     success: true,
     data: {
@@ -56,6 +58,8 @@ const me = asyncHandler(async (req, res) => {
       dob: user.dob,
       address: user.address,
       profileImage: user.profileImage,
+      department: user.department,
+      permissions: user.permissions,
       createdAt: user.createdAt,
     },
   });
@@ -84,6 +88,8 @@ const updateProfile = asyncHandler(async (req, res) => {
       dob: updatedUser.dob,
       address: updatedUser.address,
       profileImage: updatedUser.profileImage,
+      department: updatedUser.department,
+      permissions: updatedUser.permissions,
       createdAt: updatedUser.createdAt,
     },
   });

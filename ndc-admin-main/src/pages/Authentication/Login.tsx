@@ -2,11 +2,16 @@ import { useEffect, useState } from "react";
 import "./Login.scss";
 import ndcLogo from "../../assets/NDC-Logo.png";
 import axios from "axios";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5001";
 
 type Step = "EMAIL" | "OTP" | "PASSWORD";
 
 export function Login() {
+  const navigate = useNavigate();
+  const { updateUser } = useAuth();
   const [step, setStep] = useState<Step>("EMAIL");
   
   const [email, setEmail] = useState("");
@@ -17,7 +22,6 @@ export function Login() {
   const [passwordInvalid, setPasswordInvalid] = useState(false);
   const [otpInvalid, setOtpInvalid] = useState(false);
   
-  const [loginError, setLoginError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -45,12 +49,13 @@ export function Login() {
     if (!isValid) return;
 
     setLoading(true);
-    setLoginError("");
+    setLoading(true);
     try {
       await axios.post(`${API_BASE_URL}/auth/request-otp`, { email: email.trim() });
       setStep("OTP");
+      toast.success(`An OTP was sent to ${email.trim()}`);
     } catch (err: any) {
-      setLoginError(err.response?.data?.message || "Failed to send OTP.");
+      toast.error(err.response?.data?.message || "Failed to send OTP.");
     } finally {
       setLoading(false);
     }
@@ -63,12 +68,13 @@ export function Login() {
     }
     
     setLoading(true);
-    setLoginError("");
+    setLoading(true);
     try {
       await axios.post(`${API_BASE_URL}/auth/verify-otp`, { email: email.trim(), otp: otp.trim() });
       setStep("PASSWORD");
+      toast.success("OTP verified successfully!");
     } catch (err: any) {
-      setLoginError(err.response?.data?.message || "Invalid OTP.");
+      toast.error(err.response?.data?.message || "Invalid OTP.");
     } finally {
       setLoading(false);
     }
@@ -81,7 +87,7 @@ export function Login() {
     }
 
     setLoading(true);
-    setLoginError("");
+    setLoading(true);
     try {
       // The context login function probably needs the OTP now too.
       // Since we can't easily modify the internal axios call in AuthContext without modifying it, 
@@ -103,15 +109,14 @@ export function Login() {
       localStorage.setItem("ndc_admin_token", token);
       localStorage.setItem("ndc_admin_user", JSON.stringify(user));
       
-      const { toast } = await import("react-toastify");
-      toast("Successfully logged in!", {
+      toast.success("Successfully logged in!", {
         style: { background: "#F6872A", color: "#fff", fontWeight: 600 }
       });
       
-      // Force a page reload to let AuthContext initialize with the new token
-      window.location.href = "/";
+      updateUser(user);
+      navigate("/");
     } catch (err: any) {
-      setLoginError(err.response?.data?.message || "Invalid password or server error.");
+      toast.error(err.response?.data?.message || "Invalid password or server error.");
     } finally {
       setLoading(false);
     }
@@ -146,21 +151,6 @@ export function Login() {
         <section className="login-section">
           <div className="glass-card">
             <form className="login-form" noValidate onSubmit={handleSubmit}>
-              {loginError && (
-                <div
-                  style={{
-                    color: "#f87171",
-                    fontSize: "0.9rem",
-                    textAlign: "center",
-                    marginBottom: "-10px",
-                    background: "rgba(239, 68, 68, 0.1)",
-                    padding: "10px",
-                    borderRadius: "5px",
-                  }}
-                >
-                  {loginError}
-                </div>
-              )}
 
               {step === "EMAIL" && (
                 <div className={`input-group ${emailInvalid ? "invalid" : ""}`}>
@@ -176,7 +166,6 @@ export function Login() {
                     onChange={(e) => {
                       setEmail(e.target.value);
                       setEmailInvalid(false);
-                      setLoginError("");
                     }}
                   />
                   <span className="error-message">Please enter a valid email address</span>
@@ -186,7 +175,6 @@ export function Login() {
               {step === "OTP" && (
                 <div className={`input-group ${otpInvalid ? "invalid" : ""}`}>
                   <label htmlFor="otp">Enter OTP</label>
-                  <p style={{fontSize: "0.8rem", color: "#666", marginBottom: "8px", marginTop: "-5px"}}>An OTP was sent to {email}</p>
                   <input
                     type="text"
                     id="otp"
@@ -198,7 +186,6 @@ export function Login() {
                     onChange={(e) => {
                       setOtp(e.target.value);
                       setOtpInvalid(false);
-                      setLoginError("");
                     }}
                   />
                   <span className="error-message">OTP must be 6 digits</span>
@@ -219,7 +206,6 @@ export function Login() {
                     onChange={(e) => {
                       setPassword(e.target.value);
                       setPasswordInvalid(false);
-                      setLoginError("");
                     }}
                   />
                   <span className="error-message">Password is required</span>
@@ -240,7 +226,6 @@ export function Login() {
                     setStep("EMAIL");
                     setOtp("");
                     setPassword("");
-                    setLoginError("");
                   }} 
                   style={{
                     background: "none", 

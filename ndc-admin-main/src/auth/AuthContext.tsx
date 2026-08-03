@@ -9,6 +9,8 @@ type AdminUser = {
   dob?: string;
   address?: string;
   profileImage?: string;
+  department?: string;
+  permissions?: { page: string; read: boolean; write: boolean }[];
   createdAt?: string;
 };
 

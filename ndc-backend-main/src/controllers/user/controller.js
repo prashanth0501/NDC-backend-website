@@ -32,8 +32,8 @@ const createUser = asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, message: "name, email, and password are required" });
   }
 
-  if (role && !["admin", "coo", "dean", "principal", "hod", "faculty"].includes(role)) {
-    return res.status(400).json({ success: false, message: `Invalid role: ${role}` });
+  if (role && typeof role !== "string") {
+    return res.status(400).json({ success: false, message: `Invalid role type` });
   }
 
   const existing = await User.findOne({ email });
@@ -64,8 +64,8 @@ const createUser = asyncHandler(async (req, res) => {
 const updateUser = asyncHandler(async (req, res) => {
   const { name, email, password, role, department, permissions, dob, address, profileImage } = req.body;
 
-  if (role && !["admin", "coo", "dean", "principal", "hod", "faculty"].includes(role)) {
-    return res.status(400).json({ success: false, message: `Invalid role: ${role}` });
+  if (role && typeof role !== "string") {
+    return res.status(400).json({ success: false, message: `Invalid role type` });
   }
 
   const user = await User.findById(req.params.id);

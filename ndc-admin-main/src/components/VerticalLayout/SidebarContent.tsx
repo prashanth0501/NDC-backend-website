@@ -32,6 +32,7 @@ import {
 import { API_ROUTES } from "../../services/route";
 
 import { useAuth } from "../../auth/AuthContext";
+import { ADMIN_PAGES } from "../../config/adminPages";
 
 type NavItem = { label: string; to: string; icon: ComponentType<{ size?: number }>; adminOnly?: boolean };
 
@@ -124,7 +125,38 @@ export function SidebarContent({ collapsed = false }: { collapsed?: boolean }) {
               {group.title}
             </Text>
           )}
-          {group.items.filter(item => !(item.adminOnly && user?.role !== "admin")).map((item) => {
+          {group.items.filter(item => {
+            if (user?.role === "admin") return true;
+            if (item.adminOnly) return false;
+
+            // Find matching page in ADMIN_PAGES by exact path or starting path (for dynamic pages like /page/...)
+            // Wait, ADMIN_PAGES doesn't have dynamic paths.
+            // Let's match by label first or path.
+            let matchedPage = ADMIN_PAGES.find(p => p.path === item.to || item.to.startsWith(p.path + "/") || p.label === item.label);
+            
+            // Special cases where labels differ slightly or paths aren't in ADMIN_PAGES but should map to something
+            if (item.label === "Departments (overview)") {
+              // Only admins, principals, deans, etc. can edit the global overview
+              const isScoped = user?.role === "hod" || user?.role === "faculty";
+              if (isScoped) return false;
+            } else if (item.label === "Department Details Editor") {
+              matchedPage = ADMIN_PAGES.find(p => p.key === "departments");
+            } else if (item.label === "Activity Cells (16)") {
+              matchedPage = ADMIN_PAGES.find(p => p.key === "activities");
+            } else if (item.label === "Blog Banner") {
+              matchedPage = ADMIN_PAGES.find(p => p.key === "blogs");
+            } else if (item.label === "Research" || item.label === "Research Forum" || item.label === "Students" || item.label === "Contact Us Page" || item.label === "Certificate Courses" || item.label === "Apply Now Page" || item.label === "Apply Now Submissions" || item.label === "Contact Us Submissions" || item.label === "Feedback Submissions") {
+              // If it's not in ADMIN_PAGES, we'll assume it's adminOnly since it can't be granted
+              return false;
+            }
+            
+            if (matchedPage) {
+              const perm = user?.permissions?.find(p => p.page === matchedPage?.key);
+              return perm?.read === true;
+            }
+            
+            return false;
+          }).map((item) => {
             const Icon = item.icon;
             return (
               <Box as="li" key={item.to} listStyleType="none">
