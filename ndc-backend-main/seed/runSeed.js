@@ -10,6 +10,7 @@ const { seedBlog } = require("./seedBlog");
 const { seedActivityCells } = require("./seedActivityCells");
 const { seedLibrary } = require("./seedLibrary");
 const { rewriteAssetPaths } = require("../src/utils/rewriteAssetPaths");
+const { seedLogs } = require("./seedLogs");
 
 function extract(entry, json) {
   const raw = json[entry.endpointKey];
@@ -50,6 +51,7 @@ async function run() {
   await seedBlog();
   await seedActivityCells();
   await seedLibrary();
+  await seedLogs();
 
   await mongoose.disconnect();
   console.log("Seed complete.");

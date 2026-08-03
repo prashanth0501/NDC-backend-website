@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { Stack, Text, Box, SimpleGrid, Flex, Heading, Button, Spinner, Icon, Badge, Table } from "@chakra-ui/react";
-import { MdEdit, MdDownload, MdNotifications, MdMail, MdArticle, MdHome, MdDomain, MdKeyboardArrowRight } from "react-icons/md";
+import { Stack, Text, Box, SimpleGrid, Flex, Heading, Button, Spinner, Icon, Table } from "@chakra-ui/react";
+import { MdEdit, MdDownload, MdNotifications, MdMail, MdArticle, MdHome, MdDomain } from "react-icons/md";
 import { Link as RouterLink } from "react-router";
 import { getDashboardStats } from "../services/dashboard.service";
 import type { DashboardStats as DashboardStatsType } from "../services/dashboard.service";
 
 // Dummy wave SVGs for the background of the metric cards
 const WaveBg = ({ color }: { color: string }) => (
-  <svg position="absolute" bottom="0" right="0" width="100%" height="60%" viewBox="0 0 200 100" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0, right: 0, zIndex: 0, opacity: 0.1 }}>
+  <svg width="100%" height="60%" viewBox="0 0 200 100" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0, right: 0, zIndex: 0, opacity: 0.1 }}>
     <path d="M0,100 C50,50 150,150 200,50 L200,100 Z" fill={color} />
     <path d="M0,100 C70,20 130,120 200,80 L200,100 Z" fill={color} opacity="0.5" />
   </svg>
@@ -66,6 +66,14 @@ const MetricCard = ({ title, value, icon, colorScheme, dotColor }: any) => {
   );
 };
 
+const formatResourceName = (resource: string) => {
+  if (!resource) return "Unknown";
+  let name = resource.replace("/api/", "");
+  name = name.split("/")[0]; // Just take the primary resource name
+  name = name.replace(/-/g, " ");
+  return name.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+};
+
 const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
   return (
     <Box mb={8}>
@@ -74,14 +82,15 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
           <Box w="3px" h="24px" bg="orange.400" rounded="full" />
           <Heading size="md" color="gray.800">{title}</Heading>
         </Flex>
-        <Button size="sm" bg="#1a202c" color="white" _hover={{ bg: "gray.700" }} leftIcon={<MdDownload />}>
+        <Button size="sm" bg="orange.500" color="white" _hover={{ bg: "orange.600" }}>
+          <MdDownload />
           Export CSV
         </Button>
       </Flex>
       
       <Box bg="white" rounded="xl" shadow="sm" overflow="hidden" border="1px solid" borderColor="gray.100">
         <Box overflowX="auto">
-          <Table.Root variant="simple" size="sm">
+          <Table.Root variant="outline" size="sm">
             <Table.Header bg="gray.50">
               <Table.Row>
                 <Table.ColumnHeader py={4} color="gray.800" fontWeight="bold">Timestamp</Table.ColumnHeader>
@@ -98,8 +107,8 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
                         month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
                       }).replace(",", "")}
                     </Table.Cell>
-                    <Table.Cell py={4} color="gray.600" fontSize="sm">{log.user}</Table.Cell>
-                    <Table.Cell py={4} color="gray.600" fontSize="sm">{log.resource}</Table.Cell>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm">{log.user || "Unknown User"}</Table.Cell>
+                    <Table.Cell py={4} color="gray.600" fontSize="sm">{formatResourceName(log.resource)}</Table.Cell>
                   </Table.Row>
                 );
               }) : (
@@ -147,6 +156,38 @@ export function DashboardPage() {
     <Box bg="#f4f7fa" minH="100vh" p={8} fontFamily="system-ui, sans-serif">
       <Stack gap={8} maxW="1200px" mx="auto">
         
+        {/* Welcome Banner */}
+        <Flex 
+          bg="brand.navy"
+          rounded="2xl" 
+          p={{ base: 6, md: 8 }} 
+          borderLeft="6px solid" 
+          borderLeftColor="orange.500"
+          align="center"
+          gap={6}
+          shadow="md"
+        >
+          <Flex align="center" justify="center" w={{ base: 16, md: 20 }} h={{ base: 16, md: 20 }} bg="whiteAlpha.200" rounded="2xl">
+            <Icon as={MdDomain} boxSize={{ base: 8, md: 10 }} color="white" />
+          </Flex>
+          <Box>
+            <Flex align="center" gap={2} mb={2}>
+              <Box w={2} h={2} bg="orange.500" rounded="full" />
+              <Text fontSize="xs" fontWeight="bold" color="orange.500" textTransform="uppercase" letterSpacing="widest">
+                NDC ADMIN
+              </Text>
+            </Flex>
+            <Heading color="white" size="2xl" mb={3} fontWeight="800">
+              Welcome
+            </Heading>
+            <Flex align="center" borderLeft="3px solid" borderLeftColor="orange.500" pl={3}>
+              <Text color="whiteAlpha.700" fontSize={{ base: "sm", md: "md" }}>
+                Use the left navigation to edit any page on the public NDC site.
+              </Text>
+            </Flex>
+          </Box>
+        </Flex>
+
         {/* Top Metric Cards */}
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={6}>
           <MetricCard 
@@ -183,16 +224,18 @@ export function DashboardPage() {
           
           <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} gap={4} position="relative" zIndex={1}>
             {[
-              { label: "Edit Home Page", icon: MdHome, link: "/home" },
+              { label: "Edit Home Page", icon: MdHome, link: "/home-page" },
               { label: "Manage Departments", icon: MdDomain, link: "/departments-page" },
-              { label: "View Inboxes", icon: MdMail, link: "/contactUsForm" },
-              { label: "Manage Blogs", icon: MdArticle, link: "/blog" },
+              { label: "View Inboxes", icon: MdMail, link: "/submissions/contact-us-forms" },
+              { label: "Manage Blogs", icon: MdArticle, link: "/blogs" },
             ].map((item, i) => (
-              <Flex key={i} as={RouterLink} to={item.link} align="center" gap={3} p={4} rounded="xl" border="1px solid" borderColor="gray.100" _hover={{ bg: "gray.50", shadow: "sm" }}>
-                <Flex align="center" justify="center" w={12} h={12} bg="orange.50" color="orange.500" rounded="xl">
-                  <Icon as={item.icon} boxSize={6} />
-                </Flex>
-                <Text fontWeight="bold" color="gray.800" fontSize="sm">{item.label}</Text>
+              <Flex asChild key={i} align="center" gap={3} p={4} rounded="xl" border="1px solid" borderColor="gray.100" _hover={{ bg: "gray.50", shadow: "sm" }}>
+                <RouterLink to={item.link}>
+                  <Flex align="center" justify="center" w={12} h={12} bg="orange.50" color="orange.500" rounded="xl">
+                    <Icon as={item.icon} boxSize={6} />
+                  </Flex>
+                  <Text fontWeight="bold" color="gray.800" fontSize="sm">{item.label}</Text>
+                </RouterLink>
               </Flex>
             ))}
           </SimpleGrid>
@@ -210,8 +253,11 @@ export function DashboardPage() {
       <Box bg="white" rounded="2xl" p={6} shadow="sm" borderLeft="4px solid" borderLeftColor="orange.400">
         <Flex align="center" justify="space-between" mb={6}>
           <Heading size="md" color="gray.800">Recent Notifications</Heading>
-          <Button as={RouterLink} to="/home" size="sm" bg="#1a202c" color="white" _hover={{ bg: "gray.700" }} leftIcon={<MdEdit />}>
-            Edit Notifications
+          <Button asChild size="sm" bg="orange.500" color="white" _hover={{ bg: "orange.600" }}>
+            <RouterLink to="/home">
+              <MdEdit />
+              Edit Notifications
+            </RouterLink>
           </Button>
         </Flex>
 
