@@ -1,6 +1,9 @@
+console.log("Starting backend app.js...");
 require("dotenv").config();
+console.log("Environment variables loaded.");
 const express = require("express");
 const cors = require("cors");
+console.log("Express and CORS imported.");
 
 const { connectDB } = require("./src/config/db");
 const { notFound, errorHandler } = require("./src/middleware/errorHandler");
@@ -26,11 +29,13 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5001;
 
+console.log("Initiating DB connection...");
 connectDB()
   .then(() => {
+    console.log("Starting Express server...");
     app.listen(PORT, () => console.log(`ndc-backend listening on :${PORT}`));
   })
   .catch((err) => {
-    console.error("Failed to connect to MongoDB:", err.message);
+    console.error("Failed to connect to MongoDB in app.js:", err);
     process.exit(1);
   });
