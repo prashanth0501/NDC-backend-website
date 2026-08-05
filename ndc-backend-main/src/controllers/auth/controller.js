@@ -9,7 +9,7 @@ const login = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email });
   if (!user) return res.status(401).json({ success: false, message: "Invalid email or password" });
 
-  // Require OTP validation flag (you can also re-check OTP here if you don't trust frontend)
+  // Require OTP validation flag
   if (!otp) return res.status(400).json({ success: false, message: "OTP is required for login" });
   if (user.loginOtp !== otp) {
     return res.status(401).json({ success: false, message: "Invalid OTP provided" });
@@ -95,11 +95,11 @@ const updateProfile = asyncHandler(async (req, res) => {
   });
 });
 
-const forgotPassword = asyncHandler(async (req, res) => {
-  const { email } = req.body;
+const resetPassword = asyncHandler(async (req, res) => {
+  const { email, otp, password } = req.body;
 
-  if (!email) {
-    return res.status(400).json({ success: false, message: "Email is required" });
+  if (!email || !otp || !password) {
+    return res.status(400).json({ success: false, message: "Email, OTP, and password are required" });
   }
 
   const user = await User.findOne({ email });
@@ -107,8 +107,26 @@ const forgotPassword = asyncHandler(async (req, res) => {
     return res.status(404).json({ success: false, message: "User not found" });
   }
 
-  // Same pattern as NCET: mock success message without sending email
-  res.json({ success: true, message: "Password reset link sent to your email" });
+  if (!user.loginOtp || user.loginOtp !== otp) {
+    return res.status(401).json({ success: false, message: "Invalid or expired OTP" });
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
+  }
+
+  const salt = await bcrypt.genSalt(10);
+  const hashedPassword = await bcrypt.hash(password, salt);
+
+  user.password = hashedPassword;
+  user.loginOtp = null;
+  user.loginOtpExpiry = null;
+  user.loginOtpAttempts = 0;
+  await user.save();
+
+  console.log(`[AUTH] Password reset successfully for user: ${email}`);
+
+  res.json({ success: true, message: "Password updated successfully" });
 });
 
 const updatePassword = asyncHandler(async (req, res) => {
@@ -157,6 +175,7 @@ const requestOtp = asyncHandler(async (req, res) => {
 
   if (!isDefaultAccount) {
     try {
+      console.log(`[EMAIL SERVICE] Attempting to send OTP email to ${user.email}...`);
       await axios.post("https://api.emailjs.com/api/v1.0/email/send", {
         service_id: process.env.EMAILJS_SERVICE_ID,
         template_id: process.env.EMAILJS_TEMPLATE_ID,
@@ -168,8 +187,9 @@ const requestOtp = asyncHandler(async (req, res) => {
           otp: otp
         }
       });
+      console.log(`[EMAIL SERVICE] Successfully sent OTP email to ${user.email}`);
     } catch (err) {
-      console.error("EmailJS Error:", err.response?.data || err.message);
+      console.error("[EMAIL SERVICE] Error sending email:", err.response?.data || err.message);
       return res.status(500).json({ success: false, message: "Failed to send OTP email" });
     }
   }
@@ -201,4 +221,4 @@ const verifyOtp = asyncHandler(async (req, res) => {
   res.json({ success: true, message: "OTP verified successfully." });
 });
 
-module.exports = { login, me, updateProfile, forgotPassword, updatePassword, requestOtp, verifyOtp };
+module.exports = { login, me, updateProfile, resetPassword, updatePassword, requestOtp, verifyOtp };
