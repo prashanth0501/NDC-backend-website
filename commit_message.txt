@@ -1,0 +1,23 @@
+feat(admin): implement global search and tablet responsiveness
+
+This commit introduces several key enhancements to the admin panel, focusing on improving navigation efficiency and ensuring layout stability across different screen sizes.
+
+1. Global Search Functionality
+- Added a robust search bar to the Header component of the admin panel.
+- The search input dynamically filters through all accessible application pages.
+- Extracted `NAV_GROUPS` from `SidebarContent.tsx` to provide a single source of truth for the site map.
+- Implemented `useFilteredNavItems` to respect role-based access control, ensuring that users only see search results for pages they have permission to access.
+- Integrated a dropdown overlay for search results, allowing users to instantly navigate to their desired page by clicking on the search suggestion.
+- Automatically handles edge cases like clicking outside the search box to close the suggestions.
+- Manually injected the "Profile" page into the search scope, as it resides outside the main sidebar navigation groups but is accessible to all authenticated users.
+
+2. Responsive Layout Fixes (Tablet Support)
+- Enforced a hard constraint where the Admin Panel is restricted to tablet (`md` breakpoint) and larger screens, displaying a friendly unsupported message on smaller devices.
+- Refactored the layout structure so the Sidebar correctly persists on tablet screens (`md`), rather than hiding as it previously did.
+- Adjusted the `VerticalLayout` main content margin (`ml`) so that the content respects the Sidebar's presence starting at the tablet breakpoint.
+- Optimized the Header layout by grouping the new search bar and the profile menu into a shared Flex container, preventing middle-content overflow from pushing the profile menu off-screen.
+- Set responsive widths on the search input itself to gracefully adapt to varying tablet and desktop widths.
+
+3. General Maintenance
+- Addressed and fixed several TypeScript type errors (`TS1484`, `TS2322`, `TS7006`) within `Header.tsx` and `ProfilePage.tsx` that were breaking the build pipeline.
+- Cleaned up the repository by removing obsolete root-level scrap files (`.zip` archives, temporary `commit_msg.txt`, and `test-route.js`).

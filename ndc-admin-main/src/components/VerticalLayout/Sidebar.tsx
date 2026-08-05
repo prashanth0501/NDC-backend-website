@@ -20,7 +20,7 @@ export function Sidebar() {
       overflowY="auto"
       overflowX="hidden"
       zIndex={1001}
-      display={{ base: "none", lg: "block" }}
+      display={{ base: "none", md: "block" }}
       transition="width 0.2s ease"
       css={{
         "&::-webkit-scrollbar": { display: "none" },

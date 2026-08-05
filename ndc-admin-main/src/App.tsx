@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useBreakpointValue, Flex, Text } from "@chakra-ui/react";
+import { MdDesktopWindows } from "react-icons/md";
 import { AuthProvider } from "./auth/AuthContext";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { VerticalLayout } from "./components/VerticalLayout";
@@ -34,6 +36,22 @@ import "react-toastify/dist/ReactToastify.css";
 import { AdminRoute } from "./auth/AdminRoute";
 
 export default function App() {
+  const isSupported = useBreakpointValue({ base: false, md: true });
+
+  if (isSupported === false) {
+    return (
+      <Flex h="100vh" align="center" justify="center" direction="column" bg="gray.50" p={8} textAlign="center">
+        <MdDesktopWindows size={64} color="#f6872a" style={{ marginBottom: "16px" }} />
+        <Text fontSize="xl" fontWeight={600} color="#0e2455">
+          Admin is supported only for tab and above px
+        </Text>
+        <Text color="gray.500" mt={2}>
+          Please use a tablet or desktop device to access the administration panel.
+        </Text>
+      </Flex>
+    );
+  }
+
   return (
     <BrowserRouter>
       <AuthProvider>
