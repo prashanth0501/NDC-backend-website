@@ -34,11 +34,11 @@ import { API_ROUTES } from "../../services/route";
 import { useAuth } from "../../auth/AuthContext";
 import { ADMIN_PAGES } from "../../config/adminPages";
 
-type NavItem = { label: string; to: string; icon: ComponentType<{ size?: number }>; adminOnly?: boolean };
+export type NavItem = { label: string; to: string; icon: ComponentType<{ size?: number }>; adminOnly?: boolean };
 
 // Same page list as before, restyled to match NCET's #sidebar-menu exactly
 // (icon + label rows, grouped by .menu-title sections, orange active/hover).
-const NAV_GROUPS: { title?: string; items: NavItem[] }[] = [
+export const NAV_GROUPS: { title?: string; items: NavItem[] }[] = [
   {
     items: [
       { label: "Dashboard", to: "/", icon: DashboardIcon },

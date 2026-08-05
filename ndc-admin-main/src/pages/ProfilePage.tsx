@@ -219,7 +219,7 @@ export function ProfilePage() {
                 </Text>
                 <DatePicker
                   selected={formData.dob ? new Date(formData.dob) : null}
-                  onChange={(date) => updateField("dob", date ? date.toISOString().split("T")[0] : "")}
+                  onChange={(date: Date | null) => updateField("dob", date ? date.toISOString().split("T")[0] : "")}
                   dateFormat="yyyy-MM-dd"
                   customInput={<Input bg="white" />}
                   showMonthDropdown

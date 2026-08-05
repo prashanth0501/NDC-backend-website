@@ -20,7 +20,7 @@ function LayoutBody() {
         minH="100vh"
         display="flex"
         flexDirection="column"
-        ml={{ base: 0, lg: marginLeft }}
+        ml={{ base: 0, md: marginLeft }}
         transition="margin-left 0.2s ease"
       >
         <Box flex="1" pt={`calc(${HEADER_HEIGHT} + 20px)`} pb={`calc(${FOOTER_HEIGHT} + 30px)`} px={5}>
