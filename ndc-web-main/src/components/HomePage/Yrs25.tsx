@@ -5,8 +5,8 @@ import Kicker from "@/components/ui/Kicker";
 import { Award, TrendingUp, Users, Star } from "lucide-react";
 
 const Yrs25 = ({ data }: any) => {
-  const imageSrc = "/images/about-nagarjuna/25yrs-image.png";
-  const heading = data.title || "Celebrating 25 Years of Academic Excellence";
+  const imageSrc = "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/about-ndc/UGC_SM_V31_1024x1018_29d4c12631.jpg";
+  const heading = data.title || "Celebrating 12 Years of Academic Excellence";
   const description = data.description;
 
   const renderHeading = (text: string) => {
@@ -78,7 +78,7 @@ const Yrs25 = ({ data }: any) => {
               {/* Enhanced Floating Badge */}
               <div className="absolute -bottom-4 -left-4 md:-left-8 bg-white px-6 py-4 rounded-3xl shadow-2xl border border-gray-100 flex items-center gap-4 z-20">
                 <div className="w-14 h-14 bg-gradient-to-br from-orange to-orange-dark rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl shadow-lg">
-                  25
+                  12
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm text-gray-500 font-semibold">Years of</span>
