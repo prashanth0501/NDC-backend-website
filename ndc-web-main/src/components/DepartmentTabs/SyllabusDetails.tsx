@@ -16,6 +16,9 @@ const SyllabusDetails = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/syllabus"));
 
+  if (!isLive && !error) return <Loader />;
+
+
   const content = useMemo(() => {
     if (!apiData) return null;
     let matchedData = null;

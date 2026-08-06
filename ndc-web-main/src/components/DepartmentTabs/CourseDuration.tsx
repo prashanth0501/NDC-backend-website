@@ -17,6 +17,9 @@ const CourseDuration = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/course-duration"));
 
+  if (!isLive && !error) return <Loader />;
+
+
   const content = useMemo(() => {
     if (!apiData) return null;
     let matchedData: any = null;

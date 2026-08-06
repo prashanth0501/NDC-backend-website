@@ -25,6 +25,9 @@ const Research = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/research"));
 
+  if (!isLive && !error) return <Loader />;
+
+
   const normalizedMap = useMemo(() => {
     const map: Record<string, ResearchData> = {};
     Object.keys(apiData || {}).forEach((k) => {
