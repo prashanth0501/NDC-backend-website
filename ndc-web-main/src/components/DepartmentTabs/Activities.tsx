@@ -86,8 +86,6 @@ const Activities = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/activities"));
 
-  if (!isLive && !error) return <Loader />;
-
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, any> = {};
@@ -110,6 +108,8 @@ const Activities = ({ haveContentCheck }: any) => {
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
 
   const [isExpanded, setIsExpanded] = useState(false);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content)
     return (

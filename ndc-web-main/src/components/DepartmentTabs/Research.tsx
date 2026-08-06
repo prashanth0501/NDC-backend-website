@@ -25,8 +25,6 @@ const Research = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/research"));
 
-  if (!isLive && !error) return <Loader />;
-
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, ResearchData> = {};
@@ -47,6 +45,8 @@ const Research = ({ haveContentCheck }: any) => {
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
     haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!data) {
     return (

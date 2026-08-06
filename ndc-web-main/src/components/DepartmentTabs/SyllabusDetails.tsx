@@ -16,8 +16,6 @@ const SyllabusDetails = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/syllabus"));
 
-  if (!isLive && !error) return <Loader />;
-
 
   const content = useMemo(() => {
     if (!apiData) return null;
@@ -35,6 +33,8 @@ const SyllabusDetails = ({ haveContentCheck }: any) => {
   }, [content, haveContentCheck]);
 
   const [activeSem, setActiveSem] = useState(0);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content) return null;
 

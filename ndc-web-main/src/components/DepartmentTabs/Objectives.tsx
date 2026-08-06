@@ -16,8 +16,6 @@ const Objectives = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/objectives"));
 
-  if (!isLive && !error) return <Loader />;
-
 
   const content = useMemo(() => {
     if (!apiData) return null;
@@ -33,6 +31,8 @@ const Objectives = ({ haveContentCheck }: any) => {
   useEffect(() => {
     haveContentCheck(content != null && hasRealData(content));
   }, [content, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content) return null;
 

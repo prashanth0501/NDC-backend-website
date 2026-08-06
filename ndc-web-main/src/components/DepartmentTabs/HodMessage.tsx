@@ -17,8 +17,6 @@ const HodMessage = ({ haveContentCheck }: any) => {
 
   const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/hod-message"));
 
-  if (!isLive && !error) return <Loader />;
-
 
   const content = useMemo(() => {
     if (!apiData) return null;
@@ -34,6 +32,8 @@ const HodMessage = ({ haveContentCheck }: any) => {
   useEffect(() => {
     haveContentCheck(content != null && hasRealData(content));
   }, [content, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content) return null;
 
