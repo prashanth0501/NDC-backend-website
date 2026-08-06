@@ -48,9 +48,9 @@ const popupVariants = {
 
 const getItemsPerPage = () => {
   if (typeof window !== "undefined") {
-    return window.innerWidth < 640 ? 6 : 20;
+    return window.innerWidth < 640 ? 6 : 6;
   }
-  return 20;
+  return 6;
 };
 
 interface FacultyDetail {
@@ -194,7 +194,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
         </header>
       </Reveal>
 
-      <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <RevealGroup key={currentPage} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {currentFaculties.map((faculty: any, idx: number) => (
           <RevealItem key={faculty.id}>
             <button
