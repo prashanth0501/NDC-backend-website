@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 interface ResearchData {
@@ -22,7 +23,7 @@ const Research = ({ haveContentCheck }: any) => {
   const normalizedProgramme = normalizeKey(programme);
   const [visibleCount, setVisibleCount] = useState(6);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/research"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/research"));
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, ResearchData> = {};

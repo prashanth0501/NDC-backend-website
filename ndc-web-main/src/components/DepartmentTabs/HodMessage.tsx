@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { motion } from "framer-motion";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 const normalizeKey = (key: string) =>
@@ -14,7 +15,7 @@ const HodMessage = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/hod-message"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/hod-message"));
 
   const content = useMemo(() => {
     if (!apiData) return null;

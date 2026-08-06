@@ -10,6 +10,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
 import { getDepartmentTab } from "@/services/data.service";
 import { DepartmentFacultyContent } from "@/app/Data/DepartmentsContent/DepartmentFacultyContent";
+import { Loader } from "@/components/ui/Loader";
 
 const FacultyAvatar = ({
   image,
@@ -77,7 +78,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
   const searchParams = useSearchParams();
   const programme = searchParams.get("programme") || "";
 
-  const { data: facultyData } = useLiveData(() => getDepartmentTab("/department/faculty"));
+  const { data: facultyData, isLive, error } = useLiveData(() => getDepartmentTab("/department/faculty"));
   const [selectedFaculty, setSelectedFaculty] = useState<Faculty | null>(null);
   const [itemsPerPage, setItemsPerPage] = useState(6);
   const [currentPage, setCurrentPage] = useState(1);
@@ -172,6 +173,8 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
         {index + 1}
       </button>
     ));
+
+  if (!isLive && !error) return <Loader />;
 
   if (!department || !content.length)
     return (

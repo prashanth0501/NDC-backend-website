@@ -7,6 +7,7 @@ import { Eye, Target } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
 import { getDepartmentTab } from "@/services/data.service";
+import { Loader } from "@/components/ui/Loader";
 
 const normalizeKey = (key: string) =>
   key.toLowerCase().replace(/[\s.&_-]/g, "").trim();
@@ -16,7 +17,7 @@ const AboutCourse = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/about"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/about"));
 
   const normalizedMap = useMemo(() => {
     if (!apiData) return {};
@@ -38,6 +39,10 @@ const AboutCourse = ({ haveContentCheck }: any) => {
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
     haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  if (!isLive && !error) {
+    return <Loader />;
+  }
 
   if (!apiData) {
     return (

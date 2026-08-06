@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { Clock } from "lucide-react";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 const normalizeKey = (key: string) =>
@@ -14,7 +15,7 @@ const CourseDuration = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/course-duration"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/course-duration"));
 
   const content = useMemo(() => {
     if (!apiData) return null;
