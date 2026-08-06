@@ -80,6 +80,29 @@ const formatResourceName = (resource: string) => {
 };
 
 const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
+  const handleExport = () => {
+    if (!logs || logs.length === 0) return;
+    const headers = ["Timestamp", "User", "Action", "Resource"];
+    const csvRows = [headers.join(",")];
+    logs.forEach(log => {
+      const timestamp = new Date(log.createdAt).toLocaleString("en-US", {
+        month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
+      }).replace(",", "");
+      const user = `"${log.user || "Unknown User"}"`;
+      const action = `"${log.action || "API"}"`;
+      const resource = `"${formatResourceName(log.resource)}"`;
+      csvRows.push([timestamp, user, action, resource].join(","));
+    });
+    const csvContent = "data:text/csv;charset=utf-8," + csvRows.join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `${title.replace(/\s+/g, "_")}_Logs.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <Box mb={8}>
       <Flex align="center" justify="space-between" mb={4}>
@@ -87,7 +110,7 @@ const ActivityTable = ({ title, logs }: { title: string, logs: any[] }) => {
           <Box w="3px" h="24px" bg="orange.400" rounded="full" />
           <Heading size="md" color="gray.800">{title}</Heading>
         </Flex>
-        <Button size="sm" bg="orange.500" color="white" _hover={{ bg: "orange.600" }}>
+        <Button size="sm" bg="orange.500" color="white" _hover={{ bg: "orange.600" }} onClick={handleExport}>
           <MdDownload />
           Export CSV
         </Button>
