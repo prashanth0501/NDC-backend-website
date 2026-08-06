@@ -202,9 +202,9 @@ export default function LifeAtNDC({ data }: any) {
               {/* Photo */}
               <div className="absolute inset-[7%] rounded-full overflow-hidden shadow-[0_30px_80px_rgba(14,36,85,0.25)] border-[6px] border-white bg-navy">
                 <img
-                  src="/images/home-page/glimpse-gallery3.png"
+                  src={data?.image || (videos?.[0] ? `https://img.youtube.com/vi/${videos[0]}/hqdefault.jpg` : "https://img.youtube.com/vi/Md4YuxJ0s8Q/hqdefault.jpg")}
                   alt="Campus life at Nagarjuna Degree College"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
               </div>

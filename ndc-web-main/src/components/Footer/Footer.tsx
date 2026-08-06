@@ -291,7 +291,7 @@ const Footer = () => {
           >
             <span>Powered by</span>
             <Image
-              src="/images/footer/torii-minds-logo.png"
+              src="https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/footer/torii-minds-logo.png"
               alt="Torii Minds"
               width={80}
               height={20}
