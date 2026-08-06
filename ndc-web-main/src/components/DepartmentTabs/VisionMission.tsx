@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Text } from "@mantine/core";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 interface Section {
@@ -18,7 +19,7 @@ const normalizeKey = (key: string) =>
   key.toLowerCase().replace(/[\s.&_-]/g, "").trim();
 
 export default function VisionMission({ haveContentCheck }: any) {
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/vision-mission"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/vision-mission"));
 
   const searchParams = useSearchParams();
   const programme = searchParams.get("programme") || "";
@@ -44,6 +45,8 @@ export default function VisionMission({ haveContentCheck }: any) {
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
     haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!apiData) {
     return (

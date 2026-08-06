@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 interface Section {
@@ -28,7 +29,8 @@ const ProgrammeDetails = ({ haveContentCheck }: any) => {
   const normalizedProgramme = normalizeKey(programme);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/programme-details"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/programme-details"));
+
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, CourseItem[]> = {};
@@ -49,6 +51,8 @@ const ProgrammeDetails = ({ haveContentCheck }: any) => {
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
     haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!courseData || !Array.isArray(courseData)) {
     return (

@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 const ImageCarousel = ({ images, title }: { images: string[], title?: string }) => {
@@ -83,7 +84,8 @@ const Activities = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/activities"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/activities"));
+
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, any> = {};
@@ -106,6 +108,8 @@ const Activities = ({ haveContentCheck }: any) => {
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
 
   const [isExpanded, setIsExpanded] = useState(false);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content)
     return (

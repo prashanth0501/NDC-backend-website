@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { motion } from "framer-motion";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 type Row = Record<string, any>;
@@ -37,7 +38,8 @@ const BooksPatients = ({ haveContentCheck }: any) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/books-patents"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/books-patents"));
+
 
   const normalizedMap = useMemo(() => {
     const map: Record<string, DeptData> = {};
@@ -58,6 +60,8 @@ const BooksPatients = ({ haveContentCheck }: any) => {
       Object.prototype.hasOwnProperty.call(normalizedMap, normalizedProgramme);
     haveContentCheck(exists && hasRealData(normalizedMap[normalizedProgramme]));
   }, [apiData, normalizedMap, normalizedProgramme, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!data) {
     return (

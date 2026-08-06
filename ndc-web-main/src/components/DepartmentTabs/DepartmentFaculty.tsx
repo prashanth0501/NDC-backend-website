@@ -9,6 +9,8 @@ import Button from "@/components/ui/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
 import { getDepartmentTab } from "@/services/data.service";
+import { DepartmentFacultyContent } from "@/app/Data/DepartmentsContent/DepartmentFacultyContent";
+import { Loader } from "@/components/ui/Loader";
 
 const FacultyAvatar = ({
   image,
@@ -47,7 +49,7 @@ const popupVariants = {
 
 const getItemsPerPage = () => {
   if (typeof window !== "undefined") {
-    return window.innerWidth < 640 ? 3 : 6;
+    return window.innerWidth < 640 ? 6 : 6;
   }
   return 6;
 };
@@ -76,7 +78,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
   const searchParams = useSearchParams();
   const programme = searchParams.get("programme") || "";
 
-  const { data: facultyData } = useLiveData(() => getDepartmentTab("/department/faculty"));
+  const { data: facultyData, isLive, error } = useLiveData(() => getDepartmentTab("/department/faculty"));
   const [selectedFaculty, setSelectedFaculty] = useState<Faculty | null>(null);
   const [itemsPerPage, setItemsPerPage] = useState(6);
   const [currentPage, setCurrentPage] = useState(1);
@@ -98,12 +100,23 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
   };
 
   const departmentKey = contentMapping[normalizedProgramme];
-  const department = departmentKey && facultyData ? facultyData[departmentKey] : null;
+  const apiDepartment = departmentKey && facultyData ? facultyData[departmentKey] : null;
+
+  const fallbackMembers = departmentKey ? (DepartmentFacultyContent as any)[departmentKey] : [];
+  
+  const rawMembers = apiDepartment?.members?.length ? apiDepartment.members : fallbackMembers;
+
+  const department = {
+    title: apiDepartment?.title || fallbackMembers?.title || `${departmentKey} Department Faculties`,
+    description: apiDepartment?.description || fallbackMembers?.description || "",
+    members: rawMembers
+  };
 
   const content =
     department?.members?.map((item: Faculty, idx: number) => ({
       ...item,
-      name: item.name.trim(),
+      name: item.name?.trim() || "",
+      about: item.about || (item as any).description || [],
       id: `${departmentKey}-${idx}`,
     })) || [];
 
@@ -161,6 +174,8 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
       </button>
     ));
 
+  if (!isLive && !error) return <Loader />;
+
   if (!department || !content.length)
     return (
       <h1 className="text-center font-bold text-body-gray mt-10">
@@ -182,7 +197,7 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
         </header>
       </Reveal>
 
-      <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <RevealGroup key={currentPage} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {currentFaculties.map((faculty: any, idx: number) => (
           <RevealItem key={faculty.id}>
             <button
@@ -219,6 +234,30 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
           </RevealItem>
         ))}
       </RevealGroup>
+
+      {totalPages > 1 && (
+        <div className="flex flex-wrap justify-center sm:justify-between items-center mt-12 gap-4 pt-6 border-t border-navy/10">
+          <Button
+            variant="ghost"
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="!px-4 !py-2 !text-xs sm:!text-sm disabled:opacity-40 disabled:pointer-events-none"
+          >
+            PREVIOUS PAGE
+          </Button>
+          <div className="hidden sm:flex flex-wrap gap-2">
+            {renderPaginationButtons()}
+          </div>
+          <Button
+            variant="ghost"
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className="!px-4 !py-2 !text-xs sm:!text-sm disabled:opacity-40 disabled:pointer-events-none"
+          >
+            NEXT PAGE
+          </Button>
+        </div>
+      )}
 
       <AnimatePresence>
         {selectedFaculty !== null && (
@@ -389,28 +428,6 @@ export default function DepartmentFaculty({ haveContentCheck }: any) {
           </div>
         )}
       </AnimatePresence>
-
-      <div className="flex flex-wrap justify-center sm:justify-between items-center mt-12 gap-4 pt-6 border-t border-navy/10">
-        <Button
-          variant="ghost"
-          onClick={() => handlePageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="!px-4 !py-2 !text-xs sm:!text-sm disabled:opacity-40 disabled:pointer-events-none"
-        >
-          PREVIOUS PAGE
-        </Button>
-        <div className="hidden sm:flex flex-wrap gap-2">
-          {renderPaginationButtons()}
-        </div>
-        <Button
-          variant="ghost"
-          onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="!px-4 !py-2 !text-xs sm:!text-sm disabled:opacity-40 disabled:pointer-events-none"
-        >
-          NEXT PAGE
-        </Button>
-      </div>
     </div>
   );
 }

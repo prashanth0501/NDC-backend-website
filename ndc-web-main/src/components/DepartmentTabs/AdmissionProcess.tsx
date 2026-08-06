@@ -3,6 +3,7 @@ import React, { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 import { CheckCircle2 } from "lucide-react";
 
@@ -14,7 +15,8 @@ const AdmissionProcess = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/admission-process"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/admission-process"));
+
 
   const content = useMemo(() => {
     if (!apiData) return null;
@@ -30,6 +32,8 @@ const AdmissionProcess = ({ haveContentCheck }: any) => {
   useEffect(() => {
     haveContentCheck(content != null && hasRealData(content));
   }, [content, haveContentCheck]);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content) return null;
 

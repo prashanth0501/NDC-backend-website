@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import { useLiveData } from "@/hooks/useLiveData";
+import { Loader } from "@/components/ui/Loader";
 import { getDepartmentTab } from "@/services/data.service";
 
 const normalizeKey = (key: string) =>
@@ -13,7 +14,8 @@ const SyllabusDetails = ({ haveContentCheck }: any) => {
   const programme = searchParams.get("programme") || "";
   const normalizedProgramme = normalizeKey(programme);
 
-  const { data: apiData } = useLiveData(() => getDepartmentTab("/department/syllabus"));
+  const { data: apiData, isLive, error } = useLiveData(() => getDepartmentTab("/department/syllabus"));
+
 
   const content = useMemo(() => {
     if (!apiData) return null;
@@ -31,6 +33,8 @@ const SyllabusDetails = ({ haveContentCheck }: any) => {
   }, [content, haveContentCheck]);
 
   const [activeSem, setActiveSem] = useState(0);
+
+  if (!isLive && !error) return <Loader />;
 
   if (!content) return null;
 
