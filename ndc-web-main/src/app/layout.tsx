@@ -76,6 +76,7 @@ export default function RootLayout({
             src="https://www.appli.today/_next/static/bundle.js"
             strategy="afterInteractive"
           />
+          <script src="https://ai-analytics-platform-mal5.vercel.app/t.js" data-site="6a76187b68b6cd36d719d6d9" data-site-type="project"></script>
            <AppliIntegration />
         </MantineProvider>
         <Analytics />
