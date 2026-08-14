@@ -113,7 +113,7 @@ export function ImageListControl({
           {label}
         </Text>
       )}
-      <Grid templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(5, 1fr)" }} gap={2} maxW={{ base: "100%", md: "680px" }}>
+      <Grid templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={4} w="full">
         {items.map((url, i) => (
           <ImageTile key={i} value={url ?? ""} onChange={(u) => updateItem(i, u)} onRemove={() => removeItem(i)} />
         ))}

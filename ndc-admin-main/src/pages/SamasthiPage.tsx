@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Input, Spinner, Stack, Text, Textarea, Flex } from "@chakra-ui/react";
+import { Box, Input, Spinner, Stack, Text, Textarea, Flex, Grid } from "@chakra-ui/react";
 import {
   MdMenuBook as SamasthiIcon,
   MdImage as ImageIcon,
@@ -179,7 +179,7 @@ export function SamasthiPage() {
           {tabKey === "editions" && (
           <>
             <SectionHead icon={ImageIcon} title="Editions" subtitle="Manage magazine volumes and PDFs" />
-            <Stack gap={4}>
+            <Grid templateColumns={{ base: "1fr", "2xl": "repeat(2, 1fr)" }} gap={4}>
               {Editions.map((edition, i) => (
                 <SubtleCard key={i}>
                   <Box p={5}>
@@ -194,39 +194,45 @@ export function SamasthiPage() {
                       </Flex>
                       <IconBtn aria-label="Delete edition" tone="danger" onClick={() => removeEdition(i)} />
                     </Flex>
-                    <Stack gap={4}>
-                      <Box>
-                        <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
-                          TITLE
-                        </Text>
-                        <Input value={edition.title ?? ""} onChange={(e) => updateEditionField(i, "title", e.target.value)} bg="white" placeholder="e.g. Samashti Edition 1" />
-                      </Box>
-                      <Box>
-                        <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
-                          DATE
-                        </Text>
-                        <Input value={edition.date ?? ""} onChange={(e) => updateEditionField(i, "date", e.target.value)} bg="white" placeholder="e.g. July to Sep -2022- Volume 1" />
-                      </Box>
-                      <Box>
+                    
+                    <Flex gap={5} direction={{ base: "column", md: "row" }} align="flex-start">
+                      <Box flex="0 0 160px" w={{ base: "full", md: "160px" }}>
                         <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
                           COVER IMAGE
                         </Text>
                         <ImageControl label="" value={edition.imageUrl ?? ""} onChange={(url) => updateEditionField(i, "imageUrl", url)} />
                       </Box>
-                      <Box>
-                        <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
-                          PDF FILE
-                        </Text>
-                        <FileControl label="" value={edition.pdfUrl ?? ""} onChange={(url) => updateEditionField(i, "pdfUrl", url)} />
-                      </Box>
-                    </Stack>
+                      
+                      <Stack flex="1" gap={4} w="full">
+                        <Box>
+                          <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
+                            TITLE
+                          </Text>
+                          <Input value={edition.title ?? ""} onChange={(e) => updateEditionField(i, "title", e.target.value)} bg="white" placeholder="e.g. Samashti Edition 1" />
+                        </Box>
+                        <Box>
+                          <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
+                            DATE
+                          </Text>
+                          <Input value={edition.date ?? ""} onChange={(e) => updateEditionField(i, "date", e.target.value)} bg="white" placeholder="e.g. July to Sep -2022- Volume 1" />
+                        </Box>
+                        <Box>
+                          <Text fontSize="xs" fontWeight={700} color="gray.500" mb={2} letterSpacing="0.05em">
+                            PDF FILE
+                          </Text>
+                          <FileControl label="" value={edition.pdfUrl ?? ""} onChange={(url) => updateEditionField(i, "pdfUrl", url)} />
+                        </Box>
+                      </Stack>
+                    </Flex>
                   </Box>
                 </SubtleCard>
               ))}
+            </Grid>
+            <Box mt={4}>
               <AddButton dashed size="sm" onClick={addEdition}>
                 Add Edition
               </AddButton>
-            </Stack>
+            </Box>
           </>
           )}
           </Panel>

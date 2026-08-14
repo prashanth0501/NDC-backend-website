@@ -1,6 +1,7 @@
 import { Box, Flex, Input, Switch, Text, Textarea } from "@chakra-ui/react";
 import { MdInbox as EmptyIcon } from "react-icons/md";
 import { ImageControl } from "./ImageControl";
+import { ImageListControl } from "./ImageListControl";
 import { FileControl } from "./FileControl";
 import { YoutubeControl } from "./YoutubeControl";
 import { MapLocationControl } from "./MapLocationControl";
@@ -31,17 +32,16 @@ function ObjectFields({ value, onChange, level = 0 }: { value: Record<string, Js
   }
 
   const imageKeys = keys.filter(k => isImageField(k, value[k]));
-  const otherKeys = keys.filter(k => !isImageField(k, value[k]));
 
   // Only use the side-by-side layout for the root level (level === 0). 
   // Nested levels (like array items in a grid) don't have enough width for this layout.
-  if (level === 0 && imageKeys.length > 0 && otherKeys.length > 0) {
+  if (level === 0 && imageKeys.length > 0) {
     const imgKey = imageKeys[0];
     const remainingKeys = keys.filter(k => k !== imgKey);
 
     return (
       <Flex p={5} bg="white" gap={4} direction={{ base: "column", md: "row" }} align="flex-start">
-        <Box flex="0 0 200px" w={{ base: "full", md: "200px" }}>
+        <Box flex="0 0 240px" w={{ base: "full", md: "240px" }}>
           <FieldRow
             fieldKey={imgKey}
             label={humanize(imgKey)}
@@ -50,19 +50,21 @@ function ObjectFields({ value, onChange, level = 0 }: { value: Record<string, Js
             onChange={(next: Json) => onChange({ ...value, [imgKey]: next })}
           />
         </Box>
-        <Flex flex="1" direction="column" gap={3} w="full" minW={0}>
-          {remainingKeys.map((key) => (
-            <Box key={key}>
-              <FieldRow
-                fieldKey={key}
-                label={humanize(key)}
-                value={value[key]}
-                level={level}
-                onChange={(next: Json) => onChange({ ...value, [key]: next })}
-              />
-            </Box>
-          ))}
-        </Flex>
+        {remainingKeys.length > 0 && (
+          <Flex flex="1" direction="column" gap={3} w="full" minW={0}>
+            {remainingKeys.map((key) => (
+              <Box key={key}>
+                <FieldRow
+                  fieldKey={key}
+                  label={humanize(key)}
+                  value={value[key]}
+                  level={level}
+                  onChange={(next: Json) => onChange({ ...value, [key]: next })}
+                />
+              </Box>
+            ))}
+          </Flex>
+        )}
       </Flex>
     );
   }
@@ -183,6 +185,23 @@ function FieldRow({
 
 function ArrayField({ fieldKey, label, value, level, onChange }: { fieldKey: string; label: string; value: Json[]; level: number; onChange: (v: Json[]) => void }) {
   const isObjectArray = value.length > 0 && value.every((v) => v !== null && typeof v === "object" && !Array.isArray(v));
+
+  const IMAGE_KEY_RE = /image|banner|logo|photo|cover|avatar|picture/i;
+  const IMAGE_VALUE_RE = /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i;
+  const isImageArray = !isObjectArray && (IMAGE_KEY_RE.test(fieldKey) || (value.length > 0 && typeof value[0] === "string" && IMAGE_VALUE_RE.test(value[0])));
+
+  if (isImageArray) {
+    return (
+      <Box>
+        <Flex justify="space-between" align="center" mb={4}>
+          <Text fontWeight={700} color="brand.navy" fontSize="sm" textTransform="uppercase" letterSpacing="wide">
+            {label}
+          </Text>
+        </Flex>
+        <ImageListControl items={value} onChange={onChange} addLabel={`Add ${singularish(label)}`} />
+      </Box>
+    );
+  }
 
   function addItem() {
     const sample = value.length > 0 ? value[value.length - 1] : "";
