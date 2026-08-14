@@ -19,6 +19,12 @@ import { SubmissionsInboxPage } from "./pages/SubmissionsInboxPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { AboutNdcPage } from "./pages/AboutNdcPage";
+import { StudentsPage } from "./pages/StudentsPage";
+import { CertificateCoursesPage } from "./pages/CertificateCoursesPage";
+import { ContactUsPage } from "./pages/ContactUsPage";
+import { ResearchPage } from "./pages/ResearchPage";
+import { ResearchForumPage } from "./pages/ResearchForumPage";
+import { ApplyNowPage } from "./pages/ApplyNowPage";
 import { IicPage } from "./pages/IicPage";
 import { IqacPage } from "./pages/IqacPage";
 import { AlumniPage } from "./pages/AlumniPage";
@@ -64,6 +70,12 @@ export default function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/site-settings" element={<SiteSettingsPage />} />
               <Route path="/about-ndc" element={<AboutNdcPage />} />
+              <Route path="/students" element={<StudentsPage />} />
+              <Route path="/certificate-courses" element={<CertificateCoursesPage />} />
+              <Route path="/contact-us-page" element={<ContactUsPage />} />
+              <Route path="/research" element={<ResearchPage />} />
+              <Route path="/research-forum" element={<ResearchForumPage />} />
+              <Route path="/apply-now-page" element={<ApplyNowPage />} />
               <Route path="/page/:title/:route" element={<GenericSingletonPage />} />
               <Route path="/department-details-editor" element={<DepartmentEditorPage />} />
               <Route path="/departments-page" element={<DepartmentsOverviewPage />} />

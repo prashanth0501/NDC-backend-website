@@ -62,9 +62,10 @@ const ProgrammeDetails = ({ haveContentCheck }: any) => {
     );
   }
 
-  const overviewLabels = ["course name", "year of approval", "faculties", "faculty"];
+  const overviewLabels = ["course name", "year of approval"];
+  const hiddenLabels = ["faculties", "faculty"];
   const overviewItems = courseData.filter(item => item?.label && overviewLabels.includes(item.label.trim().toLowerCase()));
-  const regularItems = courseData.filter(item => item?.label && !overviewLabels.includes(item.label.trim().toLowerCase()));
+  const regularItems = courseData.filter(item => item?.label && !overviewLabels.includes(item.label.trim().toLowerCase()) && !hiddenLabels.includes(item.label.trim().toLowerCase()));
 
   return (
     <Reveal>

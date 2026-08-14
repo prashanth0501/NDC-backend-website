@@ -316,62 +316,73 @@ export function SportsPage() {
           {tabKey === "hod" && (
           <>
               <SectionHead icon={HodIcon} title="Director's Message" subtitle="Photo, name, and message shown in the message card." />
-              <Stack gap={4}>
-                <Box>
-                  <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                    Section Title
+              <SubtleCard>
+                <CardHeader>
+                  <Text fontWeight={700} color="brand.navy">
+                    Director's Message Content
                   </Text>
-                  <Input value={hod.title ?? ""} onChange={(e) => updateHodField("title", e.target.value)} bg="white" />
-                </Box>
-                <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4}>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Name
+                </CardHeader>
+                <Box p={3}>
+                  <Flex gap={3} align="flex-start" direction={{ base: "column", md: "row" }}>
+                    <Box flex="0 0 180px" w={{ base: "full", md: "180px" }}>
+                      <ImageControl label="Photo" value={hod.image ?? ""} onChange={(url) => updateHodField("image", url)} />
+                    </Box>
+                    <Stack flex="1" gap={2} w="full">
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Section Title
+                        </Text>
+                        <Input size="xs" value={hod.title ?? ""} onChange={(e) => updateHodField("title", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Name
+                        </Text>
+                        <Input size="xs" value={hod.name ?? ""} onChange={(e) => updateHodField("name", e.target.value)} bg="white" />
+                      </Box>
+                      <Box>
+                        <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                          Position
+                        </Text>
+                        <Input size="xs" value={hod.position ?? ""} onChange={(e) => updateHodField("position", e.target.value)} bg="white" />
+                      </Box>
+                    </Stack>
+                  </Flex>
+                  <Box mt={4}>
+                    <Text fontSize="11px" fontWeight={600} color="gray.500" mb={1}>
+                      Message Paragraphs
                     </Text>
-                    <Input value={hod.name ?? ""} onChange={(e) => updateHodField("name", e.target.value)} bg="white" />
+                    <Stack gap={2}>
+                      {hodMessage.map((para, i) => (
+                        <RowCard key={i} align="flex-start" mb={0}>
+                          <Textarea
+                            value={para}
+                            onChange={(e) => {
+                              const next = [...hodMessage];
+                              next[i] = e.target.value;
+                              updateHodField("message", next);
+                            }}
+                            rows={2}
+                            bg="white"
+                            border="none"
+                            px={0}
+                            flex="1"
+                          />
+                          <IconBtn
+                            aria-label="Remove paragraph"
+                            tone="danger"
+                            confirm={false}
+                            onClick={() => updateHodField("message", hodMessage.filter((_, idx) => idx !== i))}
+                          />
+                        </RowCard>
+                      ))}
+                      <AddButton dashed size="sm" onClick={() => updateHodField("message", [...hodMessage, ""])}>
+                        Add Paragraph
+                      </AddButton>
+                    </Stack>
                   </Box>
-                  <Box>
-                    <Text fontSize="xs" fontWeight={600} color="gray.500" mb={1}>
-                      Position
-                    </Text>
-                    <Input value={hod.position ?? ""} onChange={(e) => updateHodField("position", e.target.value)} bg="white" />
-                  </Box>
-                </Grid>
-                <ImageControl label="Photo" value={hod.image ?? ""} onChange={(url) => updateHodField("image", url)} />
-                <Box>
-                  <Text fontSize="sm" fontWeight={600} mb={2}>
-                    Message Paragraphs
-                  </Text>
-                  <Stack gap={2}>
-                    {hodMessage.map((para, i) => (
-                      <RowCard key={i} align="flex-start" mb={0}>
-                        <Textarea
-                          value={para}
-                          onChange={(e) => {
-                            const next = [...hodMessage];
-                            next[i] = e.target.value;
-                            updateHodField("message", next);
-                          }}
-                          rows={2}
-                          bg="white"
-                          border="none"
-                          px={0}
-                          flex="1"
-                        />
-                        <IconBtn
-                          aria-label="Remove paragraph"
-                          tone="danger"
-                          confirm={false}
-                          onClick={() => updateHodField("message", hodMessage.filter((_, idx) => idx !== i))}
-                        />
-                      </RowCard>
-                    ))}
-                    <AddButton dashed size="sm" onClick={() => updateHodField("message", [...hodMessage, ""])}>
-                      Add Paragraph
-                    </AddButton>
-                  </Stack>
                 </Box>
-              </Stack>
+              </SubtleCard>
           </>
           )}
 

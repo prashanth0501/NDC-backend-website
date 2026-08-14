@@ -12,7 +12,7 @@ const ASSET_BASE = "https://nagarjuna-degree-college-727596873106-ap-south-2-an.
 const PARTNERS = [
   { name: "Google", url: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" },
   { name: "Amazon", url: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" },
-  { name: "Bosch", url: `${ASSET_BASE}/images/recruiters/Bosch-optimized.svg` },
+  { name: "Bosch", url: "https://upload.wikimedia.org/wikipedia/commons/1/16/Bosch-logo.svg" },
   { name: "Toyota", url: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota_carlogo.svg" },
   { name: "Capgemini", url: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Capgemini_201x_logo.svg" },
   { name: "Accenture", url: `${ASSET_BASE}/images/recruiters/accenture.png` },

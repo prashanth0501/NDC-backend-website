@@ -355,18 +355,6 @@
               ]
             }
           ]
-        },
-        {
-          "label": "Faculties",
-          "value": "",
-          "sections": [
-            {
-              "points": [
-                "Prof. Pushpa",
-                "Prof. Anil"
-              ]
-            }
-          ]
         }
       ],
       "BCA": [
