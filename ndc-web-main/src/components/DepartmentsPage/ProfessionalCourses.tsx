@@ -23,9 +23,9 @@ export default function ProfessionalCourses({ data }: any) {
           </h2>
         </div>
 
-        {/* Horizontal Tabs with continuous bottom border */}
-        <div className="flex overflow-x-auto hide-scrollbar border-b border-gray-100 mb-8 w-full justify-start lg:justify-start">
-          <div className="flex w-max min-w-full lg:min-w-0 justify-between lg:justify-start lg:gap-14 px-2">
+        {/* Horizontal Tabs with continuous bottom border (left-packed + scrollable on mobile so they never get squeezed) */}
+        <div className="flex overflow-x-auto hide-scrollbar border-b border-gray-100 mb-8 w-full justify-start">
+          <div className="flex w-max min-w-full lg:min-w-0 gap-4 lg:gap-14 px-2">
             {tabsData.map((course: any, index: number) => {
               const isActive = activeTab === index;
               return (

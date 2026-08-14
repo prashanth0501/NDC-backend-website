@@ -32,6 +32,7 @@ const GlobalBanner = ({
 
   // We only add the gradient overlay if there's an image.
   // Otherwise, use the standard fallback gradient from CSS/Tailwind.
+  // Always fall back to navy so the mobile (photo-hidden) banner stays readable.
   const photoStyle = image
     ? {
         backgroundColor: '#0e2455',
@@ -41,6 +42,7 @@ const GlobalBanner = ({
         backgroundRepeat: 'no-repeat',
       }
     : {
+        backgroundColor: '#0e2455',
         background: 'radial-gradient(820px circle at 10% -10%, rgba(246, 135, 42, 0.08), transparent 42%), radial-gradient(820px circle at 92% 0%, rgba(50, 112, 252, 0.12), transparent 46%), linear-gradient(150deg, #0e2455 0%, #0a1a3f 100%)'
       };
 
@@ -50,7 +52,7 @@ const GlobalBanner = ({
 
   return (
     <section
-      className={`relative overflow-hidden ${paddingClass} min-h-[160px] flex items-center ${className}`}
+      className={`relative overflow-hidden hide-banner-bg-mobile ${paddingClass} min-h-[160px] flex items-center ${className}`}
       style={photoStyle}
     >
       {/* Decorative dot pattern mask for non-photo banners */}

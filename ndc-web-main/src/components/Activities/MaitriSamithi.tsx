@@ -1,7 +1,5 @@
 // "use client";
 // import React from "react";
-// import StudentCenterContent from "@/app/Data/StudentCenterContent";
-// // import { newsletterData } from "../../app/Data/AlumniContent"; // Import data
 // import Image from "next/image";
 // import { useState } from "react";
 // import { motion } from "framer-motion";

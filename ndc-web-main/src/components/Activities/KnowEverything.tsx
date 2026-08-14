@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, Users, GraduationCap, LayoutGrid } from "lucide-react";
-import StudentCenterContent from "@/app/Data/StudentCenterContent";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import {
   ACTIVITY_ICONS,
@@ -60,6 +59,12 @@ const KnowEverything = ({ data }: any) => {
   const router = useRouter();
   const pathname = usePathname();
 
+  // Tab structure now comes from the backend (activities-page endpoint),
+  // which the parent page fetches — no bundled hardcoded copy.
+  const tabsList: Tab[] = data?.tabsList ?? [];
+  const programmeOptions: Record<string, { name: string; path: string }[]> =
+    data?.programmeOptions ?? {};
+
   const [selectedTab, setSelectedTab] = useState<Tab | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const isFirstTab = useRef(true);
@@ -69,7 +74,7 @@ const KnowEverything = ({ data }: any) => {
     const rawHash = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
     const hash = decodeURIComponent(rawHash);
 
-    if (StudentCenterContent.tabsList.includes(hash as Tab)) {
+    if (tabsList.includes(hash as Tab)) {
       setSelectedTab(hash as Tab);
       return;
     }
@@ -125,14 +130,12 @@ const KnowEverything = ({ data }: any) => {
     router.push(`/activities/${tabPath}/${programmePath}`);
   };
 
-  const currentProgrammes = selectedTab ? StudentCenterContent.programmeOptions[selectedTab] : [];
-  const activeIndex = selectedTab
-    ? Math.max(0, StudentCenterContent.tabsList.indexOf(selectedTab))
-    : 0;
+  const currentProgrammes = selectedTab ? programmeOptions[selectedTab] : [];
+  const activeIndex = selectedTab ? Math.max(0, tabsList.indexOf(selectedTab)) : 0;
   const skeletonCount = Math.max(currentProgrammes.length, 4);
 
   return (
-    <section className="mb-20 md:mb-24 relative w-full font-sans">
+    <section className="mb-12 md:mb-24 relative w-full font-sans">
       
       {/* Decorative Dots */}
       <div className="absolute top-10 left-[-40px] opacity-40 hidden xl:block">
@@ -173,7 +176,7 @@ const KnowEverything = ({ data }: any) => {
           role="tablist"
           className="inline-flex flex-wrap justify-center gap-4 max-w-full"
         >
-          {StudentCenterContent.tabsList.map((tab) => {
+          {tabsList.map((tab) => {
             const isActive = selectedTab === tab;
             const TabIcon = TAB_ICONS[tab as Tab];
             return (
@@ -201,14 +204,14 @@ const KnowEverything = ({ data }: any) => {
       <Reveal className="relative z-10 mx-auto max-w-[1200px]">
         <div className="bg-white rounded-[32px] border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)] overflow-hidden">
           
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 px-8 py-10 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 px-5 md:px-8 py-8 md:py-10 pb-4 md:pb-6">
             <div className="min-w-0">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-[12px] font-extrabold tracking-[0.15em] uppercase text-[#F6872A]">
                   Category
                 </span>
                 <span className="text-[12px] font-extrabold text-gray-300 tracking-[0.1em]">
-                  {String(activeIndex + 1).padStart(2, "0")}/{String(StudentCenterContent.tabsList.length).padStart(2, "0")}
+                  {String(activeIndex + 1).padStart(2, "0")}/{String(tabsList.length).padStart(2, "0")}
                 </span>
               </div>
               <h3 className="text-[28px] md:text-[32px] font-extrabold text-[#1a3668] tracking-tight leading-tight">
@@ -236,7 +239,7 @@ const KnowEverything = ({ data }: any) => {
 
           {isLoading ? (
             <div
-              className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4 px-8 pb-10"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4 px-4 md:px-8 pb-8 md:pb-10"
               aria-busy="true"
             >
               {Array.from({ length: skeletonCount }).map((_, i) => (
@@ -259,7 +262,7 @@ const KnowEverything = ({ data }: any) => {
           ) : (
             <RevealGroup
               key={selectedTab ?? "default"}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4 px-8 pb-10"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4 px-4 md:px-8 pb-8 md:pb-10"
             >
               {currentProgrammes.map((prog: { name: string; path: string }, i: number) => {
                 const Icon = ACTIVITY_ICONS[prog.path] ?? AntiRaggingIcon;

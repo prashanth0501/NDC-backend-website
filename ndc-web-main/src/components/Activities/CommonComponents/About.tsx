@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { ChevronDown, ChevronUp, Target, Shield, PhoneCall, Users, Scale, GraduationCap, HeartHandshake, ShieldCheck, Settings, ClipboardEdit, Lightbulb } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
+const ASSET_BASE = "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com";
+
 export default function AboutIQAC({ data }: { data: any }) {
   const [openSections, setOpenSections] = useState<number[]>([]);
 
@@ -18,7 +20,7 @@ export default function AboutIQAC({ data }: { data: any }) {
       {/* New About Description Layout */}
       {data?.AboutDescription?.length > 0 && (
         <Reveal>
-          <div className="relative mb-12 md:mb-16 pt-10 md:pt-14 px-6 md:px-12 pb-24 overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-gradient-to-br from-[#FFF5ED] via-white to-[#F0F4FA] border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.03)]">
+          <div className="relative mb-12 md:mb-16 pt-8 md:pt-14 px-4 md:px-12 pb-24 overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-gradient-to-br from-[#FFF5ED] via-white to-[#F0F4FA] border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.03)]">
             
             {/* Background pattern dots & Shapes */}
             <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[50%] bg-[#F6872A]/10 rounded-full blur-[80px] pointer-events-none z-0"></div>
@@ -94,8 +96,8 @@ export default function AboutIQAC({ data }: { data: any }) {
                 </div>
               </div>
 
-              {/* Right Illustration Area */}
-              <div className="lg:w-[400px] shrink-0 relative flex justify-center items-center h-[350px]">
+              {/* Right Illustration Area (hidden on mobile - keeps the page compact) */}
+              <div className="lg:w-[400px] shrink-0 relative flex justify-center items-center h-[350px] max-md:hidden">
                 {/* Giant faint watermark */}
                 <div className="absolute right-0 top-1/2 -translate-y-1/2 text-[20rem] font-black italic text-[#1a3668] opacity-[0.03] pointer-events-none select-none z-0 leading-none">
                   {data?.title?.charAt(0)}
@@ -103,10 +105,11 @@ export default function AboutIQAC({ data }: { data: any }) {
                 
                 {/* 3D Graphic */}
                 <img 
-                  src={`/images/decor/about_${data?.title?.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`}
+                  src={`${ASSET_BASE}/images/decor/about_${data?.title?.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}.png`}
                   onError={(e) => {
+                    // Hide gracefully instead of showing a broken image
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/images/placeholders/certificate.jpg";
+                    e.currentTarget.style.display = "none";
                   }}
                   alt="Illustration" 
                   className="relative z-10 w-full max-w-[320px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"

@@ -35,6 +35,7 @@ router.use("/department/course-duration", require("../routes/courseDuration/rout
 router.use("/department/research", require("../routes/departmentResearch/route"));
 router.use("/department/syllabus", require("../routes/syllabusDetail/route"));
 router.use("/department/faculty", require("../routes/departmentFacultyMember/route"));
+router.use("/department/banners", require("../routes/departmentBanner/route"));
 router.use("/gallery", require("../routes/gallery/route"));
 router.use("/iic", require("../routes/iic/route"));
 router.use("/iqac", require("../routes/iqac/route"));

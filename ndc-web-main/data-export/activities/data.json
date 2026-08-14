@@ -8,7 +8,36 @@
       "Know_Every_Thing": {
         "title": "Activities at Nagarjuna Degree College",
         "description": "The institution fosters a holistic student experience through Statutory Cells ensuring safety and equal opportunities, Academic Enrichment enhancing learning with research and value-added programs, Community Service promoting social responsibility and cultural engagement.",
-        "image": "/images/activities/image_1_af6c984401.png"
+        "image": "/images/activities/image_1_af6c984401.png",
+        "tabsList": [
+          "Student Oriented Cells",
+          "Faculty Oriented Cells",
+          "Academic & Social Engagement Forums"
+        ],
+        "programmeOptions": {
+          "Student Oriented Cells": [
+            { "name": "Anti Ragging Cell", "path": "anti-ragging-cell" },
+            { "name": "Women Cell", "path": "women-cell" },
+            { "name": "Students Grievance Redressal Cell", "path": "students-grievance-cell" },
+            { "name": "Anti-Sexual Harassment Cell", "path": "anti-sexual-harassment-cell" },
+            { "name": "Equal Opportunity Cell", "path": "equal-opportunity-cell" },
+            { "name": "Eco Cell", "path": "eco-clubs" }
+          ],
+          "Faculty Oriented Cells": [
+            { "name": "Faculties Welfare", "path": "faculties-welfare" },
+            { "name": "SC/ST/OBC/Minority Cell", "path": "sc-st-obc-minority-cell" },
+            { "name": "Faculty Study Circle", "path": "faculty-study-circle" },
+            { "name": "ED Cell", "path": "ed-cell" },
+            { "name": "ICC Cell", "path": "icc-cell" }
+          ],
+          "Academic & Social Engagement Forums": [
+            { "name": "NCC", "path": "ncc-cell" },
+            { "name": "NSS And Red Cross", "path": "nss-cell" },
+            { "name": "Commerce And Management Forum", "path": "commerce-and-management-forum" },
+            { "name": "Ambedkar Study Circle", "path": "ambedkar-study-circle" },
+            { "name": "Industrial Institute Interaction / Industrial Visit", "path": "industrial-visit" }
+          ]
+        }
       },
       "Cultural_And_Leadership_Activities": {
         "title": "Cultural And Leadership Activities",

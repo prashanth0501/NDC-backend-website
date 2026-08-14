@@ -66,9 +66,9 @@ const Research = ({ data }: ResearchProps) => {
           </div>
         </div>
 
-        {/* Segmented Control (Tabs) */}
-        <div className="flex overflow-x-auto no-scrollbar mb-8 pb-2">
-          <div className="inline-flex p-1 space-x-1 bg-gray-100 border border-gray-200/80 rounded-xl">
+        {/* Segmented Control (Tabs) - stacks on mobile so the pills never misalign */}
+        <div className="flex flex-col md:flex-row md:overflow-x-auto no-scrollbar mb-8 pb-2">
+          <div className="inline-flex flex-col md:flex-row p-1 space-y-1 md:space-y-0 md:space-x-1 bg-gray-100 border border-gray-200/80 rounded-xl">
             {sections.map((section, index) => {
               const isActive = activeTab === index;
               return (
@@ -78,7 +78,7 @@ const Research = ({ data }: ResearchProps) => {
                     setActiveTab(index);
                     setSearchQuery("");
                   }}
-                  className={`relative flex items-center gap-2 px-5 py-2 text-[14px] font-medium rounded-[8px] transition-colors duration-200 whitespace-nowrap ${
+                  className={`relative flex items-center justify-center md:justify-start gap-2 px-5 py-2 text-[14px] font-medium rounded-[8px] transition-colors duration-200 whitespace-nowrap ${
                     isActive ? "text-gray-900" : "text-gray-500 hover:text-gray-700 hover:bg-gray-200/50"
                   }`}
                 >
@@ -119,7 +119,7 @@ const Research = ({ data }: ResearchProps) => {
                   return (
                     <div
                       key={index}
-                      className="group flex flex-col justify-between bg-white rounded-xl p-5 lg:p-6 border border-gray-200 shadow-sm hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.08)] hover:border-gray-300 transition-all duration-300 h-full"
+                      className="group flex flex-col justify-between bg-white rounded-xl p-5 lg:p-6 border border-gray-200 shadow-sm hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.08)] hover:border-gray-300 transition-all duration-300 h-full text-left"
                     >
                       <div>
                         <div className="flex items-start justify-between mb-4">

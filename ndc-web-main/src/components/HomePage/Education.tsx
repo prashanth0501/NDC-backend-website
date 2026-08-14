@@ -39,9 +39,9 @@ const Education = ({ data } :any) => {
         </svg>
       </div>
 
-      {/* Subtle Geometric Shapes - Reduced Size */}
-      <div className="absolute -top-12 right-0 w-[250px] h-[250px] bg-[#EEF0F6] rounded-full pointer-events-none z-0 translate-x-1/3" />
-      <div className="absolute -bottom-12 left-0 w-[200px] h-[200px] bg-navy rounded-full pointer-events-none z-0 -translate-x-1/2" />
+      {/* Subtle Geometric Shapes - Reduced Size (hidden on mobile so they never cover the buttons/text) */}
+      <div className="absolute -top-12 right-0 w-[250px] h-[250px] bg-[#EEF0F6] rounded-full pointer-events-none z-0 translate-x-1/3 max-md:hidden" />
+      <div className="absolute -bottom-12 left-0 w-[200px] h-[200px] bg-navy rounded-full pointer-events-none z-0 -translate-x-1/2 max-md:hidden" />
 
       <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">

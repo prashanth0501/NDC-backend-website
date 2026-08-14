@@ -77,7 +77,7 @@ const SamashtiEditions = ({ data }: any) => {
                 {/* Image Container */}
                 <div className="relative w-full aspect-[3/4] bg-gradient-to-br from-[#0e2455] to-[#0a1a3f] overflow-hidden block">
                   <Image 
-                    src={edition?.imageUrl || "/images/placeholder.png"} 
+                    src={edition?.imageUrl || "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/samashti/1_e71340bb17_a2de769fda.png"} 
                     alt={edition?.title || "Edition"} 
                     fill 
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)]"

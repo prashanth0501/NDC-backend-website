@@ -202,7 +202,7 @@ export default function LifeAtNDC({ data }: any) {
               {/* Photo */}
               <div className="absolute inset-[7%] rounded-full overflow-hidden shadow-[0_30px_80px_rgba(14,36,85,0.25)] border-[6px] border-white bg-navy">
                 <img
-                  src={data?.image || (videos?.[0] ? `https://img.youtube.com/vi/${videos[0]}/hqdefault.jpg` : "https://img.youtube.com/vi/Md4YuxJ0s8Q/hqdefault.jpg")}
+                  src={videos?.[0] ? `https://img.youtube.com/vi/${videos[0]}/hqdefault.jpg` : "https://img.youtube.com/vi/Md4YuxJ0s8Q/hqdefault.jpg"}
                   alt="Campus life at Nagarjuna Degree College"
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
@@ -285,7 +285,7 @@ export default function LifeAtNDC({ data }: any) {
                     key={`${video}-${index}`}
                     onClick={() => playVideo(video)}
                     aria-label={`Play campus life video ${index + 1}`}
-                    className="group relative w-56 sm:w-64 flex-shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(14,36,85,0.14)]"
+                    className="group relative w-56 sm:w-64 flex-shrink-0 aspect-video md:aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(14,36,85,0.14)]"
                   >
                     <span className="absolute top-3 left-3 z-20 rounded-lg bg-navy px-2.5 py-1 text-[11px] font-bold text-white">
                       #{index + 1}

@@ -23,7 +23,7 @@ export default function BlogListClient({ blogsData, bannerSection }: { blogsData
         eyebrow={bannerSection?.eyebrow || "Insights & Updates"}
         title={bannerSection?.title || "BLOG"}
         subtitle={bannerSection?.subtitle || "Discover the latest news, ideas, and academic insights from Nagarjuna Degree College."}
-        image={bannerSection?.image || "/images/blog/Rectangle_174_8969614918.png"}
+        image={bannerSection?.image || "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/blog/Rectangle_174_8969614918.png"}
       />
 
       {/* Background Graphic: Giant Navy Circle with Orange Border */}

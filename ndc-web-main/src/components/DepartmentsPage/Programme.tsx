@@ -55,7 +55,7 @@ const Programme = ({ data }: any) => {
         <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-start">
           
           {/* Sidebar */}
-          <div className="w-full lg:w-[280px] flex-shrink-0 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 sticky top-24">
+          <div className="w-full lg:w-[280px] flex-shrink-0 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 lg:sticky lg:top-24">
             <h3 className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-4 px-2">
               Browse By Level
             </h3>

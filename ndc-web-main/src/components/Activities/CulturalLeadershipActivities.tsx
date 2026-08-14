@@ -72,7 +72,7 @@ const CulturalLeadershipActivities = ({ data }: any) => {
   })
 
   return (
-    <div className="relative mb-24 rounded-[32px] border border-card-border bg-white shadow-[0_20px_60px_rgba(14,36,85,0.05)] p-6 sm:p-10 lg:p-14 overflow-hidden font-sans">
+    <div className="relative mb-12 md:mb-24 rounded-[32px] border border-card-border bg-white shadow-[0_20px_60px_rgba(14,36,85,0.05)] p-5 sm:p-10 lg:p-14 overflow-hidden font-sans">
       {/* Decorative dot grid, top-right */}
       <div className="absolute top-6 right-8 opacity-50 pointer-events-none hidden md:block">
         <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
@@ -133,7 +133,7 @@ const CulturalLeadershipActivities = ({ data }: any) => {
               const iconBg = isVision ? "bg-chip-bg border-orange-100" : "bg-navy/5 border-navy/10";
 
               return (
-                <div key={idx} className={`bg-white rounded-[24px] p-8 lg:p-10 border-l-[6px] ${borderColor} border-y border-r border-card-border shadow-[0_10px_40px_rgba(0,0,0,0.03)] relative overflow-hidden flex items-start gap-6 group hover:-translate-y-1 transition-transform duration-300`}>
+                <div key={idx} className={`bg-white rounded-[24px] p-6 lg:p-10 border-l-[6px] ${borderColor} border-y border-r border-card-border shadow-[0_10px_40px_rgba(0,0,0,0.03)] relative overflow-hidden flex items-start gap-4 lg:gap-6 group hover:-translate-y-1 transition-transform duration-300`}>
                   <div className="absolute top-4 right-8 text-gray-50 opacity-60 pointer-events-none group-hover:scale-110 transition-transform duration-500">
                      <Quote size={120} fill="currentColor" />
                   </div>
@@ -170,7 +170,7 @@ const CulturalLeadershipActivities = ({ data }: any) => {
             <div className="absolute -top-[3px] left-6 right-6 h-[3px] rounded-full bg-gradient-to-r from-orange to-[#3270fc] z-10" />
             <div className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-navy rotate-45 rounded-[3px] z-20" />
 
-            <div className="relative bg-[#FAFBFD] rounded-[28px] border border-card-border shadow-[0_20px_50px_rgba(14,36,85,0.05)] p-8 md:p-10 lg:p-12 overflow-hidden">
+            <div className="relative bg-[#FAFBFD] rounded-[28px] border border-card-border shadow-[0_20px_50px_rgba(14,36,85,0.05)] p-5 md:p-10 lg:p-12 overflow-hidden">
               {/* Faint background dots */}
               <div className="absolute top-0 right-0 opacity-20 pointer-events-none">
                 <svg width="150" height="150" xmlns="http://www.w3.org/2000/svg">

@@ -29,6 +29,10 @@ module.exports = [
   { model: "DepartmentResearch", file: "department/data.json", endpointKey: "department-researches" },
   { model: "SyllabusDetail", file: "department/data.json", endpointKey: "syllabus-details" },
   { model: "DepartmentFacultyMember", file: "department/data.json", endpointKey: "department-faculty-member" },
+  // Per-programme department hero banners — previously hardcoded in the web
+  // frontend (src/app/Data/DepartmentBanners.ts), now seeded from the export
+  // so the site depends on the backend only.
+  { model: "DepartmentBanner", file: "department/data.json", endpointKey: "department-banners" },
 
   { model: "Gallery", file: "gallery/data.json", endpointKey: "gallery" },
   { model: "Iic", file: "iic/data.json", endpointKey: "iic" },

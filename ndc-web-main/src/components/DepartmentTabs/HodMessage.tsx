@@ -66,7 +66,7 @@ const HodMessage = ({ haveContentCheck }: any) => {
               whileHover={{ scale: 1.05, rotate: 2 }}
             >
               <img
-                src={hodImage || "/images/shared/hod-placeholder.png"}
+                src={hodImage || "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/shared/hod-placeholder.png"}
                 alt={hodName}
                 className="w-full h-full object-cover object-top"
               />

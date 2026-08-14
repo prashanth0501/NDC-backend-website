@@ -4,7 +4,6 @@
 // import Image from "next/image";
 // import { useRouter } from "next/navigation";
 
-// import { HomePageContent } from "@/app/Data/HomePageContent";
 // const {title, subTitle, description, buttonText, image} = HomePageContent.AboutNcetSection;
 
 // const AboutNCET = () => {

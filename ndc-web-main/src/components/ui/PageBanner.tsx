@@ -47,11 +47,13 @@ export default function PageBanner({
 
   return (
     <div
-      className={`relative overflow-hidden ${tall ? "min-h-[480px] flex items-center" : ""} py-[90px] sm:py-[120px] pb-[50px] sm:pb-[20px] ${className}`}
+      className={`relative overflow-hidden hide-banner-bg-mobile ${tall ? "min-h-[480px] flex items-center" : ""} py-[90px] sm:py-[120px] pb-[50px] sm:pb-[20px] ${className}`}
       style={{
         background: image ? withPhoto(image) : gradientOnly,
         backgroundSize: image ? "cover" : undefined,
         backgroundPosition: image ? "right center" : undefined,
+        // Navy fallback keeps the banner visible on mobile where the photo/gradient is hidden
+        backgroundColor: "#0e2455",
       }}
     >
       <span className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-orange to-transparent" />
