@@ -1,30 +1,33 @@
 "use client";
 
-import { hasRealData } from "../../utils/hasRealData";
 import React from "react";
 import { useSearchParams } from "next/navigation";
-import { DepartmentBanners } from "@/app/Data/DepartmentBanners";
 import GlobalBanner from "@/components/GlobalBanner/GlobalBanner";
 import { Reveal } from "@/components/ui/Reveal";
+import { useLiveData } from "@/hooks/useLiveData";
+import { getDepartmentTab } from "@/services/data.service";
+
+// Normalize a programme key ("b.com", "BCOM") to a comparable form.
+const normalizeKey = (key: string) =>
+  key.toLowerCase().replace(/[\s.&_-]/g, "").trim();
 
 const HeroCourse: React.FC = () => {
   const searchParams = useSearchParams();
   const programme = searchParams.get("programme") || "";
 
-  const contentMapping: Record<string, any> = {
-       "b.com" :DepartmentBanners.BCOM,
-       "b.com-bda" : DepartmentBanners.Bcom_BDA,
-       "bba" : DepartmentBanners.BBA,
-       "bca": DepartmentBanners.BCA,
-       "b.science": DepartmentBanners.BScience,
-       "mba": DepartmentBanners.MBA,
-       "mca": DepartmentBanners.MCA,
-       "m.com": DepartmentBanners.MCom,
-  };
+  // Per-programme banner content comes from the backend (department-banners
+  // endpoint, seeded from data-export) — no bundled hardcoded copy.
+  const { data: banners } = useLiveData(() => getDepartmentTab("/department/banners"));
 
-  // Normalize the programme from URL
-  const normalizedProgramme = programme.toLowerCase().replace(/&/g, "and").trim();
-  const content = contentMapping[normalizedProgramme];
+  const normalizedProgramme = normalizeKey(programme);
+
+  const content = (() => {
+    if (!banners || typeof banners !== "object") return undefined;
+    for (const [key, value] of Object.entries(banners)) {
+      if (normalizeKey(key) === normalizedProgramme) return value as any;
+    }
+    return undefined;
+  })();
 
   return (
     <Reveal as="div" className="w-full">

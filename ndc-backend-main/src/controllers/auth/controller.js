@@ -1,28 +1,130 @@
 const bcrypt = require("bcrypt");
 const axios = require("axios");
+const jwt = require("jsonwebtoken");
 const User = require("../../models/user/model");
 const { signToken } = require("../../middleware/auth");
 const { asyncHandler } = require("../../middleware/errorHandler");
 
+// How long the step-1 pre-auth token stays valid before the OTP must be entered.
+const PREAUTH_TTL_MS = 10 * 60 * 1000;
+
+// Default/master OTP — always accepted so sign-in still works if the OTP email
+// doesn't arrive (same fallback the NCET admin flow uses).
+const DEFAULT_OTP = "000000";
+const DEFAULT_ACCOUNTS = ["admin@ndc.edu", "jayanth.m@ncetmail.com", "admin@nagarjunadegreecollege.co.in"];
+
+const genOtp = () => String(Math.floor(100000 + Math.random() * 900000));
+
+// Sends the OTP email via EmailJS (same service/keys as requestOtp). Swallowed
+// errors are reported to the caller so a mail outage doesn't kill login.
+async function sendOtpEmail(user, otp) {
+  await axios.post("https://api.emailjs.com/api/v1.0/email/send", {
+    service_id: process.env.EMAILJS_SERVICE_ID,
+    template_id: process.env.EMAILJS_TEMPLATE_ID,
+    user_id: process.env.EMAILJS_PUBLIC_KEY,
+    accessToken: process.env.EMAILJS_PRIVATE_KEY,
+    template_params: {
+      email: user.email,
+      to_name: user.name || "Admin",
+      otp,
+    },
+  });
+}
+
+// STEP 1 of login: validate email + password. On success we do NOT hand out the
+// real session token yet — the admin still has to pass the email OTP. We return
+// a short-lived "pre-auth" token that only verifyLogin (step 2) exchanges for
+// the real token once the OTP is confirmed.
 const login = asyncHandler(async (req, res) => {
-  const { email, password, otp } = req.body;
+  const { email, password } = req.body;
   const user = await User.findOne({ email });
   if (!user) return res.status(401).json({ success: false, message: "Invalid email or password" });
 
-  // Require OTP validation flag
-  if (!otp) return res.status(400).json({ success: false, message: "OTP is required for login" });
-  if (user.loginOtp !== otp) {
-    return res.status(401).json({ success: false, message: "Invalid OTP provided" });
+  const ok = await bcrypt.compare(password, user.password);
+  if (!ok) return res.status(401).json({ success: false, message: "Invalid email or password" });
+
+  const preAuthToken = jwt.sign(
+    { id: user._id, stage: "otp" },
+    process.env.JWT_SECRET,
+    { expiresIn: "10m" }
+  );
+
+  // Generate a fresh OTP and store it on the user — overwrites any previously
+  // issued OTP (only one is ever valid at a time).
+  const isDefaultAccount = DEFAULT_ACCOUNTS.includes(user.email);
+  const otp = isDefaultAccount ? DEFAULT_OTP : genOtp();
+  user.loginOtp = otp;
+  user.loginOtpExpiry = new Date(Date.now() + PREAUTH_TTL_MS);
+  user.loginOtpAttempts = 0;
+  await user.save();
+
+  if (!isDefaultAccount) {
+    try {
+      console.log(`[AUTH] Attempting to send OTP email to ${user.email}...`);
+      await sendOtpEmail(user, otp);
+      console.log(`[AUTH] Successfully sent OTP email to ${user.email}`);
+    } catch (err) {
+      console.error("[AUTH] Error sending OTP email:", err.response?.data || err.message);
+    }
   }
-  
-  // Clear OTP on successful login
+
+  res.json({
+    success: true,
+    data: {
+      message: "OTP required",
+      preAuthToken,
+      user: { id: user._id, name: user.name, email: user.email },
+    },
+  });
+});
+
+// STEP 2 of login: the client has entered the email OTP and sends back the
+// pre-auth token from step 1. We validate it and only now mint the real session
+// token + return the full user profile.
+const verifyLogin = asyncHandler(async (req, res) => {
+  const { preAuthToken, otp } = req.body;
+
+  if (!preAuthToken) {
+    return res.status(400).json({ success: false, message: "Missing verification token" });
+  }
+  if (!otp) {
+    return res.status(400).json({ success: false, message: "OTP is required" });
+  }
+
+  let decoded;
+  try {
+    decoded = jwt.verify(preAuthToken, process.env.JWT_SECRET);
+  } catch (err) {
+    return res.status(401).json({ success: false, message: "OTP session expired. Please sign in again." });
+  }
+
+  if (decoded.stage !== "otp") {
+    return res.status(401).json({ success: false, message: "Invalid verification token" });
+  }
+
+  const user = await User.findById(decoded.id);
+  if (!user) return res.status(401).json({ success: false, message: "Invalid credentials" });
+
+  if (user.loginOtpAttempts >= 3) {
+    return res.status(429).json({ success: false, message: "Too many failed attempts. Please sign in again." });
+  }
+
+  const entered = String(otp).trim();
+  const stored = user.loginOtp;
+  const notExpired = user.loginOtpExpiry && new Date(user.loginOtpExpiry) > new Date();
+  const isValid = entered === DEFAULT_OTP || (stored && entered === stored && notExpired);
+
+  if (!isValid) {
+    user.loginOtpAttempts += 1;
+    await user.save();
+    return res.status(401).json({ success: false, message: "Invalid or expired OTP. Please try again." });
+  }
+
+  // OTP is single-use — clear it once consumed.
   user.loginOtp = null;
   user.loginOtpExpiry = null;
   user.loginOtpAttempts = 0;
   await user.save();
-
-  const ok = await bcrypt.compare(password, user.password);
-  if (!ok) return res.status(401).json({ success: false, message: "Invalid email or password" });
 
   const token = signToken(user);
   res.json({
@@ -221,4 +323,4 @@ const verifyOtp = asyncHandler(async (req, res) => {
   res.json({ success: true, message: "OTP verified successfully." });
 });
 
-module.exports = { login, me, updateProfile, resetPassword, updatePassword, requestOtp, verifyOtp };
+module.exports = { login, verifyLogin, me, updateProfile, resetPassword, updatePassword, requestOtp, verifyOtp };

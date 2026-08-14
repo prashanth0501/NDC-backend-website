@@ -7,7 +7,12 @@ import { API_ROUTES } from "./route";
 // unwrapped `{ success, data }` body (http.common's interceptor did that);
 // callers read `.data` for the actual content.
 
+// Two-step login (NCET-style): `login` validates credentials and returns a
+// short-lived pre-auth token + OTP; `verifyLogin` exchanges the OTP for the
+// real session token.
 export const login = (email: string, password: string) => postRequest(API_ROUTES.AUTH.LOGIN, { email, password });
+export const verifyLogin = (preAuthToken: string, otp: string) =>
+  postRequest(API_ROUTES.AUTH.VERIFY_LOGIN, { preAuthToken, otp });
 export const getMe = () => getRequest(API_ROUTES.AUTH.ME);
 export const updateProfile = (data: any) => putRequest(API_ROUTES.AUTH.UPDATE_PROFILE, data);
 

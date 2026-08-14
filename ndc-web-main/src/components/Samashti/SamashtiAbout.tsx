@@ -3,6 +3,8 @@ import React from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 
+const ASSET_BASE = "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com";
+
 const StatIcon1 = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[22px] h-[22px]">
     <path d="m12 2 9 5-9 5-9-5 9-5Z" />
@@ -33,14 +35,14 @@ const SamashtiAbout = ({ data }: any) => {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid lg:grid-cols-[0.82fr_1.18fr] gap-12 lg:gap-12 items-center">
           
-          <Reveal className="relative group w-full flex justify-center" delay={0.1}>
+          <Reveal className="relative group w-full flex justify-center overflow-hidden" delay={0.1}>
             {/* The tilted accent rectangle sitting behind */}
             <div className="absolute top-1/2 left-1/2 w-[min(430px,88%)] h-[90%] -translate-x-1/2 -translate-y-1/2 rotate-[8deg] bg-gradient-to-br from-[#3270fc1a] to-[#f6872a1a] border-[1.5px] border-[#3270fc33] rounded-[22px] transition-transform duration-[550ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:rotate-0 z-0" />
             
             {/* The actual image container */}
             <div className="relative z-10 w-full max-w-[420px] mx-auto p-[30px] rounded-[20px] overflow-hidden border border-[#eef1f6] bg-[radial-gradient(120%_100%_at_50%_0%,#e9f0fb_0%,#f8fafc_70%)] shadow-[0_24px_50px_rgba(14,36,85,0.16)] -rotate-[8deg] transition-transform duration-[550ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:rotate-0 flex items-center justify-center aspect-square">
                <div className="relative w-[92%] h-full max-h-[380px] drop-shadow-[0_18px_32px_rgba(14,36,85,0.22)]">
-                 <Image src="/images/samashti/10_b3f02c0b3c_5c17976750.png" alt="Nagarjuna Samashti magazine cover" fill className="object-contain" />
+                 <Image src={`${ASSET_BASE}/images/samashti/10_b3f02c0b3c_5c17976750.png`} alt="Nagarjuna Samashti magazine cover" fill className="object-contain" />
                </div>
             </div>
           </Reveal>

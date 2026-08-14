@@ -1,95 +1,368 @@
-# NDC Website
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="NDC-SITE animated hero" />
+</p>
 
-Official website for **Nagarjuna Degree College (NDC)** — a full-stack web application consisting of a Next.js frontend and a Strapi-powered content backend.
+<div align="center">
 
+# 🎓 NDC-SITE
 
+### Nagarjuna Degree College — Official Website Platform
 
-## 📖 Overview
+_A premium, content-driven institutional website built with **Next.js**, powered by an **Express + MongoDB** API with **seeding**, and managed through a dedicated **React Admin Panel** — every page beautifully designed in the NCET/NDC design language._
 
-This repository contains the complete source code for the NDC Website project, composed of two independent applications:
- 
-| Project | Description |
-|---|---|
-| `ndc-web-main` | Next.js (App Router) frontend that renders all public-facing pages |
+</div>
 
+<div align="center">
 
-The frontend currently reads all content from static JSON files checked into `ndc-web-main/data-export/` rather than fetching from the CMS at request time. Content edited in the Strapi admin panel will not appear on the live site until the JSON export is regenerated and the frontend is rebuilt/redeployed. See [`DEVELOPER.md`](./DEVELOPER.md) for the full breakdown of pages, the CMS → static-JSON migration, and the shared `GlobalBanner` / `ui/` design system.
+![Version](https://img.shields.io/badge/version-1.0.0-0e2455?style=for-the-badge&logo=github&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-E65BF0?style=for-the-badge&logo=framer&logoColor=white)
+![Swiper](https://img.shields.io/badge/Swiper-11-6332F6?style=for-the-badge&logo=swiper&logoColor=white)
 
-## ✨ Features
+</div>
 
-- 40+ page routes covering Home, About, Admissions, Alumni, Departments, Activities, Research, Library, Gallery, Blog, and more
-- Shared design system (Button, Card, PageBanner, SectionHeading, Reveal, etc.) for a consistent look across pages
-- Unified `GlobalBanner` component used across all major sections
-- Live Contact Us and Apply Now forms that submit directly to the CMS
-- Fully statically prerendered pages for fast performance, sourced from a versioned JSON export
-- Responsive, animated UI built with Framer Motion and a shared navy/orange visual language
+<p align="center">
+  <img src="assets/waveform.svg" width="340" height="90" alt="Animated equalizer" />
+</p>
 
-## 🛠️ Tech Stack
+---
 
-**Frontend (`ndc-web-main`)**
-- Next.js 15 / React 19
-- Tailwind CSS & Emotion
-- Mantine, Framer Motion, Lucide React, Tabler Icons, FontAwesome
-- React Hook Form
-- Vercel Analytics & Speed Insights
+## 📖 Table of Contents
 
+<p align="center">
+  <img src="assets/toc.svg" width="100%" alt="Animated README navigation visual" />
+</p>
 
+<div align="center">
 
-## 📁 Repository Structure
+| | |
+| --- | --- |
+| [✨ About The Project](#-about-the-project) · [🏗️ Architecture](#️-architecture) | [🧱 Tech Stack](#-tech-stack) · [📁 Project Structure](#-project-structure) |
+| [🚀 Getting Started](#-getting-started) · [🔐 Environment Variables](#-environment-variables) | [🗄️ Data Architecture](#️-data-architecture) · [🎨 Design System](#-design-system) |
+| [📄 Pages & Routes](#-pages--routes) · [🧰 Available Scripts](#-available-scripts) | [👨‍💻 Developer Notes](#-developer-notes) · [🤝 Contributing](#-contributing) |
 
-    NDC-WEBSITE/
- 
-    ├── ndc-web-main/      # Next.js frontend (public website)
-    │   └── data-export/   # Static JSON snapshot of CMS content
-    ├── DEVELOPER.md       # In-depth developer notes and migration history
-    └── README.md
+</div>
+
+---
+
+## ✨ About The Project
+
+<p align="center">
+  <img src="assets/overview.svg" width="100%" alt="Animated project overview visual" />
+</p>
+
+**NDC-SITE** is the complete digital ecosystem for **Nagarjuna Degree College**, Bengaluru — a three-part platform:
+
+<div align="center">
+
+| Layer | What it does | Port |
+| --- | --- | --- |
+| 🌐 **Public Website** | The student-facing **Next.js 15** site — 40+ pages with animations, image galleries, PDF document libraries, blogs and contact flows. | `3000` |
+| ⚙️ **API Backend** | **Express + MongoDB** REST API that mirrors the content collections, seeds the database from JSON, and powers both the website and the admin panel. | `5001` |
+| 🛠️ **Admin Panel** | A **React/Vite** dashboard for managing content, users, blogs and submissions with a polished UI. | `5173` |
+
+</div>
+
+> 💡 **Design philosophy:** the UI is pixel-matched to the **NCET** and **NCMS** college websites — same typography, same spacing, same navy `#0e2455` + orange `#F6872A` identity, same micro-interactions — but with **NDC content** throughout.
+
+### Key Features
+
+<p align="center">
+  <img src="assets/features.svg" width="100%" alt="Animated key features visual" />
+</p>
+
+<div align="center">
+
+| | | |
+| --- | --- | --- |
+| <img src="assets/loader-orbit.svg" width="56" height="56" alt="orbit loader" /> | **🌐 Website Highlights**<br/>40+ responsive pages · department hubs with tabbed About / HOD / Vision & Mission / PEOs / Syllabus / Faculty · premium Framer Motion animations · Swiper carousels · graceful JSON fallback so the site *never* shows a blank page. | <img src="assets/loader-orbit.svg" width="56" height="56" alt="orbit loader" /> |
+| <img src="assets/loader-pulse.svg" width="56" height="56" alt="pulse loader" /> | **⚙️ Backend Highlights**<br/>Express + Mongoose API with JWT authentication, role-based routes, `multer` uploads and `express-validator` · one-command JSON seeding (`npm run seed`). | <img src="assets/loader-pulse.svg" width="56" height="56" alt="pulse loader" /> |
+| <img src="assets/loader-3d.svg" width="56" height="56" alt="3d loader" /> | **🛠️ Admin Panel Highlights**<br/>Tab-based layouts · generic JSON-driven content editor with per-page read/write grants · SweetAlert2 + toast UX. | <img src="assets/loader-3d.svg" width="56" height="56" alt="3d loader" /> |
+
+</div>
+
+---
+
+## 🏗️ Architecture
+
+### Animated Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg?v=2" width="100%" alt="Animated NDC architecture diagram with high-contrast text" />
+</p>
+
+### Original Architecture
+
+```
+ Admin (Vite · :5173) ──JWT/save──▶ API (Express · :5001) ◀──live fetch── Web (Next.js · :3000)
+        ▲                              │       ▲                             │
+        └────────────load──────────────┘       └──read/write──▶ MongoDB      │
+                                                                             │
+                                              data-export/*.json ◀──fallback─┘
+```
+
+```mermaid
+flowchart LR
+    subgraph Admin["🛠️ Admin Panel (Vite · :5173)"]
+        A[Content Editors<br/>Users · Blogs · Submissions]
+    end
+
+    subgraph API["⚙️ API Backend (Express + MongoDB)"]
+        B[Express REST API<br/>JWT Auth · Multer · Validators]
+        B --> MDB[(MongoDB)]
+        B --> SEED[Seed Scripts<br/>JSON → Database]
+    end
+
+    subgraph Web["🌐 Public Website (Next.js 15 · :3000)"]
+        W[Server + Client Components]
+        W --> JSON[(data-export/*.json<br/>Static fallback)]
+    end
+
+    A --> B
+    B --> W
+    W -. live fetch .-> B
+    W -. offline fallback .-> JSON
+```
+
+---
+
+## 🧱 Tech Stack
+
+<p align="center">
+  <img src="assets/bars.svg" width="440" height="320" alt="NDC tech stack loading bars" />
+</p>
+
+<div align="center">
+
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| **Frontend** | [Next.js 15](https://nextjs.org) · React 19 · TypeScript 5 | App Router, Server/Client components, SSR + hydration |
+| **Styling** | Tailwind CSS v4 · Emotion · Mantine | Utility-first styling, custom design-system, UI primitives |
+| **Motion** | Framer Motion 12 · Swiper 11 | Scroll reveals, count-ups, carousels, micro-interactions |
+| **Icons** | lucide-react · react-icons · Font Awesome · Tabler | Consistent iconography across every page |
+| **Forms** | react-hook-form | Contact & apply-now forms with validation |
+| **API** | Express 4 · Mongoose 7 · MongoDB · JWT | REST API, auth, uploads, seeding |
+| **Admin** | React 19 · Vite · Chakra UI | Admin dashboard on port `5173` |
+
+</div>
+
+---
+
+## 📁 Project Structure
+
+<p align="center">
+  <img src="assets/structure.svg" width="100%" alt="Animated monorepo project structure visual" />
+</p>
+
+```
+ndc-new/
+├── 📄 README.md                      ← you are here
+├── 📄 DEVELOPER.md                   ← developer notes & architecture history
+├── 🎞️ assets/                        ← animated SVG loaders, hero & architecture
+│
+├── 🌐 ndc-web-main/                  # Public website (Next.js 15)
+│   ├── src/
+│   │   ├── app/                      # App Router pages (40+ routes)
+│   │   ├── components/               # Reusable UI (Header, Footer, GlobalBanner, …)
+│   │   ├── data-export/              # Bundled static JSON fallbacks
+│   └── public/                       # Images, PDFs, uploads
+│
+├── ⚙️ ndc-backend-main/              # API backend (Express + MongoDB)
+│   ├── app.js                        # Express bootstrap
+│   ├── src/                          # Controllers, models, routes
+│   └── seed/                         # runSeed.js
+│
+└── 🛠️ ndc-admin-main/                # Admin panel (Vite · :5173)
+    └── src/                          # Dashboard, editors, auth
+```
+
+---
 
 ## 🚀 Getting Started
 
-**Prerequisites:** Node.js v18+
+<p align="center">
+  <img src="assets/setup.svg" width="100%" alt="Animated getting started setup flow" />
+</p>
 
+> **Prerequisites:** Node.js ≥ 18, npm ≥ 6, MongoDB running locally.
 
-**Frontend (Web)**
-```bash
-cd ndc-web-main
-npm install
-npm run dev
+<div align="center">
+
+| | | |
+| --- | --- | --- |
+| <img src="assets/loader-3d.svg" width="48" height="48" alt="3d loader" /> | **1 · Public Website**<br/><code>cd ndc-web-main && npm install && npm run dev</code><br/>→ `http://localhost:3000` | Works out of the box |
+| <img src="assets/loader-orbit.svg" width="48" height="48" alt="orbit loader" /> | **2 · API Backend**<br/><code>cd ndc-backend-main && npm install && npm run seed && npm run dev</code><br/>→ `http://localhost:5001` | Seeds every collection from JSON |
+| <img src="assets/loader-pulse.svg" width="48" height="48" alt="pulse loader" /> | **3 · Admin Panel**<br/><code>cd ndc-admin-main && npm install && npm run dev</code><br/>→ `http://localhost:5173` | Content editor dashboard |
+
+</div>
+
+---
+
+## 🔐 Environment Variables
+
+<p align="center">
+  <img src="assets/env.svg" width="100%" alt="Animated environment variable map" />
+</p>
+
+### `ndc-backend-main/.env`
+
+| Variable | Description |
+| --- | --- |
+| `PORT` | API port (default `5001`) |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Token signing secret |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Default admin credentials |
+| `FRONTEND_ORIGINS` | Comma-separated CORS origins |
+
+### `ndc-admin-main/.env`
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | Live backend base URL | `http://localhost:5001/api` |
+| `VITE_FRONTEND_URL` | Frontend URL | `http://localhost:3000` |
+
+---
+
+## 🗄️ Data Architecture
+
+<p align="center">
+  <img src="assets/data-pipeline.svg" width="100%" alt="Animated live data and JSON fallback pipeline" />
+</p>
+
+The website is **resilient by design**:
+
+```
+Component
+   │
+   ├── 🟢 Live API reachable  →  useLiveData() fetches fresh content from the backend
+   │
+   └── 🔴 API offline         →  falls back to bundled static JSON (data-export/*.json)
+                                   →  pages still render with full content & media
 ```
 
-## 📝 Updating Content
+- Every page component consumes a typed data layer with the `useLiveData` hook — renders the bundled JSON instantly, then swaps in live data when the backend responds.
+- Media (images/PDFs) is served from `/public` locally; the same paths map to backend uploads.
+- This means the site **never shows a blank page**, even with the backend fully disconnected.
 
-Because the frontend reads from a static export rather than the live CMS, publishing content changes requires editing content in Strapi, regenerating the JSON export in `ndc-web-main/data-export/`, and rebuilding/redeploying the frontend. There is currently no automated refresh pipeline for this.
+---
 
-## 📄 Documentation
+## 🎨 Design System
 
-For a detailed history of architecture decisions and the UI redesign, see [`DEVELOPER.md`](./DEVELOPER.md).
+<p align="center">
+  <img src="assets/design-system.svg" width="100%" alt="Animated NDC design system visual" />
+</p>
 
-## 👥 Maintainers
+<div align="center">
 
-Maintained by Jayanth and contributors.
+| Token | Value | Usage |
+| --- | --- | --- |
+| 🎨 **Navy** | `#0e2455` | Headings, buttons, banners, footer |
+| 🎨 **Orange** | `#F6872A` | Accents, CTAs, highlights, badges |
+| 🔤 **Typography** | Poppins / system stack | Consistent across all pages (matching NCET/NCMS) |
+| ✨ **Motion** | Framer Motion + CSS keyframes | Scroll reveals, count-ups, floating icons, pulse rings, image shimmers, hover lifts |
+| 📐 **Radius** | 12–32 px | Cards, buttons, banners |
+| ♿ **Accessibility** | `prefers-reduced-motion` | All animations gracefully disabled for users who prefer it |
 
-## 📝 Latest Changes
+</div>
 
-**Refactor Admin Pages to Use EditorLayout and Tab Navigation**
+<p align="center">
+  <img src="assets/loader-3d.svg" width="110" height="110" alt="3d loader" />
+  <img src="assets/loader-pulse.svg" width="110" height="110" alt="pulse loader" />
+  <img src="assets/loader-orbit.svg" width="110" height="110" alt="orbit loader" />
+</p>
 
-This commit introduces a major UI consistency update across the admin panel, transitioning multiple page editors from stacked or collapsible sections to a unified tab-based layout.
+---
 
-Key changes include:
-- Introduced `EditorLayout` and `TabCardSpec` across all major content editing pages.
-- Replaced the legacy `CollapsibleSection` and vertically stacked `Panel` UI with a cleaner, horizontal tab-based navigation system (`tabKey` state).
-- Standardized the use of `SectionHead` inside individual tab panels for better context and consistent aesthetics.
-- Updated `PageEditor.tsx` (the generic editor) to use `EditorLayout`.
-- Refactored specific, custom page editors to use tabs instead of stacked panels:
-  - `AboutNdcPage.tsx`: Divided into Banner, Overview, Vision/Mission, Quality Policy, Milestones, and Affiliation sections.
-  - `ActivitiesOverviewPage.tsx`: Separated Banner and Activity Cells sections.
-  - `ActivityCellDetailPage.tsx`: Tabulated Banner, About/Overview, Faculty, Objectives, Activities list, and Gallery.
-  - `AdmissionsPage.tsx`: Organized into Banner, How to Apply, and Eligibility tabs.
-  - `AlumniPage.tsx`: Split into Banner, President's Message, Office Bearers, and Notable Alumni tabs.
-  - `DepartmentsOverviewPage.tsx`: Separated into Banner and Departments list tabs.
-  - `IicPage.tsx`: Resolved a parsing error in the JSX fragment structure and migrated to the tabbed layout.
-  - `IqacPage.tsx`: Broken into Banner, About IQAC, Objectives, Functions, and Committee tabs.
-  - `LibraryPage.tsx`: Categorized into Banner, About, Objectives, Advisory Committee, Sections, and E-Resources tabs.
-  - `SamasthiPage.tsx`: Restructured into Banner, About, Features, Testimonials, Guidelines, and Useful Links tabs.
-  - `SportsPage.tsx`: Organized into Banner, Vision/Mission, Director's Message, and Gallery tabs.
+## 📄 Pages & Routes
 
-This structural refactor greatly improves usability for administrators by reducing vertical scrolling on content-heavy pages and ensuring a more predictable, modern editing experience that aligns with our shared design system.
+<p align="center">
+  <img src="assets/routes.svg" width="100%" alt="Animated pages and routes map" />
+</p>
+
+| Route | Page |
+| --- | --- |
+| `/` | Home (hero, stats, about, accreditations, recruiters…) |
+| `/about-ndc` | About NDC |
+| `/departments` · `/department/[id]` | Departments + per-department details |
+| `/blog` · `/blog/[id]` | Blog listing + article detail |
+| `/events` · `/gallery` | Events & photo gallery |
+| `/iic` | Institution's Innovation Council |
+| `/iqac` | Internal Quality Assurance Cell |
+| `/placements` | Placements, recruiters, activities |
+| `/samashti` | Samashti (annual magazine) |
+| `/student-center` | Student center, policies, progression |
+| `/contact-us` · `/apply-now` | Contact & admissions forms |
+| `/mandatory-disclosure` · `/audit-reports` | Compliance documents |
+| `/anti-ragging` | Anti-ragging policy |
+
+---
+
+## 🧰 Available Scripts
+
+<p align="center">
+  <img src="assets/scripts.svg" width="100%" alt="Animated available scripts workflow" />
+</p>
+
+| Project | Command | Action |
+| --- | --- | --- |
+| `ndc-web-main` | `npm run dev` | Start Next.js dev server (`:3000`) |
+| `ndc-web-main` | `npm run build` / `npm start` | Production build & serve |
+| `ndc-web-main` | `npm run lint` | Run ESLint |
+| `ndc-backend-main` | `npm run seed` | Seed MongoDB from JSON |
+| `ndc-backend-main` | `npm run dev` | Start Express API (`:5001`) |
+| `ndc-admin-main` | `npm run dev` | Start admin panel (`:5173`) |
+
+---
+
+## 👨‍💻 Developer Notes
+
+<p align="center">
+  <img src="assets/developer.svg" width="100%" alt="Animated developer notes visual" />
+</p>
+
+Built and maintained by **Jayanth** — see [`DEVELOPER.md`](DEVELOPER.md) for the full developer notes, architecture history, and redesign details.
+
+---
+
+## 🤝 Contributing
+
+<p align="center">
+  <img src="assets/contributing.svg" width="100%" alt="Animated contribution workflow visual" />
+</p>
+
+Contributions make this project better! To contribute:
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch — `git checkout -b feat/amazing-feature`
+3. 💾 Commit your changes — `git commit -m 'feat: add amazing feature'`
+4. 📤 Push — `git push origin feat/amazing-feature`
+5. 🔀 Open a Pull Request
+
+Please keep the design language consistent (navy `#0e2455` / orange `#F6872A`) and respect the existing component conventions.
+
+---
+
+## 📜 License
+
+<p align="center">
+  <img src="assets/license.svg" width="100%" alt="Animated proprietary license visual" />
+</p>
+
+This project is proprietary and maintained for **Nagarjuna Degree College**. All content, branding and media belong to the college.
+
+---
+
+<div align="center">
+
+<img src="assets/footer.svg" width="100%" alt="NDC animated footer" />
+
+**Made with ❤️ for Nagarjuna Degree College, Bengaluru**
+
+_🚀 Powered by Next.js · Express · MongoDB · Vite — rendered with 100% SVG + SMIL, zero JavaScript_
+
+</div>

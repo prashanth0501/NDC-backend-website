@@ -30,7 +30,7 @@ const ResearchAwards = ({ data }: any) => {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2 md:gap-3 bg-white p-1.5 rounded-full shadow-sm border border-gray-100 shrink-0">
+          <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-2 sm:gap-3 bg-white p-1.5 rounded-2xl sm:rounded-full shadow-sm border border-gray-100 shrink-0">
             {sections.map((section: any) => (
               <button
                 key={section.TabName}
@@ -39,7 +39,7 @@ const ResearchAwards = ({ data }: any) => {
                   setActiveTab(section.TabName);
                   setVisibleCount(6); // Reset on tab switch
                 }}
-                className={`relative px-5 py-2.5 text-[14px] md:text-[15px] font-bold transition-all duration-300 rounded-full ${
+                className={`relative w-full sm:w-auto px-5 py-2.5 text-[14px] md:text-[15px] font-bold transition-all duration-300 rounded-full ${
                   activeTab === section.TabName
                     ? "bg-navy text-white shadow-md"
                     : "text-gray-500 hover:text-navy hover:bg-gray-50"
@@ -100,7 +100,7 @@ const ResearchAwards = ({ data }: any) => {
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                       </div>
-                      <p className="text-[14px] md:text-[15px] font-medium text-[#5f6368] leading-relaxed group-hover:text-navy transition-colors duration-300">
+                      <p className="text-left text-[14px] md:text-[15px] font-medium text-[#5f6368] leading-relaxed group-hover:text-navy transition-colors duration-300">
                         {item}
                       </p>
                     </motion.div>

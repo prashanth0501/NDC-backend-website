@@ -173,10 +173,10 @@ const Footer = () => {
             <div className="flex gap-3 md:flex-col">{socialRow(34)}</div>
           </div>
 
-          {/* Contact info */}
-          <div className="flex flex-col items-center gap-4 text-center md:w-64 md:shrink-0 md:items-start md:text-left">
+          {/* Contact info (left-aligned so the icons line up in a column on mobile too) */}
+          <div className="flex flex-col items-start gap-4 text-left md:w-64 md:shrink-0">
             {phones.length > 0 && (
-              <div className="flex items-start gap-3 justify-center md:justify-start">
+              <div className="flex items-start gap-3">
                 <span className={contactChipClass}>
                   <IconPhone size={16} />
                 </span>
@@ -197,7 +197,7 @@ const Footer = () => {
             )}
 
             {emails.length > 0 && (
-              <div className="flex items-start gap-3 justify-center md:justify-start">
+              <div className="flex items-start gap-3">
                 <span className={contactChipClass}>
                   <IconMail size={16} />
                 </span>
@@ -218,7 +218,7 @@ const Footer = () => {
             )}
 
             {footerData?.contactInfo?.address && (
-              <div className="flex items-start gap-3 justify-center md:justify-start">
+              <div className="flex items-start gap-3">
                 <span className={contactChipClass}>
                   <IconMapPin size={16} />
                 </span>
@@ -270,7 +270,7 @@ const Footer = () => {
       {/* Bottom bar */}
       <div className="relative border-t border-white/10 bg-black/[0.18] py-5">
         <div className="container mx-auto flex flex-col items-center justify-center gap-3 px-4 text-center text-xs text-white/60 md:flex-row md:justify-between md:px-10 md:text-sm lg:px-16">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-center gap-1.5 md:flex-row md:items-center md:gap-3">
             {footerData?.contactInfo?.logo && (
               <Image
                 src={footerData.contactInfo.logo}

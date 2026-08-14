@@ -48,7 +48,7 @@ export default function HomeHero({ data }: any) {
         <div className="relative h-[86vh] min-h-[560px] lg:h-[92vh] lg:min-h-[640px] lg:max-h-[880px] overflow-hidden bg-navy">
           <div
             key={index}
-            className="absolute inset-0 bg-cover bg-center md:scale-[1.08] md:animate-hero-zoom"
+            className="absolute inset-0 bg-cover bg-center md:scale-[1.08] md:animate-hero-zoom max-md:hidden"
             style={{ backgroundImage: `url(${slides[index]?.image})` }}
           />
           <div

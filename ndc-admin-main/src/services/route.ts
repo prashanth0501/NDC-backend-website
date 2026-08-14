@@ -4,6 +4,7 @@
 export const API_ROUTES = {
   AUTH: {
     LOGIN: "/auth/login",
+    VERIFY_LOGIN: "/auth/verify-login",
     ME: "/auth/me",
     UPDATE_PROFILE: "/auth/profile",
   },

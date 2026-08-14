@@ -8,7 +8,7 @@ export default function CulturalActivities({ data }: any) {
 
   return (
     <Reveal>
-      <div className="relative mb-20 md:mb-24 rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.06)] bg-white border border-gray-100 flex flex-col lg:flex-row min-h-[480px]">
+      <div className="relative mb-12 md:mb-24 rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.06)] bg-white border border-gray-100 flex flex-col lg:flex-row min-h-[480px]">
         
         {/* The solid orange background that peeks out to form the border */}
         <div className="absolute top-0 left-0 w-full lg:w-[48%] h-full bg-[#F6872A] hidden lg:block z-10" 
@@ -19,7 +19,7 @@ export default function CulturalActivities({ data }: any) {
              style={{ clipPath: "polygon(0 0, 100% 0, 75% 100%, 0 100%)" }}></div>
 
         {/* Left Content Container */}
-        <div className="relative w-full lg:w-[45%] p-10 md:p-12 lg:p-16 flex flex-col justify-center z-30 bg-[#1a3668] lg:bg-transparent">
+        <div className="relative w-full lg:w-[45%] p-6 md:p-12 lg:p-16 flex flex-col justify-center z-30 bg-[#1a3668] lg:bg-transparent">
            
            {/* Faint mask background SVG at the bottom right */}
            <div className="absolute bottom-10 right-16 opacity-10 hidden lg:block text-white">
@@ -41,7 +41,7 @@ export default function CulturalActivities({ data }: any) {
         </div>
 
         {/* Right Side - Flowchart */}
-        <div className="relative w-full lg:w-[55%] bg-white p-8 md:p-10 flex items-center justify-center min-h-[400px] z-0 overflow-hidden">
+        <div className="relative w-full lg:w-[55%] bg-white p-6 md:p-10 flex items-center justify-center min-h-[400px] z-0 overflow-hidden">
            {/* Dot Grid */}
            <div className="absolute inset-0 opacity-[0.35]">
               <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

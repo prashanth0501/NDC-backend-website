@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useMemo, type ReactNode } from "react";
-import { login as loginRequest } from "../services/data.service";
+import { login as loginRequest, verifyLogin as verifyLoginRequest } from "../services/data.service";
 
 type AdminUser = { 
   id: string; 
@@ -16,7 +16,8 @@ type AdminUser = {
 
 type AuthContextValue = {
   user: AdminUser | null;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<{ preAuthToken: string; user: { name?: string; email?: string } }>;
+  completeLogin: (preAuthToken: string, otp: string) => Promise<void>;
   logout: () => void;
   updateUser: (user: AdminUser) => void;
 };
@@ -32,8 +33,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
+      // STEP 1: validate credentials — returns { preAuthToken, user } and the
+      // backend emails the OTP. The real session token comes from completeLogin.
       async login(email, password) {
         const res = await loginRequest(email, password);
+        return res.data;
+      },
+      // STEP 2: exchange the OTP for the real session token.
+      async completeLogin(preAuthToken, otp) {
+        const res = await verifyLoginRequest(preAuthToken, otp);
         const { token, user: loggedInUser } = res.data;
         localStorage.setItem("ndc_admin_token", token);
         localStorage.setItem("ndc_admin_user", JSON.stringify(loggedInUser));

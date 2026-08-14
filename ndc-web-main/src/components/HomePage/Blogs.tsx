@@ -98,7 +98,7 @@ const Blogs = ({ articles }: { articles?: any[] | null } = {}) => {
                       {/* Top Image Box */}
                       <div className="relative w-full aspect-[4/3] bg-gray-100 overflow-hidden shrink-0">
                         <Image
-                          src={blog?.blogImage || "/images/default-blog.png"}
+                          src={blog?.blogImage || "https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/blog/Rectangle_174_8969614918.png"}
                           alt={blog?.title || "Blog Image"}
                           fill
                           className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -17,7 +17,7 @@ const Procedure = ({ data }: any) => {
 
           return (
             <RevealItem key={index}>
-              <div className="bg-[#0f1a30] rounded-[24px] border border-white/5 p-8 md:p-12 relative overflow-hidden mt-10 shadow-2xl">
+              <div className="bg-[#0f1a30] rounded-[24px] border border-white/5 p-6 md:p-12 relative overflow-hidden mt-10 shadow-2xl">
                 {/* Background Shapes and Glows */}
                 <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-[#F6872A]/5 rounded-full blur-[80px] pointer-events-none z-0"></div>
                 <div className="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] bg-blue-400/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
@@ -31,7 +31,7 @@ const Procedure = ({ data }: any) => {
                 </div>
                 
                 {/* Header */}
-                <div className="flex flex-col items-center justify-center text-center mb-16 relative z-10">
+                <div className="flex flex-col items-center justify-center text-center mb-10 md:mb-16 relative z-10">
                   <div className="flex items-center gap-4 mb-2">
                     <div className="w-12 h-[2px] bg-[#F6872A]"></div>
                     <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-wide">Procedure</h2>
@@ -113,7 +113,7 @@ const Procedure = ({ data }: any) => {
 
         return (
           <RevealItem key={index}>
-            <div className="bg-white rounded-[24px] border border-card-border shadow-[var(--shadow-card)] p-6 md:p-10 relative overflow-hidden group transition-all duration-300 hover:shadow-[var(--shadow-card-hover)] hover:border-orange/40">
+            <div className="bg-white rounded-[24px] border border-card-border shadow-[var(--shadow-card)] p-5 md:p-10 relative overflow-hidden group transition-all duration-300 hover:shadow-[var(--shadow-card-hover)] hover:border-orange/40">
                {/* Background Shapes for generic procedure */}
                <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange/5 rounded-full blur-[60px] pointer-events-none transition-all group-hover:bg-orange/10"></div>
                <div className="absolute top-1/2 left-4 w-3 h-3 rounded-full bg-blue-500/10 pointer-events-none"></div>

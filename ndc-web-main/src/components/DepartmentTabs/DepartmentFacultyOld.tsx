@@ -9,7 +9,6 @@ import { hasRealData } from "../../utils/hasRealData";
 
 // import axios from "axios";
 // import { BASE_URL } from "@/config/apiService";
-// import { FacultyContent } from "@/app/Data/DepartmentsContent/FacultyContent";
 
 
 // const DepartmentFacultyOld = () => {

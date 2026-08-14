@@ -13,7 +13,7 @@ const QuestionBankPage = async () => {
       <GlobalBanner
         eyebrow="Academics"
         title="Question Bank"
-        image="/images/question-bank/banner.png"
+        image="https://nagarjuna-degree-college-727596873106-ap-south-2-an.s3.ap-south-2.amazonaws.com/images/question-bank/banner.png"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Question Bank" },

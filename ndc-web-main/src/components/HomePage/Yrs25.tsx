@@ -9,6 +9,10 @@ const Yrs25 = ({ data }: any) => {
   const heading = data.title || "Celebrating 12 Years of Academic Excellence";
   const description = data.description;
 
+  // Keep the floating badge in sync with the heading (e.g. "25 Years of Academic Excellence" -> 25)
+  const yearsMatch = heading.match(/\d+/);
+  const years = yearsMatch ? yearsMatch[0] : "12";
+
   const renderHeading = (text: string) => {
     if (text.includes("Excellence")) {
       const parts = text.split("Excellence");
@@ -34,7 +38,7 @@ const Yrs25 = ({ data }: any) => {
     <section className="relative overflow-hidden bg-[#F8F9FB] py-20 lg:py-28" aria-labelledby="anniversary-title">
       
       {/* Subtle Dot Grids */}
-      <div className="absolute top-12 right-12 opacity-40 pointer-events-none z-0">
+      <div className="absolute top-12 right-12 opacity-40 pointer-events-none z-0 max-md:hidden">
         <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
           <pattern id="dot-grid-yrs-1" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.5" fill="#CBD5E1" />
@@ -43,7 +47,7 @@ const Yrs25 = ({ data }: any) => {
         </svg>
       </div>
       
-      <div className="absolute bottom-16 left-16 opacity-50 pointer-events-none z-0">
+      <div className="absolute bottom-16 left-16 opacity-50 pointer-events-none z-0 max-md:hidden">
         <svg width="96" height="60" viewBox="0 0 96 60" fill="none" xmlns="http://www.w3.org/2000/svg">
           <pattern id="dot-grid-yrs-2" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.5" fill="#94A3B8" />
@@ -52,13 +56,13 @@ const Yrs25 = ({ data }: any) => {
         </svg>
       </div>
 
-      {/* Subtle Geometric Shapes - Reduced Size */}
-      <div className="absolute -top-10 -left-10 w-[200px] h-[200px] bg-navy rounded-full pointer-events-none z-0" />
-      <div className="absolute -bottom-16 -right-16 w-[250px] h-[250px] bg-[#EEF0F6] rounded-full pointer-events-none z-0" />
+      {/* Subtle Geometric Shapes - Reduced Size (hidden on mobile so they never cover the heading) */}
+      <div className="absolute -top-10 -left-10 w-[200px] h-[200px] bg-navy rounded-full pointer-events-none z-0 max-md:hidden" />
+      <div className="absolute -bottom-16 -right-16 w-[250px] h-[250px] bg-[#EEF0F6] rounded-full pointer-events-none z-0 max-md:hidden" />
 
       {/* Orange Plus Sign */}
-      <div className="absolute top-1/3 left-[20%] text-orange text-2xl font-bold opacity-60 pointer-events-none z-0">+</div>
-      <div className="absolute bottom-1/4 right-[20%] text-orange text-2xl font-bold opacity-60 pointer-events-none z-0">+</div>
+      <div className="absolute top-1/3 left-[20%] text-orange text-2xl font-bold opacity-60 pointer-events-none z-0 max-md:hidden">+</div>
+      <div className="absolute bottom-1/4 right-[20%] text-orange text-2xl font-bold opacity-60 pointer-events-none z-0 max-md:hidden">+</div>
 
       <div className="container mx-auto px-4 lg:px-8 max-w-[1400px] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -78,7 +82,7 @@ const Yrs25 = ({ data }: any) => {
               {/* Enhanced Floating Badge */}
               <div className="absolute -bottom-4 -left-4 md:-left-8 bg-white px-6 py-4 rounded-3xl shadow-2xl border border-gray-100 flex items-center gap-4 z-20">
                 <div className="w-14 h-14 bg-gradient-to-br from-orange to-orange-dark rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl shadow-lg">
-                  12
+                  {years}
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm text-gray-500 font-semibold">Years of</span>
