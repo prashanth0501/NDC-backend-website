@@ -66,7 +66,7 @@ const Policies: React.FC<PoliciesProps> = ({ data }) => {
         <div className="bg-[#f8fafc] p-6 md:p-8 rounded-[16px] border border-gray-200 mb-10 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 shadow-sm">
           <div className="flex-1 relative z-10">
             {data?.description?.map((desc, idx) => (
-              <p key={idx} className="text-[15px] md:text-[16px] text-gray-600 leading-relaxed font-medium">
+              <p key={idx} className="text-left text-[15px] md:text-[16px] text-gray-600 leading-relaxed font-medium">
                 {desc}
               </p>
             ))}
@@ -109,7 +109,7 @@ const Policies: React.FC<PoliciesProps> = ({ data }) => {
                <div className="w-12 h-12 rounded-xl bg-[#F6872A] flex items-center justify-center text-white shrink-0 shadow-sm mt-1">
                  <FileText size={24} />
                </div>
-               <p className="text-[15px] text-[#1a3668] leading-relaxed font-bold pt-1">
+               <p className="text-left text-[15px] text-[#1a3668] leading-relaxed font-bold pt-1">
                  {activeTab.description}
                </p>
             </div>
@@ -132,7 +132,7 @@ const Policies: React.FC<PoliciesProps> = ({ data }) => {
                   
                   {/* Text Column */}
                   <div className="flex-1 pl-4 border-l border-gray-100">
-                    <p className="text-[13px] text-gray-500 leading-relaxed font-medium">
+                    <p className="text-left text-[13px] text-gray-500 leading-relaxed font-medium">
                       {point}
                     </p>
                   </div>
